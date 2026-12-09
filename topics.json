@@ -3,120 +3,240 @@
     "slug": "permissions",
     "label": "Permissions",
     "group": "Security",
-    "docUrl": "https://docs.deno.com/runtime/reference/permissions/"
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "labels": {
+      "en": "Permissions",
+      "fr": "Autorisations",
+      "ru": "Разрешения",
+      "zh": "权限"
+    }
   },
   {
     "slug": "modules-and-imports",
     "label": "Modules and Imports",
     "group": "Modules",
-    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/"
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "labels": {
+      "en": "Modules and Imports",
+      "fr": "Modules et imports",
+      "ru": "Модули и импорты",
+      "zh": "模块与导入"
+    }
   },
   {
     "slug": "deno-json",
     "label": "deno.json Configuration",
     "group": "Configuration",
-    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/"
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "labels": {
+      "en": "deno.json Configuration",
+      "fr": "Configuration deno.json",
+      "ru": "Конфигурация deno.json",
+      "zh": "deno.json 配置"
+    }
   },
   {
     "slug": "npm-and-node-compat",
     "label": "npm and Node Compatibility",
     "group": "Compatibility",
-    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/"
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "labels": {
+      "en": "npm and Node Compatibility",
+      "fr": "Compatibilité npm et Node",
+      "ru": "Совместимость npm и Node",
+      "zh": "npm 与 Node 兼容性"
+    }
   },
   {
     "slug": "http-server",
     "label": "HTTP Server",
     "group": "Web",
-    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/"
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "labels": {
+      "en": "HTTP Server",
+      "fr": "Serveur HTTP",
+      "ru": "HTTP-сервер",
+      "zh": "HTTP 服务器"
+    }
   },
   {
     "slug": "fetch-and-networking",
     "label": "Fetch and Networking",
     "group": "Web",
-    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/"
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "labels": {
+      "en": "Fetch and Networking",
+      "fr": "Fetch et réseau",
+      "ru": "Fetch и сеть",
+      "zh": "Fetch 与网络"
+    }
   },
   {
     "slug": "filesystem-and-streams",
     "label": "Filesystem and Streams",
     "group": "Runtime",
-    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile"
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "labels": {
+      "en": "Filesystem and Streams",
+      "fr": "Système de fichiers et flux",
+      "ru": "Файловая система и потоки",
+      "zh": "文件系统与流"
+    }
   },
   {
     "slug": "web-apis",
     "label": "Web APIs, Timers and Events",
     "group": "Runtime",
-    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/"
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "labels": {
+      "en": "Web APIs, Timers and Events",
+      "fr": "APIs Web, minuteurs et événements",
+      "ru": "Веб-API, таймеры и события",
+      "zh": "Web API、定时器与事件"
+    }
   },
   {
     "slug": "testing",
     "label": "Testing",
     "group": "Tooling",
-    "docUrl": "https://docs.deno.com/runtime/test/"
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "labels": {
+      "en": "Testing",
+      "fr": "Tests",
+      "ru": "Тестирование",
+      "zh": "测试"
+    }
   },
   {
     "slug": "lint-and-format",
     "label": "Lint and Format",
     "group": "Tooling",
-    "docUrl": "https://docs.deno.com/runtime/lint_and_format/"
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "labels": {
+      "en": "Lint and Format",
+      "fr": "Lint et formatage",
+      "ru": "Линтинг и форматирование",
+      "zh": "代码检查与格式化"
+    }
   },
   {
     "slug": "tasks",
     "label": "Task Runner",
     "group": "Tooling",
-    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/"
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "labels": {
+      "en": "Task Runner",
+      "fr": "Exécuteur de tâches",
+      "ru": "Запускатель задач",
+      "zh": "任务运行器"
+    }
   },
   {
     "slug": "workers",
     "label": "Workers",
     "group": "Runtime",
-    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/"
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "labels": {
+      "en": "Workers",
+      "fr": "Workers",
+      "ru": "Воркеры",
+      "zh": "工作线程"
+    }
   },
   {
     "slug": "environment",
     "label": "Environment Variables",
     "group": "Runtime",
-    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/"
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "labels": {
+      "en": "Environment Variables",
+      "fr": "Variables d'environnement",
+      "ru": "Переменные окружения",
+      "zh": "环境变量"
+    }
   },
   {
     "slug": "typescript",
     "label": "TypeScript Support",
     "group": "Language",
-    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/"
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "labels": {
+      "en": "TypeScript Support",
+      "fr": "Support TypeScript",
+      "ru": "Поддержка TypeScript",
+      "zh": "TypeScript 支持"
+    }
   },
   {
     "slug": "jsr-publishing",
     "label": "JSR Publishing",
     "group": "Publishing",
-    "docUrl": "https://docs.deno.com/runtime/packages/"
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "labels": {
+      "en": "JSR Publishing",
+      "fr": "Publication JSR",
+      "ru": "Публикация в JSR",
+      "zh": "JSR 发布"
+    }
   },
   {
     "slug": "debugging-and-coverage",
     "label": "Debugging and Coverage",
     "group": "Diagnostics",
-    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/"
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "labels": {
+      "en": "Debugging and Coverage",
+      "fr": "Débogage et couverture",
+      "ru": "Отладка и покрытие кода",
+      "zh": "调试与覆盖率"
+    }
   },
   {
     "slug": "runtime-core",
     "label": "Runtime Core and Deno Namespace",
     "group": "Runtime",
-    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/"
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "labels": {
+      "en": "Runtime Core and Deno Namespace",
+      "fr": "Cœur du runtime et espace de noms Deno",
+      "ru": "Ядро рантайма и пространство имён Deno",
+      "zh": "运行时核心与 Deno 命名空间"
+    }
   },
   {
     "slug": "cli-tooling",
     "label": "CLI Tooling",
     "group": "Tooling",
-    "docUrl": "https://docs.deno.com/runtime/reference/cli/"
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "labels": {
+      "en": "CLI Tooling",
+      "fr": "Outils CLI",
+      "ru": "Инструменты CLI",
+      "zh": "CLI 工具"
+    }
   },
   {
     "slug": "dependency-management",
     "label": "Dependency Management",
     "group": "Modules",
-    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/"
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "labels": {
+      "en": "Dependency Management",
+      "fr": "Gestion des dépendances",
+      "ru": "Управление зависимостями",
+      "zh": "依赖管理"
+    }
   },
   {
     "slug": "workspaces-and-projects",
     "label": "Workspaces and Projects",
     "group": "Configuration",
-    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/"
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "labels": {
+      "en": "Workspaces and Projects",
+      "fr": "Espaces de travail et projets",
+      "ru": "Рабочие области и проекты",
+      "zh": "工作区与项目"
+    }
   }
 ]
