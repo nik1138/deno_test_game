@@ -1,17 +1,122 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "permissions",
+    "label": "Permissions",
+    "group": "Security",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "modules-and-imports",
+    "label": "Modules and Imports",
+    "group": "Modules",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "deno-json",
+    "label": "deno.json Configuration",
+    "group": "Configuration",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/"
+  },
+  {
+    "slug": "npm-and-node-compat",
+    "label": "npm and Node Compatibility",
+    "group": "Compatibility",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/"
+  },
+  {
+    "slug": "http-server",
+    "label": "HTTP Server",
+    "group": "Web",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/"
+  },
+  {
+    "slug": "fetch-and-networking",
+    "label": "Fetch and Networking",
+    "group": "Web",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/"
+  },
+  {
+    "slug": "filesystem-and-streams",
+    "label": "Filesystem and Streams",
+    "group": "Runtime",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile"
+  },
+  {
+    "slug": "web-apis",
+    "label": "Web APIs, Timers and Events",
+    "group": "Runtime",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/"
+  },
+  {
+    "slug": "testing",
+    "label": "Testing",
+    "group": "Tooling",
+    "docUrl": "https://docs.deno.com/runtime/test/"
+  },
+  {
+    "slug": "lint-and-format",
+    "label": "Lint and Format",
+    "group": "Tooling",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/"
+  },
+  {
+    "slug": "tasks",
+    "label": "Task Runner",
+    "group": "Tooling",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/"
+  },
+  {
+    "slug": "workers",
+    "label": "Workers",
+    "group": "Runtime",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/"
+  },
+  {
+    "slug": "environment",
+    "label": "Environment Variables",
+    "group": "Runtime",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/"
+  },
+  {
+    "slug": "typescript",
+    "label": "TypeScript Support",
+    "group": "Language",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/"
+  },
+  {
+    "slug": "jsr-publishing",
+    "label": "JSR Publishing",
+    "group": "Publishing",
+    "docUrl": "https://docs.deno.com/runtime/packages/"
+  },
+  {
+    "slug": "debugging-and-coverage",
+    "label": "Debugging and Coverage",
+    "group": "Diagnostics",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/"
+  },
+  {
+    "slug": "runtime-core",
+    "label": "Runtime Core and Deno Namespace",
+    "group": "Runtime",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/"
+  },
+  {
+    "slug": "cli-tooling",
+    "label": "CLI Tooling",
+    "group": "Tooling",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/"
+  },
+  {
+    "slug": "dependency-management",
+    "label": "Dependency Management",
+    "group": "Modules",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/"
+  },
+  {
+    "slug": "workspaces-and-projects",
+    "label": "Workspaces and Projects",
+    "group": "Configuration",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/"
   }
 ]
