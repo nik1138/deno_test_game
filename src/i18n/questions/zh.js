@@ -669,7 +669,7 @@ export const questions = [
     "question": "`deno init` 的作用是什么？",
     "options": [
       "初始化 git 仓库",
-      "在目标目录脚手架项目（deno.json、main.ts/入口点、测试存根）",
+      "在目标目录生成项目脚手架（deno.json、main.ts/入口点、测试存根）",
       "安装 Node.js",
       "仅生成锁文件"
     ],
@@ -1219,7 +1219,7 @@ export const questions = [
     "question": "在全新项目中 `deno add jsr:@std/fs` 更新……",
     "options": [
       "仅 package.json",
-      "DENO_DIR 下的全局安装 ~/.deno",
+      "~/.deno 下的全局安装",
       "deno.json（形如 'jsr:@std/fs@^1' 的 imports 条目）和 deno.lock",
       "仅更新 shell 历史"
     ],
@@ -1590,7 +1590,7 @@ export const questions = [
     "type": "practical",
     "question": "成员 packages/foo 导入 'jsr:@scope/bar@'*，而 bar 是同工作区的兄弟成员 packages/bar。解析……",
     "options": [
-      "先检查工作区之前从 JSR 下载 bar",
+      "在检查工作区之前先从 JSR 下载 bar",
       "在本地解析到工作区成员 bar",
       "失败；跨包导入需要先发布",
       "使用 node_modules 提升"
@@ -1695,7 +1695,7 @@ export const questions = [
     "type": "practical",
     "question": "`await fetch('https://api.example.com/x', { method: 'POST', body: JSON.stringify({a:1}) })` 不带 content-type 头时会把请求体作为什么发送？",
     "options": [
-      "字符串响应体，采用 fetch 默认近似 text/plain 的处理；服务器没有该头可能不会把它解析为 JSON",
+      "字符串请求体，采用 fetch 默认近似 text/plain 的处理；服务器没有该头可能不会把它解析为 JSON",
       "因内容像 JSON 而自动设为 application/json",
       "完全不发送请求体；POST 请求体需要 FormData",
       "总是 application/x-www-form-urlencoded"
@@ -1746,7 +1746,7 @@ export const questions = [
   {
     "id": 99,
     "type": "practical",
-    "question": "测试注册了 setInterval 却从不清除。默认清理器下，`deno test` 通常……",
+    "question": "测试注册了 setInterval 却从不清除。在默认 sanitizer 下，`deno test` 通常……",
     "options": [
       "总是静默通过",
       "在测试间自动清除所有定时器",
@@ -2257,7 +2257,7 @@ export const questions = [
       "事件循环没有待处理工作（定时器、服务器、操作）保持其存活时退出"
     ],
     "correctIndex": 3,
-    "explanation": "待处理的服务器/定时器让进程保持存活，这正是测试清理器标记泄漏的原因。",
+    "explanation": "待处理的服务器/定时器让进程保持存活，这正是测试 sanitizer 标记泄漏的原因。",
     "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
     "topics": [
       "runtime-core",
@@ -2723,7 +2723,7 @@ export const questions = [
     "question": "项目根目录的 .env 文件包含 `PORT=8080`，main.ts 通过 deno run --allow-env 运行并调用 Deno.env.get('PORT')。结果如何？",
     "options": [
       "undefined；.env 仅供 Node 使用",
-      "Error: .env not allowed",
+      "错误：不允许使用 .env",
       "'8080'，因为 Deno 会自动加载 .env（除非将其禁用）",
       "'PORT=8080'，包含键名"
     ],
@@ -3534,7 +3534,7 @@ export const questions = [
       "一个编译好的二进制文件"
     ],
     "correctIndex": 1,
-    "explanation": "Init 脚手架生成可立即 deno run/test 的标准起始布局。",
+    "explanation": "Init 生成标准起始项目脚手架，可立即进行 deno run/test。",
     "docUrl": "https://docs.deno.com/runtime/reference/cli/",
     "topics": [
       "cli-tooling",
@@ -5329,7 +5329,7 @@ export const questions = [
     "options": [
       "断点在测试中从不生效",
       "测试在调试运行中执行到该行时",
-      "测试必须是非 async 断点才停",
+      "测试必须是非 async 的，断点才能停下",
       "只有 --inspect-brk 才对测试有效"
     ],
     "correctIndex": 1,

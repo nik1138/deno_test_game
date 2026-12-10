@@ -60,7 +60,7 @@ export const questions = [
     "options": [
       "Avec un spécificateur npm:, par exemple `import express from 'npm:express@4'`",
       "C'est impossible ; Deno ne prend jamais en charge le code npm",
-      "Uniquement via node_modules installé par l'CLI npm",
+      "Uniquement via node_modules installé par la CLI npm",
       "Uniquement dans les fichiers CommonJS"
     ],
     "correctIndex": 0,
@@ -127,7 +127,7 @@ export const questions = [
   {
     "id": 8,
     "type": "theoretical",
-    "question": "Quels globaux conformes aux standards du web Deno fournit-il dès la sortie de la boîte ?",
+    "question": "Quels globaux conformes aux standards du web Deno fournit-il nativement ?",
     "options": [
       "fetch, URL, URLSearchParams, TextEncoder/TextDecoder, AbortController, Crypto, EventTarget, les flux, WebSocket, Worker, les minuteurs, et bien plus",
       "Uniquement des API DOM telles que document.querySelector",
@@ -414,7 +414,7 @@ export const questions = [
   {
     "id": 24,
     "type": "theoretical",
-    "question": "Que importe le schéma node: dans Deno ?",
+    "question": "Qu'importe le schéma node: dans Deno ?",
     "options": [
       "Les modules intégrés de Node.js tels que node:fs, node:path et node:http, implémentés par la couche de compatibilité Node de Deno",
       "Des fichiers à l'intérieur d'un dossier node_modules local",
@@ -602,7 +602,7 @@ export const questions = [
       "check génère des fichiers JavaScript sur le disque"
     ],
     "correctIndex": 1,
-    "explanation": "Séparer l'exécution de la vérification garde la boucle édition-exécution rapide ; check sert à la validation en CI ou équivalente à celle de l'éditeur.",
+    "explanation": "Séparer l'exécution de la vérification garde la boucle édition-exécution rapide ; check sert à la validation en CI ou à une validation équivalente à celle de l'éditeur.",
     "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
     "topics": [
       "typescript",
@@ -620,7 +620,7 @@ export const questions = [
       "Par scope et nom, par exemple @std/assert ou @luca/cases, éventuellement avec des versions et des sous-chemins"
     ],
     "correctIndex": 3,
-    "explanation": "Les noms scopés (jsr:@std/assert@1) namespace les packages et autorisent des imports de sous-chemins versionnés.",
+    "explanation": "Les noms scopés (jsr:@std/assert@1) servent d'espace de noms aux packages et autorisent des imports de sous-chemins versionnés.",
     "docUrl": "https://docs.deno.com/runtime/packages/",
     "topics": [
       "jsr-publishing",
@@ -853,7 +853,7 @@ export const questions = [
       "Ils exigent des imports node:timers"
     ],
     "correctIndex": 0,
-    "explanation": "Deno implémente les minuteurs de la plateforme comme des globaux web normaux ; les minuteurs longs maintiennent le processus en vie, sauf s'ils sont effacés ou gérés au style unref.",
+    "explanation": "Deno implémente les minuteurs de la plateforme comme des globaux web normaux ; les minuteurs longs maintiennent le processus en vie, sauf s'ils sont annulés ou gérés à la manière d'unref.",
     "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
     "topics": [
       "web-apis",
@@ -1291,7 +1291,7 @@ export const questions = [
     "options": [
       "La clé fautive est traitée comme strict et tout passe",
       "Deno refuse de lire toute configuration avec des clés inconnues",
-      "La vérification des types signale des erreurs et la configuration peut avertir au sujet de l'option inconnue ; la faute ne déclenche pas silencieusement la stricteur",
+      "La vérification des types signale des erreurs et la configuration peut avertir au sujet de l'option inconnue ; la faute n'active pas silencieusement le mode strict",
       "Le mode strict est impossible dans Deno"
     ],
     "correctIndex": 2,
@@ -1746,12 +1746,12 @@ export const questions = [
   {
     "id": 99,
     "type": "practical",
-    "question": "Un test enregistre un setInterval et ne l'efface jamais. Avec les sanitizers par défaut, `deno test` généralement…",
+    "question": "Un test enregistre un setInterval et ne l'efface jamais. Avec les sanitizers par défaut, `deno test` échoue généralement…",
     "options": [
       "Réussit silencieusement toujours",
       "Efface automatiquement tous les minuteurs entre les tests",
       "Se bloque indéfiniment sans diagnostic",
-      "Échoue/signale une erreur de sanitizer au sujet d'un minuteur/opération fuite"
+      "Échoue/signale une erreur de sanitizer au sujet d'un minuteur ou d'une opération qui fuit"
     ],
     "correctIndex": 3,
     "explanation": "Les sanitizers de minuteurs signalent les intervalles fuités afin que les tests nettoient après eux-mêmes.",
@@ -1836,7 +1836,7 @@ export const questions = [
   {
     "id": 104,
     "type": "theoretical",
-    "question": "Quelle stricteur le vérificateur de types de Deno utilise-t-il par défaut ?",
+    "question": "Quel niveau de strictesse le vérificateur de types de Deno utilise-t-il par défaut ?",
     "options": [
       "Le mode strict par défaut (comme tsc strict), avec les valeurs par défaut de Deno pour lib et target",
       "Un mode laxiste où tout vaut any",
@@ -1929,7 +1929,7 @@ export const questions = [
     "question": "Que garantit deno.lock ?",
     "options": [
       "Que le code est analysé à la recherche de virus",
-      "Le contenu octets exact des fichiers distants pour toujours",
+      "Le contenu exact en octets des fichiers distants, pour toujours",
       "Une résolution reproductible : le même graphe de versions à chaque installation/exécution (vérifiez avec des flux au style --frozen en CI)",
       "La correction des types"
     ],
@@ -2217,7 +2217,7 @@ export const questions = [
     "options": [
       "Il déploie en production sur Deno Deploy",
       "Il regroupe tout dans un seul fichier JS pour npm",
-      "Il vérifie les types, lint, effectue un essai à vide et publie le package décrit par deno.json sur JSR (avec --dry-run pour prévisualiser)",
+      "Il vérifie les types, exécute le lint, effectue un essai à vide et publie le package décrit par deno.json sur JSR (avec --dry-run pour prévisualiser)",
       "Il pousse le code vers GitHub"
     ],
     "correctIndex": 2,
@@ -2489,7 +2489,7 @@ export const questions = [
       "Lint détecte les problèmes de correction/style (par exemple no-unused-vars) ; fmt ne normalise que la présentation",
       "Lint réécrit aussi les espaces par défaut dans tous les cas",
       "Fmt signale les variables inutilisées",
-      "Il n'y a aucun souci de chevauchement ; ce sont des concepts indépendants aux rôles distincts"
+      "Il n'y a aucun risque de chevauchement ; ce sont des concepts indépendants avec des rôles distincts"
     ],
     "correctIndex": 0,
     "explanation": "Lint est un diagnostic sémantique/de style ; fmt est un joli affichage déterministe — les équipes exécutent les deux.",
@@ -3419,7 +3419,7 @@ export const questions = [
     "type": "practical",
     "question": "À l'intérieur d'un worker, `self.close()` fait quoi ?",
     "options": [
-      "Termine la propre portée/exécution du worker (le thread worker se termine)",
+      "Termine sa propre portée/exécution du worker (le thread worker se termine)",
       "Ferme le processus principal",
       "Ferme les écouteurs du parent",
       "Termine tous les workers"
@@ -3672,7 +3672,7 @@ export const questions = [
     "question": "Comment Deno gère-t-il les connexions WebSocket côté client ?",
     "options": [
       "Uniquement via les paquets node:ws",
-      "Avec l'API WebSocket globale standard, gardée par --allow-net",
+      "Avec l'API WebSocket globale standard, contrôlée par --allow-net",
       "Les WebSockets sont réservés aux serveurs dans Deno",
       "Ils nécessitent --allow-run"
     ],
@@ -3837,7 +3837,7 @@ export const questions = [
       "Les fichiers exclus de la publication",
       "Les noms de binaires npm",
       "Les déclarations de permissions",
-      "Une correspondance des sous-chemin vers les fichiers points d'entrée que les consommateurs peuvent importer depuis le paquet"
+      "Une correspondance des sous-chemins vers les fichiers points d'entrée que les consommateurs peuvent importer depuis le paquet"
     ],
     "correctIndex": 3,
     "explanation": "Exports définit la surface d'API publique ; les fichiers non exportés ne font pas partie du contrat du paquet.",
@@ -3962,7 +3962,7 @@ export const questions = [
     "question": "Que contrôle `export` dans un module Deno ?",
     "options": [
       "Si le fichier peut utiliser TypeScript",
-      "Quels noms les modules importateurs peuvent accéder ; les liaisons non exportées restent privées au module",
+      "Quels noms sont accessibles aux modules importateurs ; les liaisons non exportées restent privées au module",
       "Si le module a besoin de --allow-read",
       "L'ordre d'exécution des modules"
     ],
@@ -4182,7 +4182,7 @@ export const questions = [
       "Tsconfig n'est lu que par les éditeurs, jamais par la CLI"
     ],
     "correctIndex": 1,
-    "explanation": "Les tsconfigs existants facilitent la migration ; les options d'émission seule sont ignorées avec des avertissements.",
+    "explanation": "Les tsconfigs existants facilitent la migration ; les options qui ne concernent que l'émission sont ignorées avec des avertissements.",
     "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
     "topics": [
       "typescript",
@@ -4233,7 +4233,7 @@ export const questions = [
     "options": [
       "Uniquement via node:child_process et jamais via les API Deno",
       "Les sous-processus exigent --allow-all",
-      "Avec Deno.Command (spawn/sortie asynchrones), remplaçant l'ancienne API Deno.run",
+      "Avec Deno.Command (spawn/output asynchrones), remplaçant l'ancienne API Deno.run",
       "Deno.Command est uniquement synchrone"
     ],
     "correctIndex": 2,
@@ -4874,7 +4874,7 @@ export const questions = [
   {
     "id": 273,
     "type": "practical",
-    "question": "Après avoir ajouté `\"nodeModulesDir\": \"auto\"` à deno.json, que changent les dépendances npm ?",
+    "question": "Après avoir ajouté `\"nodeModulesDir\": \"auto\"` à deno.json, qu'est-ce qui change pour les dépendances npm ?",
     "options": [
       "Les fichiers TypeScript sont émis dans node_modules",
       "package.json est supprimé automatiquement",
@@ -5006,7 +5006,7 @@ export const questions = [
       "Supprimer deno.json"
     ],
     "correctIndex": 0,
-    "explanation": "Les exclusions protègent les fichiers générés/vendors du churn de formatage.",
+    "explanation": "Les exclusions protègent les fichiers générés ou tiers des reformatages intempestifs.",
     "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
     "topics": [
       "lint-and-format",
@@ -5167,7 +5167,7 @@ export const questions = [
     "options": [
       "Le répare silencieusement dans tous les cas",
       "Ignore le lockfile",
-      "Commet une erreur à propos de l'intégrité du lockfile / d'une discordance de résolution",
+      "Produit une erreur à propos de l'intégrité du lockfile ou d'une discordance de résolution",
       "Supprime deno.json"
     ],
     "correctIndex": 2,
@@ -5311,7 +5311,7 @@ export const questions = [
     "options": [
       "Il est silencieusement ignoré",
       "Il supprime totalement la ligne suivante",
-      "Il commet une erreur 'unused @ts-expect-error directive', faisant échouer le check",
+      "Il produit une erreur 'unused @ts-expect-error directive', faisant échouer le check",
       "Il exécute la ligne deux fois"
     ],
     "correctIndex": 2,

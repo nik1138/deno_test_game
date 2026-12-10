@@ -260,7 +260,7 @@ export const questions = [
       "Реестр пакетов Deno для пакетов TypeScript/JavaScript, импортируемых через спецификаторы jsr:"
     ],
     "correctIndex": 3,
-    "explanation": "JSR размещает версионированные типизированные пакеты (@std/* и сообщества), которые Deno импортирует через спецификаторы jsr:.",
+    "explanation": "JSR размещает версионированные типизированные пакеты (@std/* и области сообщества), которые Deno импортирует через спецификаторы jsr:.",
     "docUrl": "https://docs.deno.com/runtime/packages/",
     "topics": [
       "jsr-publishing",
@@ -422,7 +422,7 @@ export const questions = [
       "API только для браузера"
     ],
     "correctIndex": 0,
-    "explanation": "Спецификаторы node: дают доступ к реализованным встроенным модулям Node, что ключево для переноса кода и библиотек Node.",
+    "explanation": "Спецификаторы node: дают доступ к реализованным встроенным модулям Node, что важно для переноса кода и библиотек Node.",
     "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
     "topics": [
       "npm-and-node-compat",
@@ -812,7 +812,7 @@ export const questions = [
     "type": "theoretical",
     "question": "Как обычно передают тела запросов в fetch() при POST JSON?",
     "options": [
-      "fetch(url, data) объектом вторым аргументом",
+      "fetch(url, data) со вторым аргументом-объектом",
       "fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })",
       "Записью вручную в Deno.Conn",
       "fetch поддерживает только GET-запросы"
@@ -960,7 +960,7 @@ export const questions = [
       "Потому что у fs/promises есть встроенный запасной файл Deno"
     ],
     "correctIndex": 1,
-    "explanation": "Встроенные модули node: — это реализации API Node в Deno, и они остаются проверяемыми разрешениями.",
+    "explanation": "Встроенные модули node: — это реализации API Node в Deno, и они по-прежнему проверяются разрешениями.",
     "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
     "topics": [
       "npm-and-node-compat",
@@ -1200,7 +1200,7 @@ export const questions = [
     "type": "practical",
     "question": "`deno run --allow-net server.ts --port 9000` — программа читает 9000 из…",
     "options": [
-      "Deno.args[0] как строки '9000' (аргументы после скрипта)",
+      "Deno.args[0] как строка '9000' (аргументы после скрипта)",
       "Слоя разбора флагов разрешений",
       "Только process.argv[2] в стиле Node",
       "Автоматически из deno.json"
@@ -2167,7 +2167,7 @@ export const questions = [
       "SharedArrayBuffer — механизм разделения по умолчанию"
     ],
     "correctIndex": 1,
-    "explanation": "Изоляция — суть в том, что состояние нужно отправлять через сообщения (или явные разделяемые буферы).",
+    "explanation": "Смысл именно в изоляции: состояние должно передаваться через сообщения (или явные разделяемые буферы).",
     "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
     "topics": [
       "workers",
@@ -2474,7 +2474,7 @@ export const questions = [
       "Да; колбэки Deno.test могут возвращать промис, и раннер их дожидается"
     ],
     "correctIndex": 3,
-    "explanation": "Асинхронные тестовые функции дожидаются раннером, что позволяет тестировать fetch, fs и серверы.",
+    "explanation": "Раннер дожидается асинхронных тестовых функций, что позволяет тестировать fetch, fs и серверы.",
     "docUrl": "https://docs.deno.com/runtime/test/",
     "topics": [
       "testing",
@@ -2489,7 +2489,7 @@ export const questions = [
       "Lint ловит запахи корректности/стиля (например no-unused-vars); fmt только нормализует раскладку",
       "Lint также по умолчанию переписывает пробелы во всех случаях",
       "Fmt сообщает о неиспользуемых переменных",
-      "Пересечений нет повода для беспокойства; это независимые понятия с разными задачами"
+      "Насчёт пересечения не стоит беспокоиться; это независимые понятия с разными задачами"
     ],
     "correctIndex": 0,
     "explanation": "Lint — это семантическая/стилевая диагностика; fmt — детерминированное форматирование с выводом; команды запускают и то, и другое.",
@@ -3695,7 +3695,7 @@ export const questions = [
       "Попробовать Deno.stat(path) и перехватить NotFound или использовать асинхронные помощники доступа, где они доступны"
     ],
     "correctIndex": 3,
-    "explanation": "stat выбрасывает NotFound для отсутствующих путей; паттерн exists через stat это обрабатывает. Отметим, что Deno.existsSync существует, но предпочителен асинхронный стиль.",
+    "explanation": "stat выбрасывает NotFound для отсутствующих путей; паттерн exists через stat это обрабатывает. Отметим, что Deno.existsSync существует, но предпочтителен асинхронный стиль.",
     "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
     "topics": [
       "filesystem-and-streams",
@@ -3713,7 +3713,7 @@ export const questions = [
       "Значение, которому требуется --allow-env"
     ],
     "correctIndex": 0,
-    "explanation": "Web Crypto доступен без разрешений и предоставляет randomUUID и тонкую криптографию.",
+    "explanation": "Web Crypto доступен без разрешений и предоставляет randomUUID и криптографию crypto.subtle.",
     "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
     "topics": [
       "web-apis",
@@ -3967,7 +3967,7 @@ export const questions = [
       "Порядок выполнения модулей"
     ],
     "correctIndex": 1,
-    "explanation": "Модули ES инкапсулируют код: импортирующим видны только экспортированные привязки, что сохраняет модули компоновочными.",
+    "explanation": "Модули ES инкапсулируют код: импортирующим видны только экспортированные привязки, что сохраняет модули компонуемыми.",
     "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
     "topics": [
       "modules-and-imports",
@@ -4138,7 +4138,7 @@ export const questions = [
   {
     "id": 232,
     "type": "theoretical",
-    "question": "Как обычно переносно ссылаться на файл воркера в Deno?",
+    "question": "Как обычно переносимо ссылаться на файл воркера в Deno?",
     "options": [
       "new Worker(new URL('./worker.ts', import.meta.url).href, { type: 'module' }) или import.meta.resolve(...)",
       "new Worker('./worker.ts') относительно воркера во всех случаях",
@@ -4667,7 +4667,7 @@ export const questions = [
       "--world становится флагом разрешения"
     ],
     "correctIndex": 2,
-    "explanation": "deno task пробрасывает завершающие аргументы подлежащей команде.",
+    "explanation": "deno task пробрасывает завершающие аргументы базовой команде.",
     "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
     "topics": [
       "tasks",
@@ -4789,7 +4789,7 @@ export const questions = [
       "Программа запускается как автономный бинарный файл",
       "Завершается с ошибкой 'deno not found'",
       "Для запуска требуется npm",
-      "Работает только на ОС сборки, гарантированно переносно"
+      "Работает только на ОС сборки, гарантированно переносимо"
     ],
     "correctIndex": 0,
     "explanation": "Compile встраивает рантайм; бинарные файлы — это артефакты для конкретной платформы.",
@@ -5042,7 +5042,7 @@ export const questions = [
       "Замораживается рантаймом"
     ],
     "correctIndex": 1,
-    "explanation": "postMessage клонирует данные, поэтому изменения не вытекают между потоками (исключение — transferables).",
+    "explanation": "postMessage клонирует данные, поэтому изменения не просачиваются между потоками (исключение — transferables).",
     "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
     "topics": [
       "workers",
@@ -5216,7 +5216,7 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "Нативное дополнение Node (.node бинарник) импортируется пакетом npm. Какова самая безопасная осторожность в Deno?",
+    "question": "Нативное дополнение Node (.node бинарник) импортируется пакетом npm. Чего безопаснее всего ожидать в Deno?",
     "options": [
       "Оно может завершиться с ошибкой или потребовать включения, потому что нативные дополнения — известная граница совместимости",
       "Оно всегда работает идентично Node",
@@ -5363,7 +5363,7 @@ export const questions = [
     "type": "practical",
     "question": "Добавление новой папки packages/newpkg с deno.json, соответствующим корневому glob: становится доступной как участник после…",
     "options": [
-      "Она подхватится glob при следующем разрешении (может потребоваться обновление кэша/lockfile командой deno)",
+      "Она подхватится glob-шаблоном при следующем разрешении (может потребоваться обновление кэша/lockfile командой deno)",
       "Только перезапуска редактора",
       "Ручного ввода в конфигурации каждого другого участника",
       "Предварительной публикации в JSR"
