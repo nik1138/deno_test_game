@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   questionMode: 'deno-test-game-question-mode',
   questionTopics: 'deno-test-game-question-topics',
   gameMode: 'deno-test-game-game-mode',
+  timer: 'deno-test-game-timer',
 };
 
 export function readStoredValue(key) {
