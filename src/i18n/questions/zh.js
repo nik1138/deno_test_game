@@ -1111,7 +1111,7 @@ export const questions = [
   {
     "id": 63,
     "type": "practical",
-    "question": "在 shell 中 PORT=3000、以 `deno run --allow-env main.ts` 运行 `Deno.env.get('PORT')` 会打印……",
+    "question": "`Deno.env.get('PORT')` 在 `deno run --allow-env main.ts` 下运行，shell 中 PORT=3000 时会打印……",
     "options": [
       "作为数字的 3000",
       "因字符串需先转换而打印 undefined",
@@ -1182,7 +1182,7 @@ export const questions = [
   {
     "id": 67,
     "type": "practical",
-    "question": "以 `deno run main.ts a b` 运行 `console.log(Deno.args)` 打印……",
+    "question": "`console.log(Deno.args)` 以 `deno run main.ts a b` 运行时打印……",
     "options": [
       "['run', 'main.ts', 'a', 'b']",
       "['--allow-read']",
@@ -1448,7 +1448,7 @@ export const questions = [
   {
     "id": 82,
     "type": "practical",
-    "question": "在无任何标志的 `deno run main.ts` 下创建 `new Worker(new URL('./w.ts', import.meta.url).href, { type: 'module' })`，实例化时发生什么？",
+    "question": "创建 `new Worker(new URL('./w.ts', import.meta.url).href, { type: 'module' })`，在无任何标志的 `deno run main.ts` 下实例化时发生什么？",
     "options": [
       "成功，因为 Worker 不继承任何权限",
       "因缺少对 w.ts 的读取权限抛出 PermissionDenied；需要 --allow-read",
@@ -1466,7 +1466,7 @@ export const questions = [
   {
     "id": 83,
     "type": "practical",
-    "question": "仅带 `--allow-env=PORT` 运行代码 `Deno.env.get('SECRET')`（SECRET 未设置）会怎样？",
+    "question": "代码 `Deno.env.get('SECRET')` 仅带 `--allow-env=PORT` 运行（SECRET 未设置）会怎样？",
     "options": [
       "静默返回 undefined",
       "因读取免费而返回其值",
@@ -4840,7 +4840,7 @@ export const questions = [
   {
     "id": 271,
     "type": "practical",
-    "question": "仅带 `--allow-read` 时调用 `Deno.writeTextFile('./out.txt','hi')` 会产生什么？",
+    "question": "调用 `Deno.writeTextFile('./out.txt','hi')` 时若仅带 `--allow-read` 会产生什么？",
     "options": [
       "文件被写入，因为读权限蕴含写权限",
       "文本改打印到 stdout",
@@ -6390,7 +6390,7 @@ export const questions = [
   {
     "id": 358,
     "type": "practical",
-    "question": "`deno.json` 设置 `\"unstable\": [\"kv\"]` 且普通 `deno run main.ts` 下代码使用 `await Deno.openKv()` 会发生什么？",
+    "question": "`deno.json` 设置 `\"unstable\": [\"kv\"]` 且代码使用 `await Deno.openKv()`，在普通 `deno run main.ts` 下运行时会发生什么？",
     "options": [
       "可用——项目配置启用了 kv 不稳定功能，无需 CLI 标志",
       "抛 UnstableError，因为配置不能启用不稳定 API",
@@ -6425,7 +6425,7 @@ export const questions = [
   {
     "id": 360,
     "type": "practical",
-    "question": "shell 中 CI=true 且带 `--allow-env=CI` 时，`console.log(Deno.env.toObject().CI)` 打印什么？",
+    "question": "`console.log(Deno.env.toObject().CI)` 在带 `--allow-env=CI` 且 shell 中 CI=true 时打印什么？",
     "options": [
       "undefined，因为 toObject 排除了 CI",
       "true",
@@ -6512,7 +6512,7 @@ export const questions = [
   {
     "id": 365,
     "type": "practical",
-    "question": "deno.json 为 `\"build\": { \"command\": \"deno check .\", \"dependencies\": [\"clean\"] }` 且 clean 为 `\"clean\": \"echo clean\"` 时，`deno task build` 的输出顺序是什么？",
+    "question": "`deno task build`，其中 deno.json 为 `\"build\": { \"command\": \"deno check .\", \"dependencies\": [\"clean\"] }` 且 clean 为 `\"clean\": \"echo clean\"` ——输出顺序是什么？",
     "options": [
       "先 deno check，再 clean 作为清理",
       "两者并发运行，顺序是竞态",
@@ -6584,7 +6584,7 @@ export const questions = [
   {
     "id": 369,
     "type": "practical",
-    "question": "已授予 net 权限后 `await Deno.permissions.revoke({ name: 'net' })`，然后非交互运行（没有可供提示的 TTY）下 `await fetch('https://example.com')` ——fetch 做什么？",
+    "question": "已授予 net 权限后 `await Deno.permissions.revoke({ name: 'net' })`，然后非交互运行（没有可供提示的 TTY）下 `await fetch('https://example.com')`，然后再 `await fetch('https://example.com')`——fetch 做什么？",
     "options": [
       "成功，因为 revoke 只影响 read",
       "再次提示，yes 后成功",
@@ -6619,7 +6619,7 @@ export const questions = [
   {
     "id": 371,
     "type": "practical",
-    "question": "`deno test --coverage` 后运行 `deno coverage --lcov ./cov.lcov` ——.lcov 文件用于什么？",
+    "question": "`deno coverage --lcov ./cov.lcov` 在 `deno test --coverage` 后运行 ——.lcov 文件用于什么？",
     "options": [
       "Deno 将覆盖率重新导入 deno.lock",
       "仅供人查看、由 deno fmt 格式化显示",
@@ -6689,7 +6689,7 @@ export const questions = [
   {
     "id": 375,
     "type": "practical",
-    "question": "通过 `deno run main.ts` 运行的入口文件中 `console.log(import.meta.main)` 与被导入的辅助模块中分别打印什么？",
+    "question": "`console.log(import.meta.main)` 在通过 `deno run main.ts` 运行的入口文件中，与被导入的辅助模块中分别打印什么？",
     "options": [
       "两者都为 false，因为 main 仅用于 Worker 脚本",
       "程序两个模块都为 true",
@@ -6776,7 +6776,7 @@ export const questions = [
   {
     "id": 380,
     "type": "practical",
-    "question": "deno.json compilerOptions.types=[\"node\"] 且无 @types/node 时，对 `const x: string = 42;` 运行 `deno check` ——错误仍是哪一种？",
+    "question": "`deno check` 对 `const x: string = 42;` 运行（deno.json compilerOptions.types=[\"node\"] 且无 @types/node 时）——错误仍是哪一种？",
     "options": [
       "无错误，因为 types 将检查限制为 node 类型",
       "普通类型赋值错误（number 不可赋值给 string）；types[] 仅过滤环境包含",
@@ -6846,7 +6846,7 @@ export const questions = [
   {
     "id": 384,
     "type": "practical",
-    "question": "对 301 且使用 `{ redirect: 'manual' }` 时，`const r = await fetch('https://example.com/redirect', { redirect: 'manual' }); console.log(r.type, r.status)` 打印什么？",
+    "question": "对 301 且使用 { redirect: 'manual' } 时，`const r = await fetch('https://example.com/redirect', { redirect: 'manual' }); console.log(r.type, r.status)` 打印什么？",
     "options": [
       "basic 301 — manual 模式暴露原始 3xx 响应及其状态与头",
       "opaqueredirect 0 — manual 模式产生不透明重定向过滤响应且不跟随",
@@ -6863,7 +6863,7 @@ export const questions = [
   {
     "id": 385,
     "type": "practical",
-    "question": "仅带 `--allow-read`（文件不存在）运行 `await Deno.writeTextFile('./x.txt', 'hi');` ——结果是什么？",
+    "question": "`await Deno.writeTextFile('./x.txt', 'hi');` 仅带 `--allow-read` 运行（文件不存在）——结果是什么？",
     "options": [
       "仍写入 hi，因为 read 意味着 write",
       "在任意终端提示并在批准后写入",
@@ -6953,7 +6953,7 @@ export const questions = [
   {
     "id": 390,
     "type": "practical",
-    "question": "shell 中已设置 PORT，main 调用 `Deno.env.get('PORT')` 时用 `deno run --allow-net main.ts` 运行 ——读取有何结果？",
+    "question": "`deno run --allow-net main.ts` 运行时 main 调用 `Deno.env.get('PORT')`，且 shell 中已设置 PORT——读取有何结果？",
     "options": [
       "抛错/被拒（PermissionDenied），因为未授予 env",
       "返回 PORT 值，因为 net 意味着 env",
@@ -7043,7 +7043,7 @@ export const questions = [
   {
     "id": 395,
     "type": "practical",
-    "question": "仅带 `--allow-net=other.com` 时 `await fetch('https://api.example.com', { headers: { 'x-token': 't' } })` ——结果是什么？",
+    "question": "`await fetch('https://api.example.com', { headers: { 'x-token': 't' } })` 仅带 `--allow-net=other.com` 时——结果是什么？",
     "options": [
       "成功，因为 headers 授予主机访问",
       "成功，因为 fetch 忽略范围端口/主机",
@@ -8119,7 +8119,7 @@ export const questions = [
   {
     "id": 456,
     "type": "practical",
-    "question": "greet 为 `deno run greet.ts` 且 greet.ts 记录 Deno.args[0] 时，`deno task greet -- Ada` 打印什么？",
+    "question": "`deno task greet -- Ada`，其中 greet 为 `deno run greet.ts` 且 greet.ts 记录 Deno.args[0] 时打印什么？",
     "options": [
       "--（分隔符被透传）",
       "Ada",
@@ -8171,7 +8171,7 @@ export const questions = [
   {
     "id": 459,
     "type": "practical",
-    "question": "main.ts 有 `const s: string = 42; console.log(s)` 时，`deno run --no-check main.ts` 打印什么？",
+    "question": "`deno run --no-check main.ts`，其中 main.ts 有 `const s: string = 42; console.log(s)` 时打印什么？",
     "options": [
       "执行前类型错误，退出码 1",
       "提示跳过检查后才打印 42",
@@ -8295,7 +8295,7 @@ export const questions = [
   {
     "id": 466,
     "type": "practical",
-    "question": "仅带 `--allow-read` 时 `await Deno.chmod('./script.sh', 0o755)` ——结果是什么？",
+    "question": "`await Deno.chmod('./script.sh', 0o755)` 仅带 `--allow-read` 时——结果是什么？",
     "options": [
       "PermissionDenied 错误；模式位不变",
       "成功，因为 chmod 是元数据而非写入",
@@ -8453,7 +8453,7 @@ export const questions = [
   {
     "id": 475,
     "type": "practical",
-    "question": "包有 `slow types` 导出错误（推断的复杂类型）时 `deno publish` 做什么？",
+    "question": "`deno publish` 对有 `slow types` 导出错误（推断的复杂类型）的包做什么？",
     "options": [
       "仅警告地仍发布",
       "自动重写导出为 any",
@@ -8821,7 +8821,7 @@ export const questions = [
   {
     "id": 496,
     "type": "practical",
-    "question": "在 `--allow-net=allowed.com` 下 `try { await fetch('https://blocked.example.com'); } catch (e) { console.log(e.name); }` 打印何种名称？",
+    "question": "`try { await fetch('https://blocked.example.com'); } catch (e) { console.log(e.name); }` 在 `--allow-net=allowed.com` 下打印何种名称？",
     "options": [
       "DNS 解析的 TypeError",
       "PermissionDenied ——主机在任何 DNS/网络尝试前被拒",
@@ -8839,7 +8839,7 @@ export const questions = [
   {
     "id": 497,
     "type": "practical",
-    "question": "main.ts 为 `console.log('import.meta.main:', import.meta.main)` 且其导入的 helper.ts 导出函数记录自身 import.meta.main 时，`deno run main.ts` 中 helper 被调用时打印什么？",
+    "question": "`deno run main.ts`，其中 main.ts 为 `console.log('import.meta.main:', import.meta.main)` 且其导入的 helper.ts 导出函数记录自身 import.meta.main 时，helper 被调用时打印什么？",
     "options": [
       "true，因为整个程序共享一个 main 标志",
       "非入口模块为 undefined",
@@ -8906,6 +8906,6806 @@ export const questions = [
     "topics": [
       "web-apis",
       "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "将简写标志 -A 传给 `deno run` 时它做什么？",
+    "options": [
+      "它是 --allow-all 的简写，一次性授予所有权限类别（read、write、net、env、run、sys 和 ffi）",
+      "它只允许读取当前目录下的文件",
+      "它以守护进程方式在后台启动程序",
+      "它只对网络调用禁用权限提示"
+    ],
+    "correctIndex": 0,
+    "explanation": "-A 只是 --allow-all 的紧凑写法，因此一个标志即可启用所有权限类别。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "为什么 --allow-read 与 --allow-write 是分开的授权而不是一个文件标志？",
+    "options": [
+      "因为读取发生在磁盘上而写入发生在内存中",
+      "写入是更具破坏性的能力，所以程序可能合法地需要读取一棵目录树却不允许修改它（反之亦然）",
+      "因为 Deno 只在 --allow-all 时合并它们",
+      "因为一个标志用于本地文件，另一个用于远程文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "读取与写入分开，因为修改具有破坏性；授予其一绝不能悄然授予另一项。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "权限查询状态 'prompt' 对一项操作意味着什么？",
+    "options": [
+      "该操作被永久禁止",
+      "该操作已由命令行标志授予",
+      "该操作尚未被授予或拒绝，若有可用的提示，Deno 会在运行时询问用户",
+      "该操作仅在 --allow-all 模式下允许"
+    ],
+    "correctIndex": 2,
+    "explanation": "'prompt' 是未决定的状态：Deno 会询问用户，因此它与已授予和已拒绝都不同。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "--allow-ffi 权限守卫了什么额外能力？",
+    "options": [
+      "通过 HTTPS 获取远程模块",
+      "以子进程方式运行 shell 命令",
+      "读取环境变量",
+      "通过 FFI API 加载并调用原生共享库（.so、.dylib、.dll）"
+    ],
+    "correctIndex": 3,
+    "explanation": "加载原生库会在沙盒外执行机器代码，因此 Deno 用单独的 --allow-ffi 权限对其设防。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "Deno 进程的权限实际在哪里决定？",
+    "options": [
+      "由启动命令上的标志（以及运行时授予/撤销调用）决定，而不是由单个导入模块内的声明决定",
+      "由每个源模块中的 permissions 块决定",
+      "只由导入模块自身的 deno.json 中的设置决定",
+      "由入口文件的第一行注释标记决定"
+    ],
+    "correctIndex": 0,
+    "explanation": "权限属于进程启动而非模块，因为每个导入者共享同一宿主进程和标志。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "放在入口脚本名之后的标志会怎样，例如 `deno run main.ts --allow-read`？",
+    "options": [
+      "它们仍被解析为 Deno 标志，因为位置无关紧要",
+      "它们作为参数（Deno.args）传给程序，而不是被解释为 Deno 权限标志",
+      "Deno 会报错，让你把它们移到脚本之前",
+      "它们被完全静默忽略"
+    ],
+    "correctIndex": 1,
+    "explanation": "只有入口点之前的标记才是 CLI 标志；之后，Deno 把其余部分当作程序自身的参数。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "将 --allow-run 限定到特定命令（例如 --allow-run=git）限制了什么？",
+    "options": [
+      "生成的命令可以读取哪些文件",
+      "只限制传给任何命令的参数，而不是命令本身",
+      "Deno.Command（及类似 API）可以生成哪些可执行文件；其他命令被拒绝",
+      "生成的命令发出的 HTTP 请求"
+    ],
+    "correctIndex": 2,
+    "explanation": "命令限定的 run 授权白名单了可生成的可执行文件，因此即使存在 run 访问，其他程序仍被拒绝。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "裸 --allow-sys 授予了什么，而 --allow-sys=hostname 之类的限定形式又将其细化为何？",
+    "options": [
+      "写入 /etc 下系统文件的权限",
+      "所有网络系统调用",
+      "终止其他进程的能力",
+      "一般性的系统信息 API 访问，而限定授权则将其限制到命名的系统信息类型（hostname、uid、osRelease 等）"
+    ],
+    "correctIndex": 3,
+    "explanation": "裸 --allow-sys 开放所有系统信息查询，而限定形式则把系统调用收窄到命名的信息类型。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "关于运行时权限授予，哪项表述正确？",
+    "options": [
+      "成功的 Deno.permissions.request() 会在进程其余生命周期内授予该权限，而 revoke() 可再次撤回",
+      "一旦在运行时授予，它便持久化到磁盘供下次运行使用",
+      "请求权限会改写命令行以供下次启动",
+      "运行时授予只适用于接下来的一次 API 调用，随后过期"
+    ],
+    "correctIndex": 0,
+    "explanation": "运行时授予存在于进程内存中直到被撤销，因此它们既不持久化到磁盘，也不改写命令行。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "为什么 Deno 在受保护的副作用发生之前检查权限？",
+    "options": [
+      "因为权限检查是异步的，必须与操作竞争",
+      "这样被拒绝的写入、获取或生成绝不部分执行；调用会以 PermissionDenied 失败，而不是先行动后道歉",
+      "因为 Deno 无法撤销网络请求，但文件会回滚",
+      "只是为了产生更友好的错误信息"
+    ],
+    "correctIndex": 1,
+    "explanation": "先检查意味着被拒绝的操作在失败之前不会部分写入、发出请求或生成进程。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "Deno 导入说明符对本地 TypeScript 模块必须包含什么，而 Node 风格的解析通常省略它？",
+    "options": [
+      "package.json 依赖中的包名",
+      "确切的文件扩展名（以及磁盘上的真实 .js/.ts 文件名），因为说明符按 URL 解析",
+      "指向导出项的查询字符串",
+      "说明符中的文件 MIME 类型"
+    ],
+    "correctIndex": 1,
+    "explanation": "说明符是 URL，因此扩展名是地址的一部分，不能按同目录文件的便利规则猜测。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "`import.meta.url` 在 Deno 模块中包含什么？",
+    "options": [
+      "第一个请求的 HTTP Referer 标头",
+      "启动进程的命令行参数",
+      "模块加载所用的 URL，可作为相对解析的基准，用法如 `new URL('./x', import.meta.url)`",
+      "只是一个不含路径信息的不透明模块 id"
+    ],
+    "correctIndex": 2,
+    "explanation": "import.meta.url 是模块自身的加载来源 URL，因此它是相对 URL 解析的正确基准。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "Deno 通常什么时候下载遇到的远程模块？",
+    "options": [
+      "只在模块在运行中途首次执行时，绝不提前",
+      "只在交互模式下，CI 中从不下载",
+      "只在模块没有扩展名时下载",
+      "在为运行/检查/缓存构建模块图时，之后存入本地缓存"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deno 预先解析并缓存模块图，因此远程模块在构建模块图时下载，然后复用。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "Deno 模块中声明上的 `export` 控制什么？",
+    "options": [
+      "导入者能否通过模块命名空间访问该绑定；未导出的声明对模块外保持私有",
+      "文件是否被包含进模块图",
+      "模块是否可以使用顶层 await",
+      "模块是否通过网络获取"
+    ],
+    "correctIndex": 0,
+    "explanation": "导出定义模块的公开面；其余一切都保持在模块实例内私有。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "为什么 `await import(someVariable)` 在 Deno 中可能有风险？",
+    "options": [
+      "动态导入绕过缓存，离线时总是失败",
+      "变量的值会成为像其他导入一样解析的说明符，因此攻击者控制的值可引入意料之外的本地或远程代码",
+      "动态导入无法加载 TypeScript 模块",
+      "动态导入忽略 deno.json 导入映射"
+    ],
+    "correctIndex": 1,
+    "explanation": "计算出的说明符在运行时解析，因此不受信任的值可像字面量导入一样操纵加载。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "Deno 中的裸说明符（没有 `./`、`../`、URL 或 scheme）是什么？",
+    "options": [
+      "总是 Deno 自动搜索的全局注册表中的包",
+      "总是相对于当前工作目录",
+      "通过导入映射（及工作区/包配置）解析的名称；若无映射则解析失败",
+      "与导入者同文件夹中文件的同义词"
+    ],
+    "correctIndex": 2,
+    "explanation": "裸名称本身没有位置，只有通过已配置的导入映射或工作区才获得意义。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "两个 Deno 模块之间的循环导入在首次加载时通常会怎样？",
+    "options": [
+      "它总是先抛致命的循环错误，然后才运行任何代码",
+      "它会让每个模块在每个循环中无限复制",
+      "它会被悄然改写以移除循环",
+      "它会以提升绑定/实时绑定加载，循环中可能仍未初始化，而不是必然抛错"
+    ],
+    "correctIndex": 3,
+    "explanation": "循环仍会加载，其实时绑定在循环中途可能未初始化，而不是被直接拒绝。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "Deno 的 JSON 模块导入要求什么，而旧式 Node 风格导入不需要它？",
+    "options": [
+      "一个导入属性，例如 `with { type: 'json' }`，声明 JSON 模块类型",
+      "一个 --allow-json 权限标志",
+      "先把 JSON 转换为 .ts 包装文件",
+      "JSON 文件位于名为 json 的文件夹下"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSON 模块需要显式的类型属性，让 Deno 知道把该文件解析为 JSON 模块而非代码。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "Deno 如何处理在同一程序中两次导入同一 URL？",
+    "options": [
+      "每个导入者得到一份私有副本，顶层状态独立",
+      "两个导入者共享一个模块实例（模块状态按已解析 URL 单例）",
+      "第二次导入抛重复模块错误",
+      "每种使用的导入语句语法各创建一份副本"
+    ],
+    "correctIndex": 1,
+    "explanation": "一个已解析 URL 对应一个已求值的模块实例，所有导入者共享其顶层状态。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "`new URL('./worker.ts', import.meta.url)` 给 Deno 程序的什么，是普通 './worker.ts' 字符串给不了的？",
+    "options": [
+      "一个立即加载模块的 promise",
+      "无需 --allow-read 读取文件的权限",
+      "锚定在导入模块上的绝对文件 URL，与进程工作目录无关",
+      "导入映射中注册的裸说明符"
+    ],
+    "correctIndex": 2,
+    "explanation": "以 import.meta.url 为锚点得到绝对文件 URL，无论进程从何处启动都可用。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "deno.json 与 deno.jsonc 有何区别？",
+    "options": [
+      "deno.jsonc 只能保存 compilerOptions，而 deno.json 保存一切",
+      "deno.json 用于发布，deno.jsonc 用于运行",
+      "deno.jsonc 还允许文件中的注释（和尾随逗号）；两者是同一份配置文件",
+      "它们是给不同工具用的、无关的两个文件"
+    ],
+    "correctIndex": 2,
+    "explanation": "deno.jsonc 是同一配置文件的容许注释写法，而不是另一套配置系统。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "deno.json 顶层 'imports' 字段不做什么？",
+    "options": [
+      "它完全不影响裸说明符",
+      "它不能映射到 jsr: 或 npm: 说明符",
+      "它不能把前缀映射到文件夹",
+      "它本身不下载或安装任何东西；它只是把说明符映射到目标，由 Deno 再去解析"
+    ],
+    "correctIndex": 3,
+    "explanation": "imports 映射是纯粹的说明符重写；获取与锁定在解析阶段稍后进行。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "deno.json 中的 'lock' 字段配置什么？",
+    "options": [
+      "Deno 使用哪个锁文件（或是否禁用锁定），覆盖自动发现",
+      "运行期间源文件是否被锁定为只读",
+      "deno task 输出的格式",
+      "加密模块的可选密码"
+    ],
+    "correctIndex": 0,
+    "explanation": "lock 设置选择或禁用锁文件行为，与说明符本身的含义无关。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "deno.json 中的 'unstable' 数组做什么？",
+    "options": [
+      "把整个文件夹标记为不稳定并在 fmt 中跳过",
+      "为项目启用不稳定的 Deno 功能（例如 kv 或 webgpu），无需每次运行都传 CLI 标志",
+      "为 CI 固定 Deno 二进制版本",
+      "禁用所列文件的类型检查"
+    ],
+    "correctIndex": 1,
+    "explanation": "unstable 条目为项目开启受门控的运行时功能，而不是每次运行重复 CLI 标志。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "当 Deno 在带有自身 deno.json 的嵌套子文件夹内运行时，deno.json 的 'fmt' 或 'lint' 配置适用于哪些文件？",
+    "options": [
+      "根配置总是对所有文件胜过嵌套配置",
+      "两份配置按键合并，lint 规则取并集",
+      "最近的外层配置管辖该文件夹的文件；嵌套配置在其子树内遮蔽父配置",
+      "配置只从当前工作目录读取"
+    ],
+    "correctIndex": 2,
+    "explanation": "配置从文件向上发现，因此最近的 deno.json 管辖其自身子树。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "deno.json 的 fmt 选项 `singleQuote` 设为 true 时做什么？",
+    "options": [
+      "它把整个项目限制为一次一个引号文件",
+      "它让 JSON 配置本身使用单引号",
+      "它在生成代码中禁用两种引号风格",
+      "它让 `deno fmt` 用单引号输出字符串字面量，而不是默认的双引号"
+    ],
+    "correctIndex": 3,
+    "explanation": "它是 fmt 输出选项，因此改变 fmt 写出的引号，而不是字符串含义或配置文件语法。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "从项目中删除 deno.lock 会怎样？",
+    "options": [
+      "下一次运行/缓存解析依赖时 Deno 会重建它，在说明符的版本范围内重新解析",
+      "项目在 npm install 重建它之前无法运行",
+      "所有缓存模块都被删除",
+      "deno.json 会从头重新生成"
+    ],
+    "correctIndex": 0,
+    "explanation": "缺失的锁文件会在下次构建模块图时通过在已声明范围内重新解析而再生。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "deno.json 中的 'nodeModulesDir' 设置控制什么？",
+    "options": [
+      "Deno 用于模块缓存的文件夹名称",
+      "Deno 是否（以及如何）为 npm/node_specifier 依赖实体化 node_modules 文件夹，而不是使用其隔离缓存布局",
+      "是否根本需要 package.json",
+      "模拟哪个 Node 版本"
+    ],
+    "correctIndex": 1,
+    "explanation": "nodeModulesDir 控制是否为 npm 兼容性实体化真实的 node_modules 树，而不是仅用缓存布局。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "为什么 Deno 相对正在处理的文件查找配置，而不只是 shell 所在的文件夹？",
+    "options": [
+      "因为 Deno 完全忽略当前目录",
+      "为了避免读取子文件夹中的 deno.json",
+      "这样 deno fmt 和 deno check 等工具即使从别处调用，也能对每个文件应用正确的项目配置",
+      "只用于发布，不用于运行"
+    ],
+    "correctIndex": 2,
+    "explanation": "逐文件发现配置可让一次 CLI 调用正确格式化或检查属于不同嵌套项目的文件。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "deno.lock 伴随 deno.json 的角色是什么？",
+    "options": [
+      "deno.lock 取代 deno.json 成为唯一配置文件",
+      "deno.lock 保存增量构建的编译器输出",
+      "deno.lock 列出 deno task 的任务定义",
+      "deno.json 记录预期的说明符与配置；deno.lock 固定 Deno 必须复现的确切已解析版本与完整性哈希"
+    ],
+    "correctIndex": 3,
+    "explanation": "deno.json 以范围和映射表达意图，而 deno.lock 记录要复现的确切固定结果。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "在 Deno 中使用 node: scheme 导入能得到什么，而裸 'fs' 导入可能得不到？",
+    "options": [
+      "从 npm 注册表下载的名为 'fs' 的包",
+      "只有 TypeScript 类型定义，没有运行时代码",
+      "保证该模块忽略权限检查",
+      "对 Deno 内置 Node 兼容模块的明确、无歧义引用，无需任何 package.json 查找即可解析"
+    ],
+    "correctIndex": 3,
+    "explanation": "node: scheme 明确选择 Deno 的内置 Node 层，而不是任何同名包。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "package.json 在 Deno 优先的项目中起什么作用？",
+    "options": [
+      "它可携带 npm 依赖/脚本以便互操作，但 Deno 项目用 jsr:/npm: 说明符运行 Deno 原生代码并不需要它",
+      "任何 Deno 程序运行前都必须先有它",
+      "它出现时完全取代 deno.json",
+      "它存储 Deno 的模块缓存"
+    ],
+    "correctIndex": 0,
+    "explanation": "package.json 在 Deno 优先项目中是可选的互操作附带物，因为 jsr: 和 npm: 说明符可直接解析。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "为什么 Node 库在 Deno 下运行时可能需要 --allow-* 标志，尽管在 Node 下不需要任何标志？",
+    "options": [
+      "Node 库总是显式请求所有权限",
+      "Deno 仍对其底层使用能力（文件、网络、环境）强制其权限模型",
+      "除非传入标志，Deno 否则禁用其 Node 层",
+      "库必须逐个导入时选择加入 Deno 沙盒"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deno 的权限仍守卫 Node API 底层的能力，因此库需要对应的 --allow 标志。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "Deno 中无类型 npm 包的 @types 包如何使用？",
+    "options": [
+      "Deno 无需配置就为每个 npm 导入自动安装 @types",
+      "@types 包在运行时执行以补充缺失函数",
+      "可通过 types 声明或 compilerOptions types 等方式引用它们，让检查器看到 JS 的声明",
+      "它们只有在包也在 package.json 中时才有效"
+    ],
+    "correctIndex": 2,
+    "explanation": "@types 声明只为检查器提供信息；它们不给无类型 JavaScript 增加任何运行时行为。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "包含原生 .node 插件的 npm 包，在 Deno 中的预期行为是什么？",
+    "options": [
+      "原生插件保证与 Node 下完全一样加载",
+      "Deno 自动从源码重新编译该插件",
+      "该插件改从 Deno CDN 获取",
+      "这是有风险/不受支持的领域：原生插件一般预期无法加载，因此应优先纯 JS 替代方案"
+    ],
+    "correctIndex": 3,
+    "explanation": "原生插件是平台二进制，不在 Deno 支持面内，因此加载它预期会失败。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "`import 'node:fs'` 与 `import 'npm:some-package'` 有何根本区别？",
+    "options": [
+      "前者是 Deno 自身提供的内置 Node API；后者下载外部 npm 包并加以适配",
+      "两者都从 npm 下载，只是一个被缓存",
+      "node: 导入需要 package.json；npm: 导入不需要",
+      "node: 只是类型，npm: 只是运行时"
+    ],
+    "correctIndex": 0,
+    "explanation": "node: 命名 Deno 实现的内置 API，而 npm: 命名 Deno 下载并适配的外部包。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "--node-modules-dir 标志（及其 deno.json 设置）改变了 npm 依赖布局的什么？",
+    "options": [
+      "它改变 Deno 自身二进制的安装位置",
+      "它控制 Deno 是否创建镜像依赖的真实 node_modules 目录，而不是只用其隔离缓存",
+      "任何 npm: 导入要解析都必须有它",
+      "它在每次运行后删除 node_modules"
+    ],
+    "correctIndex": 1,
+    "explanation": "nodeModulesDir 设置决定 npm 包是以真实 node_modules 树出现还是由缓存管理。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "CommonJS npm 包的导出在 Deno 下从 ESM 导入时通常如何呈现？",
+    "options": [
+      "呈现为许多命名导出且无默认导出，与其源文件完全一样",
+      "根本无法从 ESM 导入",
+      "呈现为模块的默认导出（module.exports），因此 `import pkg from 'npm:pkg'` 是常用模式",
+      "只能通过 require() 调用，绝不能用 import"
+    ],
+    "correctIndex": 2,
+    "explanation": "CommonJS 包发布单个 exports 对象，ESM 将其呈现为默认导出。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "Node 库中 `process.env` 风格的代码在 Deno 下会怎样？",
+    "options": [
+      "它总是抛错，因为 Deno 根本没有 process 对象",
+      "它读取 deno.json 而不是环境变量",
+      "它需要 --allow-all 才能存在",
+      "Deno 提供 process 兼容全局（由 env 权限模型支撑），因此这类代码可在 --allow-env 下工作"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deno 在其自身的 env 权限模型之上模拟 Node 全局（如 process），以兼容库。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "Deno Node 兼容代码中的 __dirname 是什么？",
+    "options": [
+      "Deno 为兼容代码提供由模块位置派生的 __dirname/__filename 等 Node 风格全局",
+      "__dirname 总是 package.json 所在文件夹",
+      "按 Node 的 ESM 规则访问它会抛错且无垫片",
+      "它总是返回当前工作目录"
+    ],
+    "correctIndex": 0,
+    "explanation": "__dirname 作为由当前模块位置派生的兼容全局提供。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "Deno.serve 向调用者返回什么？",
+    "options": [
+      "一个服务器句柄（带绑定地址和 shutdown 方法），独立于逐请求处理器",
+      "处理器产生的第一个 Response",
+      "仅以字符串形式返回监听端口号",
+      "什么都不返回；Deno.serve 是无句柄的即发即忘"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deno.serve 返回一个服务器对象，调用者据此检查绑定地址并关闭服务器。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "Deno.serve 处理器除 Request 外收到的第二个参数是什么？",
+    "options": [
+      "可直接写入的可写响应流",
+      "连接信息（例如远程地址），描述请求来自何处",
+      "deno.json 配置对象",
+      "仅 HTTP 版本字符串"
+    ],
+    "correctIndex": 1,
+    "explanation": "处理器的第二个参数携带连接元数据，例如客户端的远程地址。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "为何状态码 204 或 304 的 Response 必须有 null 主体？",
+    "options": [
+      "因为 Deno.serve 会悄然剥离主体并损坏响应",
+      "因为浏览器无论如何忽略 204 的主体，所以 Deno 只是风格上禁止",
+      "这些状态码禁止消息主体，用主体和此类状态构造 Response 会抛错",
+      "这只针对 HEAD 请求，不针对显式构造的 204/304"
+    ],
+    "correctIndex": 2,
+    "explanation": "204/304 响应必须无主体，Response 构造器强制这一点，而不是发出非法主体。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "没有路由器的情况下，Deno.serve 处理器如何区分 GET /users/42 与 GET /users/43？",
+    "options": [
+      "Deno.serve 按路径段自动调用不同处理器",
+      "只能通过向 Deno.serve 选项注册路由",
+      "通过检查编码路径的 Host 标头",
+      "解析 req.url（例如 new URL(req.url).pathname）并在处理器中按路径/方法分支"
+    ],
+    "correctIndex": 3,
+    "explanation": "处理器接收完整 Request，因此路由就是解析 req.url 并按路径和方法分支。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "高层来看，Deno.serve 如何支持处理器中的 WebSocket 升级？",
+    "options": [
+      "处理器可升级连接（例如通过 Web 标准升级助手），然后通过套接字通信",
+      "任何升级都必须放弃 Deno.serve 并使用原始 TCP 监听器",
+      "WebSocket 需要每条连接单独调用一次 Deno.serve",
+      "升级请求由内置回显服务自动处理"
+    ],
+    "correctIndex": 0,
+    "explanation": "升级处理在处理器内部通过 Web 标准升级助手完成，然后通过套接字收发消息。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "Response.json(data) 除 JSON.stringify 外还做什么？",
+    "options": [
+      "它只用更快的原生编码器压缩 JSON",
+      "它序列化值并为你设置 application/json 内容类型",
+      "它还自动把状态设为 201",
+      "它流式发送值而不驻留内存"
+    ],
+    "correctIndex": 1,
+    "explanation": "Response.json 既序列化又把载荷标记为 application/json，省去手动标头。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "处理器如何为 Deno.serve 响应设置 Cookie？",
+    "options": [
+      "只能通过框架专用助手；原始 Response 无法设置 Cookie",
+      "返回特殊 Cookie 对象而非 Response",
+      "在返回的 Response 上设置 Set-Cookie 标头（通过 Headers，含用于多个 Cookie 的 append）",
+      "Cookie 必须由客户端通过 fetch 选项设置"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cookie 通过 Set-Cookie 标头传递，任何 Response 都可通过其 Headers 对象携带。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "什么信号向框架表明 Deno.serve 处理器已完成工作？",
+    "options": [
+      "对 Request 对象调用 res.close()",
+      "发送 null 主体",
+      "无值返回退出函数会自动计为 200 空响应",
+      "返回（或解析为）一个 Response；在那之前该请求一直处于飞行中"
+    ],
+    "correctIndex": 3,
+    "explanation": "在 Response 的 promise 结算之前，请求一直处于飞行中；返回它就是处理器完成工作的方式。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "Deno.serve 的 onListen 选项收到什么？",
+    "options": [
+      "服务器实际监听后绑定的监听地址（主机名/端口）",
+      "处理器运行前的每个传入请求",
+      "仅在绑定失败时收到错误",
+      "已启动的 deno.json 任务"
+    ],
+    "correctIndex": 0,
+    "explanation": "onListen 在监听成功后报告实际绑定的主机名/端口，包括操作系统分配的端口。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "非 root 用户用 Deno.serve 绑定 80 等特权端口时，适用哪些权限与端口限制？",
+    "options": [
+      "Deno 对端口 80 自动提权到 root",
+      "它仍然需要 --allow-net，而操作系统可能独立于 Deno 拒绝非特权用户使用特权端口",
+      "端口 80 因为是默认端口而从不需要 --allow-net",
+      "绑定端口 0 可完全避开网络权限"
+    ],
+    "correctIndex": 1,
+    "explanation": "特权端口是叠加在 Deno 网络权限之下的操作系统限制，因此两者都必须允许绑定。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "服务器回复 404 时 fetch() 解析为什么？",
+    "options": [
+      "以需调用者捕获的 HttpError 拒绝",
+      "以状态 404 的 Response 解析——HTTP 错误状态不是拒绝；只有网络层失败才拒绝",
+      "以 undefined 解析，因为 404 响应没有主体",
+      "自动重试直到出现 2xx"
+    ],
+    "correctIndex": 1,
+    "explanation": "fetch 只在网络层失败时拒绝；404 等 HTTP 状态正常解析，供调用者检查。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "如何用 fetch() 流式发送大主体或生成的主体，而不是缓冲字符串？",
+    "options": [
+      "fetch 只接受字符串和 Uint8Array 主体",
+      "把 method 设为 'STREAM' 并把生成器作为 body",
+      "把 ReadableStream（必要时用 duplex 模式）作为请求主体传入",
+      "大主体必须拆成许多 GET 请求"
+    ],
+    "correctIndex": 2,
+    "explanation": "ReadableStream 主体让 fetch 增量发送生成的数据，而不是先全部缓冲。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "fetch() 的 redirect: 'manual' 选项改变了什么？",
+    "options": [
+      "若可能发生重定向，fetch 拒绝发送请求",
+      "fetch 跟随重定向但把 POST 改写为 GET 而不告知你",
+      "fetch 在错误对象中暴露重定向链",
+      "fetch 返回 3xx 响应本身，而不是跟随 Location 标头"
+    ],
+    "correctIndex": 3,
+    "explanation": "手动重定向模式把 3xx 响应交给调用者，而不是透明地跟随 Location。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "为何 URL 良构且主机存在时 fetch() 在 Deno 中仍可能拒绝？",
+    "options": [
+      "网络层原因（DNS、TLS、连接被拒绝）或缺少 --allow-net 授权会拒绝该 promise",
+      "任何非 2xx 状态都会拒绝它",
+      "fetch 除非 GET 提供了主体否则拒绝",
+      "响应不是 JSON 时 fetch 拒绝"
+    ],
+    "correctIndex": 0,
+    "explanation": "DNS、TLS、连接和权限失败都会在有任何 HTTP 状态可报告之前拒绝 fetch。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "对 URL 对象修改 url.searchParams 时会怎样？",
+    "options": [
+      "它返回副本，原 URL 不变",
+      "它就地更新 URL 的查询字符串，因此 url.href 反映该变化",
+      "它只影响下一次 fetch 调用，不影响 url.href",
+      "它还会编码已有路径"
+    ],
+    "correctIndex": 1,
+    "explanation": "searchParams 是 URL 的实时视图，因此修改它会就地重写 href 的查询字符串。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "相对 fetch()，Deno 如何处理 WebSocket 客户端连接？",
+    "options": [
+      "WebSocket 是带协议标头的 fetch 调用所执行的升级",
+      "WebSocket 由 Deno.connect 用 HTTP 动词打开",
+      "WebSocket 是单独的 Web 标准 API（仍受 net 权限门控），不是 fetch 选项",
+      "WebSocket 在客户端需要 http-server 主题的 Deno.serve"
+    ],
+    "correctIndex": 2,
+    "explanation": "WebSocket 是自身受权限门控的套接字 Web API，与 fetch 的请求/响应模型分开。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "当 fetch() 跟随 POST 到 302 响应的重定向时，方法和主体会怎样？",
+    "options": [
+      "POST 及其主体被原样重发到每个重定向目标",
+      "fetch 完全拒绝为 POST 请求跟随 302 重定向",
+      "方法仍为 POST，但主体被转换为查询字符串",
+      "后续请求变为 GET 且原主体被丢弃，按标准重定向方法重写规则"
+    ],
+    "correctIndex": 3,
+    "explanation": "重定向处理在 fetch 跟随 Location 前把 301/302/303 的非 GET/HEAD 方法重写为 GET（并丢弃主体）。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "在 Deno 中通常如何用 fetch() 发送 multipart/form-data？",
+    "options": [
+      "传入 FormData 主体；fetch 自动生成边界与内容类型",
+      "手动拼接字符串并用你自创的固定边界",
+      "只能用 Deno.connect 原始套接字；fetch 无法发送 multipart",
+      "把整个主体 base64 编码为 JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "FormData 主体让 fetch 自动生成 multipart 边界与内容类型。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "服务器端 Deno 脚本中 fetch() 对 '/api' 等相对 URL 做什么？",
+    "options": [
+      "它自动按 localhost:8000 的 8000 端口解析",
+      "它没有可供解析的基准 URL（不像浏览器页面），因此除非提供绝对 URL 否则失败",
+      "它按入口文件在磁盘上的目录解析",
+      "它按传给 Deno.serve 的最后一个 URL 解析"
+    ],
+    "correctIndex": 1,
+    "explanation": "服务器端的 fetch 没有页面基准 URL，因此以斜杠开头的相对 URL 无法被绝对解析。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "Deno 的 fetch 风格 API 依赖什么额外属性来取消进行中的请求？",
+    "options": [
+      "用相同 URL 再调用一次 fetch 来取消",
+      "设置服务器必须遵守的超时标头",
+      "选项中传入的 AbortSignal，通常来自调用者可中止的 AbortController",
+      "丢弃所有引用并让 GC 可靠地取消它"
+    ],
+    "correctIndex": 2,
+    "explanation": "取消通过 fetch 选项中的 AbortSignal 进行，通常由 AbortController 提供。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "为何对非常大的文件偏好流式读取（open/read 分块或可读流）而非 Deno.readFile？",
+    "options": [
+      "流式更快，因为操作系统即时压缩分块",
+      "readFile 拒绝超过固定大小上限的文件",
+      "流式以分块处理文件，内存有界，而不是把整个文件加载到一个 Uint8Array",
+      "流式对已打开文件跳过权限检查"
+    ],
+    "correctIndex": 2,
+    "explanation": "分块流式限制内存占用，而 readFile 把整个文件实体化在一个缓冲区中。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "Deno.truncate 对已打开的文件做什么？",
+    "options": [
+      "它删除文件并同名重建为空文件",
+      "它把文件开头若干字节复制到内存作预览",
+      "它只改变文件的访问时间戳",
+      "它把文件调整为给定字节数，缩小时丢弃越过该点的数据"
+    ],
+    "correctIndex": 3,
+    "explanation": "truncate(pathOrRid, len) 直接设定文件长度，适合截断日志或预分配空间。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "在 Deno 中如何不读内容就检查路径是否存在？",
+    "options": [
+      "调用 Deno.stat（或需要符号链接语义时用 lstat）并处理 NotFound，通常经一个小助手函数",
+      "用 readTextFile 读取它，并把空字符串当作缺失",
+      "对文件路径使用 Deno.readDir",
+      "没有受支持的办法；存在性检查被禁止"
+    ],
+    "correctIndex": 0,
+    "explanation": "stat 回答存在性与元数据，无需读取文件内容的成本或副作用。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "Deno.makeTempDir 与 makeTempFile 创建什么？",
+    "options": [
+      "在当前工作目录中名为 'tmp' 的空文件",
+      "唯一命名的临时目录/文件（自动生成名称），用于临时工作",
+      "项目中最大文件的副本",
+      "保证进程退出时自动删除的目录"
+    ],
+    "correctIndex": 1,
+    "explanation": "临时 API 生成无冲突的临时路径，不像固定的 'tmp' 名称会在并发运行时相撞。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "Deno.link(existingPath, newPath) 创建什么？",
+    "options": [
+      "把目标路径存为文本的符号链接",
+      "文件在新名称下的压缩副本",
+      "硬链接：另一个指向同一底层文件/inode 的目录名",
+      "只包含原路径字符串的快捷方式文件"
+    ],
+    "correctIndex": 2,
+    "explanation": "硬链接共享一个 inode，因此两个名称看到相同内容与元数据变化；symlink() 是存储路径的替代方式。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "Deno.realPath(path) 对含符号链接的路径返回什么？",
+    "options": [
+      "原样返回存储的符号链接目标，未解析",
+      "只返回路径的最后一个文件名组件",
+      "适合 import() 的文件 URL 字符串",
+      "已解析符号链接（并折叠 . / .. 段）的规范绝对路径"
+    ],
+    "correctIndex": 3,
+    "explanation": "realPath 跟随整条链接链到规范位置，不同于 readLink 报告单个存储目标。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "对已打开的 Deno.FsFile 做 stat 能告诉你什么，而按名 Deno.stat(path) 可能告诉不了？",
+    "options": [
+      "该已打开句柄的元数据（大小、时间、类型），无需重新解析路径名",
+      "仅文件内容，如 read",
+      "没有任何额外信息；两者在每种情况下都完全相同",
+      "持有该文件的其他进程数"
+    ],
+    "correctIndex": 0,
+    "explanation": "通过已打开句柄 stat 描述该文件对象本身，避免任何路径重新解析竞态。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "Deno.remove(path, { recursive: true }) 做什么而普通形式不做？",
+    "options": [
+      "它还删除到根为止的父目录",
+      "它删除路径下非空的目录树，而不是对非空目录失败",
+      "它把路径移到回收站文件夹而不是取消链接",
+      "它不需要写入权限"
+    ],
+    "correctIndex": 1,
+    "explanation": "递归删除选择删除非空目录树，而普通形式拒绝触碰此类目录。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "Deno.chmod(path, 0o755) 需要哪种权限，它改变什么？",
+    "options": [
+      "--allow-read，它把所有权改为调用者",
+      "--allow-net，它改变文件的 URL 权限",
+      "--allow-write，它改变文件的权限位（模式）",
+      "--allow-sys，它改变进程 uid"
+    ],
+    "correctIndex": 2,
+    "explanation": "chmod 改变模式位并归类为写入操作，因此需要写入权限。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "Deno.stat 对符号链接本身（对比 Deno.lstat）报告什么？",
+    "options": [
+      "两者总是描述目标；没有区别",
+      "两者总是描述链接本身",
+      "stat 返回链接目标字符串，而 lstat 跟随它",
+      "lstat 描述链接本身；stat 跟随链接并描述目标——这对的存在就是为了让该选择显式化"
+    ],
+    "correctIndex": 3,
+    "explanation": "stat 跟随链接到其目标，而 lstat 描述链接本身，使该选择显式化。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "对已调用 preventDefault() 的可取消事件，dispatchEvent 返回什么值？",
+    "options": [
+      "总是 true，因为返回值报告的是监听器数量",
+      "该次分发运行的监听器数量",
+      "undefined，因为 Web 模型中 dispatchEvent 没有返回值",
+      "false，表明事件已被取消；否则 dispatchEvent 返回 true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Web 模型把 dispatchEvent 的布尔返回值作为可取消事件的取消信号。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "AbortController 给 Deno 中的 Web 平台 API 提供什么？",
+    "options": [
+      "一个信号，让调用者取消 fetch 等异步操作，并有监听器响应取消",
+      "一种自动重启已完成 fetch 的方式",
+      "一种即使无人监听信号也会强制执行的超时",
+      "仅 TypeScript 类型；无运行时行为"
+    ],
+    "correctIndex": 0,
+    "explanation": "AbortController 的信号是取消通道，fetch 等异步 API 在被中止时遵守它。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "与浏览器相比，Deno 中的 setTimeout 与 setInterval 行为如何？",
+    "options": [
+      "它们在当前调用栈结束前同步运行",
+      "它们是标准 Web 定时器全局：回调在后续事件循环轮次运行，并保持存活（且使进程存活）直到被清除",
+      "它们不可用；Deno 要求改用 Deno.sleep",
+      "fetch 进行中时定时器自动暂停"
+    ],
+    "correctIndex": 1,
+    "explanation": "定时器是普通 Web 全局，其待定回调也让 Deno 进程保持存活直到被清除。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "structuredClone(value) 给你的什么，是 JSON.parse(JSON.stringify(value)) 给不了的？",
+    "options": [
+      "与原值共享嵌套对象的浅拷贝",
+      "仅一种更快地把值序列化为字符串的方式",
+      "保留 Date、Map、Set、类型化数组及 undefined 值结构的深克隆，而 JSON 往返会丢弃或字符串化它们",
+      "通过序列化源码还复制函数的克隆"
+    ],
+    "correctIndex": 2,
+    "explanation": "structuredClone 保留 JSON 往返会破坏的富对象类型与 undefined 槽位。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "全局 CustomEvent 在 Deno 中比普通 Event 多了什么？",
+    "options": [
+      "自动分发到进程中所有 EventTarget",
+      "保证事件从 Worker 冒泡到主线程",
+      "分发后取消默认行为的能力",
+      "事件对象上供监听器读取的 detail 载荷"
+    ],
+    "correctIndex": 3,
+    "explanation": "CustomEvent 只是给普通事件加了一个供监听器消费的 detail 载荷。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "在 EventTarget 上用 { once: true } 添加事件监听器改变了什么？",
+    "options": [
+      "监听器在第一次调用后自动移除",
+      "监听器有生之年只能添加一次，即使在触发前",
+      "它把监听器延后到微任务",
+      "它让 dispatchEvent 返回监听器数量"
+    ],
+    "correctIndex": 0,
+    "explanation": "once:true 在触发后自动移除监听器，因此后续分发不再调用它。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "performance.now() 给你的什么，是 Date.now() 给不了的？",
+    "options": [
+      "按区域设置格式化的墙钟时间字符串",
+      "用于测量持续时间的单调高分辨率时间戳（毫秒，含亚毫秒精度）",
+      "进程启动时间",
+      "适合用作加密种子随机数的安全随机时间戳"
+    ],
+    "correctIndex": 1,
+    "explanation": "performance.now() 是单调高分辨率的，不同于可能跳变的墙钟 Date.now()。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "同步代码、已解析 promise 的 .then 回调、queueMicrotask 与 setTimeout(..., 0) 回调按什么顺序运行？",
+    "options": [
+      "先定时器，再 promise 回调，再同步代码",
+      "四者无论类型都按注册顺序排队",
+      "先同步代码，再微任务（promise 回调与 queueMicrotask），再在后续轮次运行定时器回调",
+      "Deno 中 setTimeout(0) 表现为微任务"
+    ],
+    "correctIndex": 2,
+    "explanation": "微任务（promise 与 queueMicrotask）总是在下个定时器/宏任务轮次之前排空。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "未启用 fatal 时，TextDecoder 对无效 UTF-8 字节做什么？",
+    "options": [
+      "在第一个无效字节处抛 TypeError",
+      "悄然丢弃无效字节，其余部分保持完全对齐",
+      "把字节重解释为 Latin-1 以保留每个字节值",
+      "对每个无效序列用 Unicode 替换字符 U+FFFD 代替，而不是抛错"
+    ],
+    "correctIndex": 3,
+    "explanation": "非致命解码遵循 Encoding 标准的替换行为，而 { fatal: true } 选择抛错。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "crypto.getRandomValues 对输出缓冲区大小有什么限制？",
+    "options": [
+      "若请求数组大于 65536 字节则抛错，因此调用者必须分块填充大缓冲区",
+      "它接受任意大小缓冲区，无限制",
+      "它不告诉调用者就悄然在 1024 字节处截断输出",
+      "为安全它把缓冲区限制为恰好 32 字节"
+    ],
+    "correctIndex": 0,
+    "explanation": "65536 字节上限阻止一次调用意外分配巨大内存；生成大量随机数据应分多次调用。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "当显式传入非标准命名的文件（如 `deno test sum.ts`）时发生什么？",
+    "options": [
+      "它运行该显式命名文件的测试，尽管普通 `deno test` 的发现会跳过其文件名",
+      "它仍拒绝，因为只有 *_test 文件可运行",
+      "它运行该文件，但因 Deno.test 在模式外被忽略而报告零个测试",
+      "它先把文件重命名为 sum_test.ts 再运行"
+    ],
+    "correctIndex": 0,
+    "explanation": "显式文件参数绕过文件名发现模式，而裸 `deno test` 只发现常规测试名称。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "Deno 测试可以是异步的吗，运行器如何对待返回的 promise？",
+    "options": [
+      "不能：异步函数即发即忘，测试总是立刻通过",
+      "可以：异步测试函数会被 await，拒绝会让测试失败",
+      "异步测试需要 --allow-async 标志",
+      "异步测试只在 deno bench 下运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "运行器 await 异步测试函数，因此被拒绝的 promise 会让测试失败，而不是与之竞速越过。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "测试结束时 Deno.test 的默认净化器检查什么？",
+    "options": [
+      "只检查断言至少被调用过一次",
+      "用 deno fmt 规则检查测试文件的格式",
+      "测试留下的泄漏异步操作、未关闭资源和定时器；若有残留则测试失败",
+      "检查没有 console.log 输出"
+    ],
+    "correctIndex": 2,
+    "explanation": "净化器会让泄漏操作或资源的测试失败，捕获缺少的清理——它否则会在后续运行中不稳定。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "Deno 运行器中的测试步骤（t.step）是什么？",
+    "options": [
+      "在自身进程中运行的整个独立测试文件",
+      "测试内的基准测量",
+      "不稳定测试的重试机制",
+      "测试内的命名子步骤，其通过/失败与父测试分开报告"
+    ],
+    "correctIndex": 3,
+    "explanation": "步骤是单个测试内的命名子单元，嵌套在父测试下报告。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "如何为单个 Deno 测试关闭某个特定净化器？",
+    "options": [
+      "在 Deno.test 选项对象中传入匹配选项（sanitizeOps / sanitizeResources / sanitizeExit）",
+      "只能把 deno.json 的 test.sanitize 改为 false 全局关闭",
+      "在测试上方加注释标记以禁用所有检查",
+      "净化器无法逐测试更改"
+    ],
+    "correctIndex": 0,
+    "explanation": "sanitizeOps:false 等逐测试选项把例外限定到该测试的检查。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "`deno test` 默认对测试文件做类型检查吗？",
+    "options": [
+      "不：测试只做转译，如打包器一样",
+      "是：除非传入 --no-check，否则测试像其他 Deno 代码一样做类型检查",
+      "只在 --allow-all 时做",
+      "只在文件还通过 deno lint 时做"
+    ],
+    "correctIndex": 1,
+    "explanation": "测试默认做类型检查，原因与运行相同；--no-check 是显式的退出方式。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "`deno test --filter <pattern>` 对什么进行匹配？",
+    "options": [
+      "测试内的断言消息",
+      "仅磁盘上的文件路径",
+      "测试（及步骤）名称：只有名称匹配模式的测试才运行",
+      "环境变量值"
+    ],
+    "correctIndex": 2,
+    "explanation": "--filter 对测试与步骤名称匹配，选择哪些已注册测试执行。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "`deno bench` 测量什么而 `deno test` 不测量？",
+    "options": [
+      "测试是否通过类型检查",
+      "每行代码的覆盖率",
+      "仅泄漏定时器造成的内存泄漏",
+      "基准函数运行多久/多快，报告耗时而非通过/失败正确性"
+    ],
+    "correctIndex": 3,
+    "explanation": "bench 以重复计时测量执行速度，而 test 断言通过/失败的正确性。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "Deno 测试经 JSR 使用时，常规断言包的来源是哪个？",
+    "options": [
+      "JSR 的 @std/assert（jsr:@std/assert），像其他 Deno 依赖一样导入",
+      "总是 Node assert 模块，没有 Deno 替代品",
+      "内置于 deno.json 任务的断言",
+      "lint 引擎的规则断言"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSR 上的 @std/assert 是 Deno 测试导入的标准断言库。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "`deno test --doc` 做什么？",
+    "options": [
+      "为每个导出符号生成 HTML 文档",
+      "对 JSDoc/文档示例中嵌入的代码块做类型检查（并可运行）",
+      "自动把测试名称写入 README 文件",
+      "把文档注释当作步骤运行测试"
+    ],
+    "correctIndex": 1,
+    "explanation": "--doc 把文档注释中的围栏代码当作可检查的片段，让示例保持诚实。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "deno lint 能否使用内置之外的自定义 lint 规则？",
+    "options": [
+      "不能：只能运行内置的推荐集",
+      "能：项目可通过 deno.json 中的 lint 插件/配置添加自定义 lint 规则",
+      "自定义规则只在编辑器中运行，CLI 中从不运行",
+      "自定义规则需要 fork Deno 本身"
+    ],
+    "correctIndex": 1,
+    "explanation": "可通过 lint 插件配置贡献自定义 lint 规则，扩展内置规则集。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "`deno-lint-ignore` 注释如何抑制诊断？",
+    "options": [
+      "它们是 lint 总是忽略的普通注释，没有抑制效果",
+      "只有 deno fmt 理解它们，以跳过下一行的格式化",
+      "`// deno-lint-ignore <rule>` 放在某行上方时在该处抑制该规则，而顶部的全文件形式则全文件抑制",
+      "它们必须放在违规代码之后才生效"
+    ],
+    "correctIndex": 2,
+    "explanation": "lint 抑制注释按位置限定范围：特定形式抑制下一行，顶部全文件形式抑制整个文件。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "`deno fmt` 还会格式化 Deno 项目中的哪些非 TypeScript 文件？",
+    "options": [
+      "只格式化 .ts 与 .tsx 文件；其他扩展名都报错",
+      "二进制文件，它把它们重写为文本形式",
+      "deno.lock，它以规范格式再生它",
+      "支持的数据/散文文件，例如 JSON、JSONC、YAML 与 Markdown，与 JS/TS 一起"
+    ],
+    "correctIndex": 3,
+    "explanation": "fmt 是多语言格式化器：它遍历项目中识别的文本格式，而不只是 TypeScript 源文件。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "fmt 的 `proseWrap` 选项对 Markdown 文件控制什么？",
+    "options": [
+      "Markdown 中长散文行是重排到 lineWidth（'always'）、保持原样（'preserve'），还是从不换行（'never'）",
+      "Markdown 内代码块的缩进",
+      "Markdown 文件是否被格式化",
+      "TypeScript 函数签名的换行"
+    ],
+    "correctIndex": 0,
+    "explanation": "proseWrap 管 fmt 时的 Markdown 段落重排，与代码行换行无关。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "`deno lint --fix` 做什么而普通 `deno lint` 不做？",
+    "options": [
+      "它在 lint 后格式化文件",
+      "它把可修复规则违规的自动修复直接应用到文件",
+      "它删除含违规的文件",
+      "它在 lint 后运行测试套件"
+    ],
+    "correctIndex": 1,
+    "explanation": "--fix 直接应用 lint 诊断中可自动修复的子集，超出普通 lint 的报告范围。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "`deno fmt` 默认用什么缩进，哪个选项可改变它？",
+    "options": [
+      "默认制表符，只能手动编辑文件改变",
+      "默认四个空格，固定且无选项可改",
+      "默认两个空格，用 indentWidth fmt 选项（或 --indent-width 标志）改变",
+      "缩进自动跟随每个文件的 editorconfig"
+    ],
+    "correctIndex": 2,
+    "explanation": "规范输出用两个空格缩进，除非 indentWidth 对该次运行或项目另有说明。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "deno.json 的 lint.rules 包含/排除与 lint 顶层排除路径有何不同？",
+    "options": [
+      "它们是同一设置的两种拼写",
+      "rules 设置选择文件，而顶层 exclude 选择规则",
+      "两者只影响 deno fmt，不影响 lint",
+      "rules 的包含/排除/标签选择适用哪些规则诊断，而排除路径则让整个文件跳过 lint"
+    ],
+    "correctIndex": 3,
+    "explanation": "规则设置按标签/名称选择诊断，而顶层排除让整个文件跳过该工具。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "在 deno.json lint 配置中排除 'recommended' 之类的规则标签有什么效果？",
+    "options": [
+      "它关闭带该标签的整组规则，而不是逐个列出每条规则",
+      "它把每个文件排除出 lint",
+      "它让 lint 把那些规则当作格式规则",
+      "它从 Deno 二进制中删除那些规则"
+    ],
+    "correctIndex": 0,
+    "explanation": "排除 recommended 标签一次性禁用整组规则，而不是逐条禁用。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "为何 `deno fmt` 的输出可能让期待固定个人风格的人感到意外？",
+    "options": [
+      "fmt 随机化布局以避免风格争论",
+      "除其选项外无可配置的团队风格，fmt 一致地应用 Deno 的规范格式化选择（换行、引号与间距规则）",
+      "fmt 委托给编辑器设置，随机器而异",
+      "fmt 只格式化它从未见过的文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "fmt 强制 Deno 的规范布局选择，它可能与任何团队的手动风格不同。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "deno.json 中 lint 排除路径与 fmt 排除路径重叠有什么效果？",
+    "options": [
+      "重叠是配置错误，会让两个工具都失败",
+      "即使分开列出，lint 排除也会自动成为 fmt 排除",
+      "每个工具遵守自己的排除列表；重叠条目只是让两个工具都跳过相同文件",
+      "对 lint 也排除的文件，fmt 排除被忽略"
+    ],
+    "correctIndex": 2,
+    "explanation": "排除是逐工具的列表，因此重叠意味着两个工具都跳过相同的生成文件。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "deno task 命令如何与 shell 配合执行？",
+    "options": [
+      "直接以 execve 风格执行，不解析运算符",
+      "通过 Deno 自己的 JavaScript 求值器，而不是 shell",
+      "通过系统 shell（sh/cmd 语义），因此命令中的 && 与管道等 shell 运算符按原样工作",
+      "只运行第一个词；其余成为它的参数"
+    ],
+    "correctIndex": 2,
+    "explanation": "任务命令是 shell 行，因此 &&、管道和重定向等运算符完全按 shell 决定行事。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "deno task 的命令以非零退出时，`deno task` 本身做什么？",
+    "options": [
+      "它重试一次命令，然后报告成功",
+      "它以 0 退出，因为任务失败只是警告",
+      "它改写命令，自动移除失败步骤",
+      "它传播失败：deno task 以非零退出并报告任务失败，而不是假装成功"
+    ],
+    "correctIndex": 3,
+    "explanation": "任务退出状态镜像底层 shell 命令，因此 CI 与脚本可依赖 deno task 的退出码。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "一个 deno task 可以依赖另一个 task 吗？",
+    "options": [
+      "可以：任务可声明依赖其他任务，它们在命令之前运行",
+      "不能：任务总是扁平的单个命令，没有组合",
+      "只能通过编辑 package.json 脚本",
+      "依赖在依赖任务完成后运行"
+    ],
+    "correctIndex": 0,
+    "explanation": "任务依赖声明让命名的前置任务在依赖命令开始前完成运行。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "在某个 deno task 依赖内导出的环境变量会泄漏到下一个依赖或主任务命令吗？",
+    "options": [
+      "会：所有依赖共享一个持久 shell 会话及其导出",
+      "不会：每个依赖/命令都是自身 shell 进程，因此导出不相互持久",
+      "只有 DENO_ 开头的变量在任务步骤间泄漏",
+      "deno task 结束后导出泄漏到父终端"
+    ],
+    "correctIndex": 1,
+    "explanation": "每步单独的 shell 调用意味着导出变量等状态只在该命令期间存在。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "deno task 对象形式除命令外还可携带哪些额外字段？",
+    "options": [
+      "只有命令字符串；对象形式不接受其他字段",
+      "无人值守运行的 cron 排期",
+      "在任务列表中显示的描述，以及前置任务的 dependencies 列表",
+      "运行前要删除的文件列表"
+    ],
+    "correctIndex": 2,
+    "explanation": "对象任务（{ command, description, dependencies }）为纯字符串任务增添文档与前置条件。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "当 deno.json tasks 与 package.json scripts 定义同名任务时，对 `deno task` 哪一个胜出？",
+    "options": [
+      "package.json 脚本总是胜过 deno.json",
+      "deno task 因歧义报错，两者都不运行",
+      "两者都运行，先 deno.json 再 package.json",
+      "deno.json 任务优先；同名的 package.json 脚本被遮蔽"
+    ],
+    "correctIndex": 3,
+    "explanation": "deno.json 是 Deno 优先的配置源，因此其任务定义遮蔽同名的 package.json 脚本。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "在 deno.json 任务对象形式中，一个 deno task 如何依赖另一个 task？",
+    "options": [
+      "把另一个任务列入该任务的 dependencies 数组；依赖在任务自身命令运行前完成",
+      "在命令前加方括号内的另一任务名称作为前缀",
+      "任务无法依赖；你必须复制命令",
+      "用依赖命名任务文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "任务对象上的 dependencies 数组列出在其自身命令之前按序执行的任务。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "deno task 声明依赖时，依赖相对任务命令按什么顺序运行？",
+    "options": [
+      "任务命令先运行，然后依赖在它之后清理",
+      "依赖先运行（按声明顺序），然后任务自身命令运行",
+      "所有依赖与命令并发运行",
+      "依赖只在命令失败时运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "依赖是前置条件，因此它们先完成，任务命令随后运行。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "运行 deno task 时，任务名之后的额外参数如何传递？",
+    "options": [
+      "除非任务选择加入，否则被丢弃",
+      "它们成为随后要运行的新任务名",
+      "它们被追加到任务命令（配置的命令行之后），作为程序参数到达程序",
+      "它们改作为环境变量传递"
+    ],
+    "correctIndex": 2,
+    "explanation": "尾随参数被追加到已配置的命令行，作为程序自身参数到达。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "deno task 的工作目录在哪里？",
+    "options": [
+      "总是工作区根，与调用文件夹无关",
+      "总是包含 deno.json 的文件夹，即使在嵌套成员中也是如此",
+      "用户主目录",
+      "调用 deno task 的目录（项目根发现不会为命令悄然 cd）"
+    ],
+    "correctIndex": 3,
+    "explanation": "任务命令继承调用者当前目录，因为运行器只是就在那里生成它们。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "`name` 选项在 `new Worker(url, { name: 'parser' })` 中做什么？",
+    "options": [
+      "它把 worker 注册为名为 'parser' 的 deno task",
+      "它命名 worker 允许读取的文件",
+      "它设置主线程的标题栏文本",
+      "它把 worker 脚本内 worker 的 self.name 设为该标签"
+    ],
+    "correctIndex": 3,
+    "explanation": "name 选项是调试/身份标签，以 self.name 形式暴露给 worker。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "main 如何用 MessageChannel 创建到 worker 的私有消息通道？",
+    "options": [
+      "创建 MessageChannel，用 transfer 把一个端口 postMessage 给 worker，然后双方使用各自端口端",
+      "Worker 无法接收端口；只有整 worker postMessage",
+      "MessageChannel 只在浏览器两个标签间工作，从不在 worker 中",
+      "通道通过以字符串 'channel' 调用 postMessage 创建"
+    ],
+    "correctIndex": 0,
+    "explanation": "转移 MessagePort 让主线程和 worker 通过该专用端口通信，而不是 worker 的默认端口。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "对同一导入 URL，worker 是否与主线程共享已求值的模块实例（顶层状态）？",
+    "options": [
+      "是：模块单例在所有线程间进程范围共享",
+      "否：worker 求值导入模块的自身副本，因此顶层状态按线程独立",
+      "只对 https 模块共享，本地文件模块不共享",
+      "只在两者显式使用 type: 'module' 时共享"
+    ],
+    "correctIndex": 1,
+    "explanation": "每个线程都有自己的模块图求值，因此 worker 中的计数器不影响主线程的副本。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "Deno worker 的全局作用域为消息与生命周期暴露哪些全局？",
+    "options": [
+      "包含 document 与 location.reload 的完整 DOM window",
+      "只有 fetch，完全没有消息全局",
+      "self 上的 worker 作用域 API，如 postMessage、onmessage、close 与 name，而不是 window/document",
+      "与主线程相同的 Deno 全局，包括父进程的 Deno.args"
+    ],
+    "correctIndex": 2,
+    "explanation": "Worker 运行于 DedicatedWorkerGlobalScope，它提供消息/生命周期钩子但无 DOM window。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "与浏览器页面相比，Deno Web Worker 内缺少哪种能力？",
+    "options": [
+      "Worker 内定时器与 fetch 不可用",
+      "Worker 不能使用 TextEncoder 或 crypto",
+      "Worker 不能从 URL 导入模块",
+      "Worker 全局作用域中不可用 document/window 操作等 DOM API"
+    ],
+    "correctIndex": 3,
+    "explanation": "Worker 作用域以线程隔离换取 DOM 访问；UI 工作留在主线程。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "Deno 中 worker 脚本通常如何可移植地引用？",
+    "options": [
+      "用由 import.meta.url 构建的 URL，例如 new Worker(new URL('./w.ts', import.meta.url).href, { type: 'module' })",
+      "用总是按当前工作目录解析的裸文件名",
+      "只能用绝对操作系统路径",
+      "用 deno.json 任务名"
+    ],
+    "correctIndex": 0,
+    "explanation": "由 import.meta.url 构建 URL 把解析锚定到导入模块，而不是进程当前目录。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "main 调用 terminate() 时，已排队给 worker 的消息会怎样？",
+    "options": [
+      "它们先被投递，然后 worker 干净停止",
+      "未投递的排队消息丢失，因为 worker 被突兀停止而从不处理它们",
+      "它们会被重放给以相同 URL 新建的 worker",
+      "Main 自动收到列出被丢弃消息的确认"
+    ],
+    "correctIndex": 1,
+    "explanation": "terminate() 是立即的，因此 worker 中尚未处理的东西根本不会运行。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "SharedArrayBuffer 与 Atomics 在 postMessage 之外增加了什么？",
+    "options": [
+      "任意对象更快的结构化克隆",
+      "线程间全局的自动共享",
+      "线程可同步读写、原子操作访问的数值缓冲区真实共享内存",
+      "在所有情况下都使 postMessage 不必要的替代"
+    ],
+    "correctIndex": 2,
+    "explanation": "SharedArrayBuffer 加 Atomics 允许跨线程的真实共享数值内存与同步访问。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "Deno worker 自己可以创建另一个 Worker 吗？",
+    "options": [
+      "不能，只有主线程能构造 Worker",
+      "只有经典 worker 能嵌套；模块 worker 不能",
+      "嵌套 worker 直接共享父 worker 的全局对象",
+      "可以，worker 可生成嵌套 worker，但受管辖嵌套脚本的权限限制"
+    ],
+    "correctIndex": 3,
+    "explanation": "Worker 构造在 worker 作用域中也可用，权限允许脚本时可形成 worker 树。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "main 如何交给 worker 一个直接 MessagePort 以绕过 worker 自身的 onmessage？",
+    "options": [
+      "在初始消息中用 transfer 发布 MessageChannel 端口；worker 随后通过该端口通信",
+      "在 Worker 对象上赋值 worker.port = port",
+      "端口只能在用它们的 worker 内部创建",
+      "通过隐式共享同名 BroadcastChannel"
+    ],
+    "correctIndex": 0,
+    "explanation": "转移的端口给两个上下文一个独立于 worker 主消息处理器的专用双向通道。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "对已设置但为空的变量，Deno.env.get 返回什么？",
+    "options": [
+      "空字符串 ''，而 Deno.env.has 对其报告 true",
+      "undefined，与缺失变量相同",
+      "它抛错，因为空值被视为未设置",
+      "字符串 'undefined' 作为哨兵"
+    ],
+    "correctIndex": 0,
+    "explanation": "已设置但为空是值为 '' 的现存变量，不同于缺失，这正是 has() 与 get() 并存的原因。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "限定 --allow-env=PORT 允许什么？",
+    "options": [
+      "仅打印 PORT，从不设置它",
+      "读取/设置命名变量 PORT（并查询它），而不是整个环境",
+      "名称以 PORT 开头的所有变量",
+      "仅当该变量也在 .env 文件中时才允许"
+    ],
+    "correctIndex": 1,
+    "explanation": "限定授权准确命名可触及哪些变量，其余被拒绝。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "变量已在真实 shell 环境中设置，又出现在 --env-file 中时，Deno 中哪个值胜出？",
+    "options": [
+      "--env-file 的值总是覆盖 shell 里的，因为文件最后加载",
+      "Deno 通过拼接 shell 值与文件值来合并",
+      "保留真实环境中已有的值；文件不覆盖已有变量",
+      "冲突时该变量被完全移除"
+    ],
+    "correctIndex": 2,
+    "explanation": "dotenv 风格的加载填补空缺，但不覆盖操作者已导出的变量。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "裸 --allow-env 与传入 --env-file 有何不同？",
+    "options": [
+      "--env-file 本身就授予权限，因此用了它就不需要 --allow-env",
+      "裸 --allow-env 会自动从当前工作目录加载 .env 文件",
+      "--env-file 把访问限制为仅文件中的变量",
+      "裸 --allow-env 授予访问进程当前环境；--env-file 还把文件值加载进该环境"
+    ],
+    "correctIndex": 3,
+    "explanation": "权限与加载是两个独立维度：标志允许读取，--env-file 填充可读的值。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "在普通 Deno 本身内部设置 NODE_ENV=production 做什么？",
+    "options": [
+      "无内置作用：Deno 不对 NODE_ENV 做特殊处理，尽管应用/框架可能自己读取它",
+      "它让 Deno 切入生产模式并禁用权限提示",
+      "它自动为进程强制 --allow-all",
+      "它让 deno run 跳过类型检查"
+    ],
+    "correctIndex": 0,
+    "explanation": "NODE_ENV 是生态约定，Deno 把它留给用户代码与框架，而非自身强制。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "Deno 进程内用 Deno.env.set 改变的变量在退出后会影响父 shell 吗？",
+    "options": [
+      "会：Deno.env.set 永久写回调用终端会话",
+      "不会：变化仅限于 Deno 进程（及其生成的子进程），退出时消失",
+      "若变量原由 shell 导出则会持久",
+      "它被保存进 deno.json tasks 供下次运行使用"
+    ],
+    "correctIndex": 1,
+    "explanation": "每个进程有自己的环境副本，因此子进程的变更永不向上传播到 shell。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "Deno.env.delete(name) 做什么？",
+    "options": [
+      "它删除项目中每个 .env 文件里的该变量",
+      "它删除 deno.lock 中的条目",
+      "在 env 权限下，它把该变量从当前进程环境中移除",
+      "它也永久取消父 shell 中的该变量设置"
+    ],
+    "correctIndex": 2,
+    "explanation": "delete() 只修改运行中进程的环境视图，如 set() 但移除该键。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "传给 Deno.env.set 的值必须是何种类型？",
+    "options": [
+      "任意值，自动以 JSON.stringify 序列化",
+      "必须是数字并转成字符串",
+      "只能设置 shell 中已存在的变量值",
+      "字符串，与向进程呈现环境变量的方式一致"
+    ],
+    "correctIndex": 3,
+    "explanation": "环境条目是名称/字符串对，因此 set() 取字符串值，get() 返回字符串。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "生产环境中密钥应如何供给 Deno 程序？",
+    "options": [
+      "通过真实环境（CI/宿主秘密，本地用 --env-file）经 Deno.env 读取——绝不硬编码在源码中",
+      "硬编码在 deno.json tasks 中，靠哈希保护",
+      "提交仓库中的 .env 文件",
+      "打印到日志以便操作者轮换"
+    ],
+    "correctIndex": 0,
+    "explanation": "密钥属于操作者控制的环境，绝不提交进源码或配置文件。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "Deno.env.set 对已被 shell 导出的变量做什么？",
+    "options": [
+      "它抛错，因为导出变量不可变",
+      "它在 Deno 进程内覆盖该值（受 env 权限约束），不编辑父 shell",
+      "它自动写回父 shell",
+      "若 shell 已设置该名称则被忽略"
+    ],
+    "correctIndex": 1,
+    "explanation": "set() 在不触碰父 shell 的前提下覆盖 Deno 进程内的继承值。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "deno.json 的 compilerOptions `jsx` 对 Deno 下 .tsx/.jsx 文件控制什么？",
+    "options": [
+      "Deno 是否根本运行 .tsx 文件",
+      "JSX 如何变换（例如经典 React.createElement 与自动运行时），作为 Deno TS 流水线的一部分",
+      "仅编辑器中的语法高亮颜色",
+      "仅在浏览器中启用 JSX，Deno 中从不启用"
+    ],
+    "correctIndex": 1,
+    "explanation": "jsx 编译器选项指导 Deno 内置转译器处理它运行与检查的含 JSX 模块。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "若 deno.json 把 compilerOptions.strict 设为 false，具体改变什么？",
+    "options": [
+      "只有源码中的 `strict` 关键字停止工作",
+      "Deno run 在所有模式下完全停止类型检查",
+      "strict 系列检查（如 strictNullChecks）被关闭，因此 null/undefined 可更自由地赋值",
+      "作为副作用禁用 lint 推荐规则"
+    ],
+    "correctIndex": 2,
+    "explanation": "strict 是检查器标志的集合；禁用它放宽 null 及相关检查，而不是移除检查。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "Deno 如何找到 npm 包 package.json 的 `types` 条件导出的类型？",
+    "options": [
+      "忽略 types 条件，总是把 npm 包当作 any",
+      "自动从注册表下载匹配的 @types",
+      "只有给包追加 .d.ts 扩展名导入时才行",
+      "通过正常包说明符解析，其中包的 exports/types 元数据指向 Deno 加载以作检查的声明"
+    ],
+    "correctIndex": 3,
+    "explanation": "包元数据（exports/types）是 Deno 兼容层 npm 解析的一部分，不是单独安装步骤。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "转译后，TypeScript 枚举在 Deno 中有什么运行时值？",
+    "options": [
+      "输出 JavaScript 中映射名称与值的真实对象（包括数值枚举的反向映射）",
+      "纯编译期标签，运行时被擦除为空",
+      "没有运行时对象的字符串联合类型",
+      "仅其成员名称的数组"
+    ],
+    "correctIndex": 0,
+    "explanation": "枚举等不可擦除的 TS 特性会发出运行时代码，Deno 的转译器在运行时产生它。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "Deno 把转译模块输出缓存到哪里（TypeScript 文件）？",
+    "options": [
+      "在每个 main.ts 旁自动创建的 dist/ 文件夹",
+      "在其缓存目录（DENO_DIR 之下），按源码键控，而不是放在 .ts 文件旁",
+      "只在内存中，从不在运行间持久化",
+      "以 base64 JavaScript 块的形式存入 deno.lock"
+    ],
+    "correctIndex": 1,
+    "explanation": "转译输出存于共享缓存，使项目文件夹不产生生成的 .js 兄弟文件。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "Deno 优先的项目中已有的 tsconfig.json，Deno 如何对待？",
+    "options": [
+      "tsconfig.json 总是完全覆盖 deno.json",
+      "Deno 拒绝在含 tsconfig.json 的文件夹中运行",
+      "deno.json compilerOptions 是主要配置；已有 tsconfig 在兼容上下文中可能被容忍/使用，但不是 Deno 优先的事实来源",
+      "tsconfig.json 被自动重写为 deno.json"
+    ],
+    "correctIndex": 2,
+    "explanation": "deno.json compilerOptions 是 Deno 优先配置；tsconfig.json 不是主要来源。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "使用 --no-check 运行的实际权衡是什么？",
+    "options": [
+      "以检查换取更严格的运行时检查",
+      "类型错误自动变成栈跟踪更完整的运行时异常",
+      "程序只有在每个类型都是 any 时才运行",
+      "你跳过运行前的类型错误以便更快启动，接受类型错误的代码未检查执行"
+    ],
+    "correctIndex": 3,
+    "explanation": "--no-check 用 Deno 默认的快速失败类型安全换启动速度，适用于别处已检查类型的情况。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "const 断言（as const）给字面量对象什么类型？",
+    "options": [
+      "深层只读、字面量值的类型，而不是被放宽的可变属性类型",
+      "带注释说明 const 性的同一可变类型",
+      "对象键的字符串联合",
+      "类型层面为 undefined，强制 any"
+    ],
+    "correctIndex": 0,
+    "explanation": "const 断言产生只读字面量类型，而不是放宽的可变属性类型。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "Deno 中仅类型导入与普通导入的实际区别是什么？",
+    "options": [
+      "仅类型导入更快，因为它们在运行时通过网络获取 .d.ts",
+      "import type 在运行时被擦除（类型不加载模块），而普通导入加载模块",
+      "Deno 中普通地导入类型是错误",
+      "没有区别；两者都加载模块"
+    ],
+    "correctIndex": 1,
+    "explanation": "仅类型导入在运行时消失，而值导入真正加载其模块。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "在 Deno 项目中设置 compilerOptions.allowJs 做什么？",
+    "options": [
+      "它允许没有权限地执行 JavaScript 文件",
+      "它把所有 .js 文件永久转换为 .ts 源码",
+      "它让检查器按项目设置把 JavaScript 文件纳入类型检查，而不是忽略其类型",
+      "它禁用 JavaScript 文件的 lint 规则"
+    ],
+    "correctIndex": 2,
+    "explanation": "allowJs 扩大检查器对项目图中 JS 源码的视野，而不是改变运行时权限。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "哪些包可以发布到 JSR？",
+    "options": [
+      "任何逐字节镜像的 npm 包，包括二进制",
+      "只有先编译为单个 JavaScript 打包文件的包",
+      "以源码与类型分发的开源 TypeScript/JavaScript 包，而不是纯二进制或私有包",
+      "默认只对组织可见的私有公司包"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSR 模型是带一流类型的公开源码包，这决定了发布接受与提供什么内容。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "发布 @yourscope/pkg 到 JSR 之前必须先存在什么？",
+    "options": [
+      "项目中名为 yourscope 的本地文件夹",
+      "同名已验证的 npm 组织",
+      "deno.json 中名为 publish 的 deno task",
+      "你拥有的 JSR scope yourscope（在 JSR 上创建/认领），包位于其下"
+    ],
+    "correctIndex": 3,
+    "explanation": "作用域名称由注册表上拥有的 scope 命名空间化，因此 scope 必须先存在且归你所有。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "JSR 包可以发布为私有（仅你的团队可见）吗？",
+    "options": [
+      "不能，JSR 包是公开的，JSR 上没有私有包可见模式",
+      "能，在 deno.json publish 配置中加 visibility: 'private'",
+      "能，付费计划的 scope 会自动变为私有",
+      "私有是默认，发布会让它们公开"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSR 是公开注册表，因此把在上面发布的任何东西都当作开源对待。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "除 name/version/exports 外，deno.json 对 JSR 包还支持哪些发布相关的元数据？",
+    "options": [
+      "npm 风格的私有 publishConfig 注册表 URL",
+      "描述包开源条款的字段，例如 license（SPDX 标识符），供注册表页面使用",
+      "映射 CLI 命令的 bin 字段，所有包都必须有",
+      "只有 tasks；没有其他元数据字段"
+    ],
+    "correctIndex": 1,
+    "explanation": "除身份与入口点外，license 元数据告知消费者包页面上的复用条款。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "包 README 在 `deno publish` / JSR 页面中起什么作用？",
+    "options": [
+      "它作为导入时消费者运行的可执行脚本上传",
+      "除非 README 含任务列表否则发布失败",
+      "根 README.md 成为 JSR 上展示给该包的着陆/文档文本",
+      "它完全取代 exports 字段的文档"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSR 把仓库 README 渲染为包首页，与逐符号 JSDoc 文档分开。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "已发布 JSR 包对其依赖可使用哪些依赖说明符种类？",
+    "options": [
+      "任何 https: URL，JSR 发布时改写为注册表包",
+      "只能用仓库内的相对文件路径",
+      "只能用同一 scope 的其他包",
+      "注册表说明符，如 jsr: 和 npm:，发布时验证，而不是松散的 https: URL"
+    ],
+    "correctIndex": 3,
+    "explanation": "可发布的包必须通过注册表（jsr:/npm:）依赖，以便消费者解析可复现的图。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "已发布的 JSR 版本可否下架，并把其版本号复用给修正的发布？",
+    "options": [
+      "不能：JSR 上已发布版本不可变，因此修复需要新版本号",
+      "能，撤下某版本即立即释放其号码供复用",
+      "只能在发布后 24 小时内复用",
+      "若包尚无下载则允许版本号复用"
+    ],
+    "correctIndex": 0,
+    "explanation": "不可变版本保护消费者的锁文件，这就是修正以新发布交付的原因。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "为何 JSR 包文档强调导出符号上的 JSDoc 注释？",
+    "options": [
+      "因为 deno publish 除非 JSDoc 在导出上否则剥离它",
+      "JSR 从这些注释渲染文档，因此示例与说明成为已发布的 API 文档",
+      "JSDoc 在安装时由 JSR 服务器作测试执行",
+      "只使用第一个导出符号的注释"
+    ],
+    "correctIndex": 1,
+    "explanation": "渲染的文档来自导出上的 JSDoc，因此这些注释成为包的文档。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "JSR 包发布时的 'slow types' 问题是什么？",
+    "options": [
+      "文件大、下载慢的包",
+      "冷缓存下解析慢的依赖",
+      "推断类型复杂/庞大（不能显式标注）的导出——发布会警告/报错，因为消费者会得到质量差、检查慢的类型",
+      "缺少 README 以致发现慢的包"
+    ],
+    "correctIndex": 2,
+    "explanation": "慢类型是消费者难以命名或检查其推断类型的导出，因此发布对此设门。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "deno.json 的 exports 条目可以使用 types/default 等条件exports吗？",
+    "options": [
+      "不能，exports 值必须总是单个普通字符串路径",
+      "条件exports只用于 npm 包，从不用于 JSR",
+      "导出条件在发布时变成 deno task 名称",
+      "可以，导出可映射条件（例如类型声明的 types 条目和默认运行时条目），发布时验证"
+    ],
+    "correctIndex": 3,
+    "explanation": "条件导出对象让一个子路径把类型和运行时消费者分别指向各自文件。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "--inspect 后 Deno 为 DevTools 打印哪个回环端点？",
+    "options": [
+      "/tmp 下 Chrome 无法使用的 Unix 套接字路径",
+      "仅存于 deno.json 的发行版特定端口",
+      "没有端点；DevTools 必须扫描网络找 Deno 进程",
+      "127.0.0.1 上的检查器 URL（默认端口 9229），带 DevTools 连接的 websocket 路径"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chrome DevTools 通过该回环 websocket 端点附加，这就是启动横幅打印它的原因。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "与 --inspect 相比，--inspect-wait 标志改变了什么？",
+    "options": [
+      "Deno 等待调试器附加后再执行用户代码，而不是运行后迟迟附加",
+      "它只有在文件里设置了断点时才等待",
+      "它禁用检查器直到第一个请求到来",
+      "它是覆盖率标志，延迟到测试结束才报告"
+    ],
+    "correctIndex": 0,
+    "explanation": "inspect-wait 在启动时保持执行直到 DevTools 连接，避免错过早期断点。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "调试 Deno 时可在 Chrome DevTools 中使用条件断点/日志点吗？",
+    "options": [
+      "不能，Deno 检查器只支持无条件断点",
+      "能，DevTools 断点条件与日志点对 Deno 检查器会话的作用如同任何 V8 目标",
+      "只能在 VS Code 中，不能在 Chrome DevTools 中",
+      "条件断点需要启用 --inspect-brk"
+    ],
+    "correctIndex": 1,
+    "explanation": "附加后会话是标准 V8 检查器目标，因此 DevTools 的断点功能适用。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "默认检查器端口 9229 已被占用时应改变什么？",
+    "options": [
+      "杀掉机器上每个 Node 进程，因为 Deno 独占 9229",
+      "为所有项目在 deno.json tasks 中永久设置该端口",
+      "为这个 Deno 进程用 --inspect=127.0.0.1:<port> 选择另一个回环端口",
+      "Deno 自动回退到端口 80 作检查器"
+    ],
+    "correctIndex": 2,
+    "explanation": "检查器地址是逐次运行的标志，因此选一个空闲回环端口即可解决冲突。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "console.trace() 在 Deno 中打印什么？",
+    "options": [
+      "它暂停执行直到调试器附加",
+      "它为当前函数写出覆盖率报告",
+      "它只打印当前函数名，从不打印调用者帧",
+      "把调用点的栈跟踪打印到 stdout，不抛错也不暂停执行"
+    ],
+    "correctIndex": 3,
+    "explanation": "console.trace 是轻量方式，在 stdout 日志流动时捕获代码运行位置。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "--inspect 打印的 DevTools websocket 端点采用何种形式？",
+    "options": [
+      "ws://127.0.0.1:<port>/<session-id>，指向该进程的检查器目标",
+      "由 Deno 远程托管的 https://deno.com/inspect/<random>",
+      "Chrome 从中读取断点的 FIFO 文件路径",
+      "仅数字端口，无协议或会话路径"
+    ],
+    "correctIndex": 0,
+    "explanation": "DevTools 通过 ws:// 回环 URL 连接，其会话 id 标识该进程的目标。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "哪个覆盖率输出选项面向期待 Cobertura 风格报告的 CI 服务？",
+    "options": [
+      "--inspect 带 cobertura 目标",
+      "deno coverage --cobertura（产生那些服务摄取的 cobertura XML）",
+      "deno bench --cobertura",
+      "覆盖率只输出 lcov；Cobertura 总需要第三方工具"
+    ],
+    "correctIndex": 1,
+    "explanation": "--cobertura 发出 CI 覆盖率服务期望的 XML 格式，与文本和 lcov 选项并列。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "deno info 的缓存位置信息如何帮助诊断陈旧依赖行为？",
+    "options": [
+      "版本不同时自动删除陈旧缓存条目",
+      "它在无网络时证明锁文件哈希匹配远程内容",
+      "它揭示生效的 DENO_DIR 缓存路径，因而可验证一次运行复用哪些缓存模块，或清除正确缓存",
+      "它只列全局安装，从不列模块缓存位置"
+    ],
+    "correctIndex": 2,
+    "explanation": "知道生效的缓存目录可把“缓存/路径配置错误”与“说明符错误”在调试解析时区分开。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "顶层 await 模块中的检查器断点行为如何？",
+    "options": [
+      "使用顶层 await 的模块无法设置断点",
+      "检查器跳过顶层代码，只在函数内暂停",
+      "顶层 await 模块只能用 console.log 调试",
+      "执行在断点处暂停，包括求值顶层 await 代码时，可在 DevTools 会话中检查"
+    ],
+    "correctIndex": 3,
+    "explanation": "检查器暂停也适用于求值顶层 await 模块代码时，而不只是函数内。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "--inspect 与 --inspect-brk 的区别在哪里？",
+    "options": [
+      "--inspect 只有在打开 DevTools/命中断点时才暂停，而 --inspect-brk 在用户代码运行前于启动时暂停",
+      "--inspect-brk 附加到 worker，而 --inspect 不能",
+      "--inspect 需要 --allow-all；--inspect-brk 不需要",
+      "它们是仅为兼容而保留的相同标志"
+    ],
+    "correctIndex": 0,
+    "explanation": "--inspect-brk 额外在用户代码第一行之前暂停，与 DevTools 中后续断点分开。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "共享浏览器/Deno 代码应如何安全地引用 Deno 全局？",
+    "options": [
+      "守护它（例如 typeof Deno !== 'undefined'），因为浏览器没有 Deno 全局",
+      "假定 Deno 总是存在，因为所有 JS 运行时都定义它",
+      "像普通模块那样从 'deno' 导入它，浏览器中也一样",
+      "在共享代码中无条件定义 globalThis.Deno = {}"
+    ],
+    "correctIndex": 0,
+    "explanation": "同构代码必须特性检测 Deno，因为只有 Deno 运行时提供该全局。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "Deno 模块在顶层支持哪种现代模块特性？",
+    "options": [
+      "顶层 return 语句提前退出模块",
+      "模块中的顶层 await，例如在后续语句运行前 await 一次读取或 fetch",
+      "不涉及 promise 地同步导入远程模块",
+      "类字段仅在遗留（经典脚本）模块中"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deno 模块以支持顶层 await 求值，因此模块图加载按序 await 这些表达式。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "在 CLI 顶层抛未捕获错误与调用 Deno.exit(1) 的实际区别是什么？",
+    "options": [
+      "抛错以 0 退出，因为错误由运行时 shell 捕获",
+      "Deno.exit(1) 打印与未捕获抛错相同的栈跟踪",
+      "抛错打印栈跟踪并经运行时以非零退出，而 exit(1) 在该点立即、静默终止",
+      "只有 Deno.exit 能产生非零退出码"
+    ],
+    "correctIndex": 2,
+    "explanation": "两者都让进程失败，但未捕获抛错携带诊断信息，而 exit 是突兀的刻意停止。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "顶层代码结束后，哪种待定操作让 Deno 进程保持存活？",
+    "options": [
+      "顶层代码创建的已声明变量尚在",
+      "入口文件中被注释掉的代码路径",
+      "模块图中仅存在导入的模块",
+      "待定工作，例如活定时器、监听服务器，或已注册到事件循环的进行中操作"
+    ],
+    "correctIndex": 3,
+    "explanation": "自然退出等待事件循环排空；已注册的待定操作正是让它非空的东西。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "Deno 2 中裸 --unstable 标志启用什么？",
+    "options": [
+      "一次性启用所有不稳定特性，而不是逐个挑选 --unstable-<feature> 标志",
+      "只启用程序触及的下一个不稳定 API",
+      "只为一次导入启用不稳定特性，然后过期",
+      "一种警告模式，启动完成前禁用稳定 API"
+    ],
+    "correctIndex": 0,
+    "explanation": "裸 --unstable 是整体性选择加入，而逐特性标志启用单个受门控 API。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "Deno.version / 构建信息有何用？",
+    "options": [
+      "只用于启动时打印横幅",
+      "报告确切的运行时/TS/V8 版本，例如用于诊断、特性检查和错误报告",
+      "存储项目的语义版本",
+      "枚举已安装的 npm 包"
+    ],
+    "correctIndex": 1,
+    "explanation": "版本明细标识用于诊断与特性检测的确切运行时/编译器/引擎三件套。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "Deno.Command.spawn() 返回了什么而 output() 不强调它？",
+    "options": [
+      "只有退出码，之后无法交互",
+      "在真实进程启动前解析的 promise",
+      "带 pid 与 status/output 方法的运行中子进程句柄，可流式处理或杀死子进程",
+      "调用者必须手动执行的 shell 字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "spawn() 暴露活子进程（stdin/stdout/stderr、kill、status）；output() 是全缓冲的便利方式。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "Deno.ppid() 返回什么，在哪种权限下？",
+    "options": [
+      "最后一个生成子进程的 pid",
+      "Deno 选的随机会话标识符",
+      "所有情况下都只能在 --allow-all 下使用",
+      "父进程 id，作为 sys 信息在 sys 权限下访问"
+    ],
+    "correctIndex": 3,
+    "explanation": "ppid 补充 pid 以作进程树诊断，并与其他 sys 查询一同受门控。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "Deno.serve 默认与手动调用 Deno.listen 再加 serveHttp 风格循环的主要区别是什么？",
+    "options": [
+      "Deno.serve 给带合理默认的 fetch 处理器服务器；手动 listen 循环自行负责连接处理与 HTTP 解析",
+      "手动循环总是更快，没有权衡",
+      "Deno.serve 不能处理 HTTP/2 而手动循环能",
+      "Deno.listen 在 Deno 2 中已弃用并移除"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deno.serve 提供现成 fetch 处理器服务器，而手动监听自行负责 HTTP 解析与连接。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "现代 Deno 模块中 import.meta.dirname 与 import.meta.filename 提供什么？",
+    "options": [
+      "整个进程的工作目录和入口脚本名称",
+      "由其 URL 派生的当前模块目录和文件路径，作为解析 import.meta.url 的便捷方式",
+      "仅在 CommonJS 文件中可用，ESM 中从不可用",
+      "改写远程 URL 为依赖的本地缓存路径"
+    ],
+    "correctIndex": 1,
+    "explanation": "这些便捷属性让模块需要自身位置作路径时免去手动 new URL(...) 解析。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "`deno eval` 能像 `deno run` 一样接受权限标志吗？",
+    "options": [
+      "不能：无论标志如何，eval 总以 --allow-all 运行",
+      "能：放在表达式之前的 --allow-net 等标志适用于被求值代码的权限",
+      "表达式之后的权限标志反而改变打印结果的类型",
+      "Eval 忽略权限，因为它从不执行 I/O"
+    ],
+    "correctIndex": 1,
+    "explanation": "eval 共享 run 的权限模型，因此你传入的标志决定片段能做什么。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "除 deno check 外，--check/--no-check 风格标志还适用于哪里？",
+    "options": [
+      "只有 deno check 接受它们；其他子命令对 --no-check 报错",
+      "它们只影响 deno lint 输出的详细程度",
+      "它们也适用于构建模块图等命令，如 deno run、deno test 与 deno cache",
+      "run 上的 --no-check 非法，总是以错误退出"
+    ],
+    "correctIndex": 2,
+    "explanation": "构建图的各子命令共享检查开关，让每个命令可跳过或强制运行前类型检查。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "冻结锁文件模式（如支持处的 --frozen）在 CI 运行中保证什么？",
+    "options": [
+      "因忽略版本而下载更快",
+      "运行前删除锁文件以强制重新解析",
+      "所有版本自动升级到最新主版本",
+      "解析必须恰好对已有 deno.lock 成功；若锁需变更则运行失败，而不是更新它"
+    ],
+    "correctIndex": 3,
+    "explanation": "冻结模式把锁漂移变成响亮的 CI 失败，而不是被静默改写的锁文件。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "`deno eval` 能求值使用顶层 await 的表达式吗？",
+    "options": [
+      "能，await 表达式可直接求值，例如 await 一个已解析的 promise",
+      "eval 中 await 是语法错误，因为它不是模块",
+      "eval 中的顶层 await 需要先把代码包进异步函数",
+      "被 await 的 eval 结果从不由 CLI 打印"
+    ],
+    "correctIndex": 0,
+    "explanation": "eval 求值模块风格代码，因此顶层 await 可用且其值被打印。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "`deno compile --target` 选择什么？",
+    "options": [
+      "仅编译时使用的 CPU 速度",
+      "独立二进制构建的目标平台三元组（OS/arch），支持交叉编译目标",
+      "输出哪个 JavaScript 目标版本（ES2020 等）",
+      "dist 内编译输出的文件夹名"
+    ],
+    "correctIndex": 1,
+    "explanation": "--target 选择可执行文件的平台三元组，与被编译脚本无关。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "`deno completions` 支持为哪些 shell 生成脚本？",
+    "options": [
+      "仅 Windows PowerShell，不支持 POSIX shell",
+      "任意输入的 shell 名称都接受并生成",
+      "通过子命令的 shell 参数支持 bash、zsh、fish 等常见 shell",
+      "补全只在 VS Code 终端内有效"
+    ],
+    "correctIndex": 2,
+    "explanation": "completions 子命令取 shell 名称并打印该 shell 的补全脚本以供安装。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "`deno install --global -n <name> <script>` 做什么？",
+    "options": [
+      "把依赖加入 deno.json imports",
+      "通过包管理器全局安装 Deno 本身",
+      "在 deno.json 中创建全局任务",
+      "把脚本安装为 PATH 中可用的命名可执行文件，可按该名称运行"
+    ],
+    "correctIndex": 3,
+    "explanation": "install --global 把脚本注册为可从 PATH 按该名称调用的命名可执行文件。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "`deno info <file-or-url>` 的输出限定到什么？",
+    "options": [
+      "该特定入口的模块图与明细，而不是当前整个项目",
+      "仅全局 CLI 配置，完全忽略参数",
+      "只限该入口依赖的锁文件哈希",
+      "报错称 info 从不接受参数"
+    ],
+    "correctIndex": 0,
+    "explanation": "传入入口把 info 限定到该图，这在诊断单个模块的解析时很有用。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "哪个命令在不执行程序的情况下验证类型与模块图？",
+    "options": [
+      "deno cache --run",
+      "deno check，它对入口文件及其图做类型检查，有错误时以非零退出",
+      "deno lint --types",
+      "deno info 总是做完整类型检查"
+    ],
+    "correctIndex": 1,
+    "explanation": "deno check 在不执行任何程序代码的情况下验证类型与图的解析。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "`deno upgrade` 做什么？",
+    "options": [
+      "把 deno.lock 中每个依赖升级到最新",
+      "把 deno.json 项目迁移到 package.json",
+      "把已安装的 Deno 二进制就地更新到所请求的（或最新稳定）版本",
+      "按锁文件重装 node_modules"
+    ],
+    "correctIndex": 2,
+    "explanation": "deno upgrade 把已安装二进制就地替换为所选较新版本。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "当裸说明符同时存在于导入映射和 package.json 依赖中时，Deno 中哪个解析胜出？",
+    "options": [
+      "package.json 总是胜出，因为 npm 兼容性高于 deno.json",
+      "Deno 因歧义报错，直到移除其中一条目",
+      "导入映射的映射在解析时对该裸说明符优先",
+      "两者都下载并合并为一个混合模块"
+    ],
+    "correctIndex": 2,
+    "explanation": "导入映射是 Deno 优先的说明符重写，因此它遮蔽同名裸名称的 package.json 条目。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "普通 `deno add npm:express@4` 默认向 Deno 项目写入什么？",
+    "options": [
+      "npm 自行复制进来的 node_modules/express 文件夹",
+      "固定 Node 20 的 package.json engines 字段",
+      "仅一个按需导入 express 的 deno task",
+      "导入映射条目，把裸名称映射到 npm: 说明符（或代码说明符），解析记录在锁中"
+    ],
+    "correctIndex": 3,
+    "explanation": "deno add 把说明符意图记录在 Deno 配置（imports）中，而不是 npm 的安装产物。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "把 deno.json imports 改为已有 deno.lock 固定不满足的新大版本时发生什么？",
+    "options": [
+      "下次解析把锁更新到新范围内，而不是静默使用旧固定",
+      "Deno 永远保持锁定的旧大版本，因为锁总是胜出",
+      "所有情况下运行都失败，直到手动删除 deno.lock",
+      "deno.json 被自动改写回旧大版本"
+    ],
+    "correctIndex": 0,
+    "explanation": "锁固定约束已声明范围内的解析；改变范围合法地重新解析固定。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "把 `deno vendor` 输出目录提交到 git 有什么实际好处？",
+    "options": [
+      "被 vendor 的代码经过压缩，在浏览器中执行更快",
+      "受限或离线环境中的构建/运行可使用已提交的依赖源码，无需获取或填充缓存",
+      "它取代 deno.lock，后者可安全删除",
+      "JSR 包的消费者从你的 vendor 文件夹下载依赖"
+    ],
+    "correctIndex": 1,
+    "explanation": "vendoring 让依赖源码成为仓库一部分，以仓库体积换可复现的离线运行。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "删除项目文件夹后，共享 DENO_DIR 缓存中的已缓存依赖还存活吗？",
+    "options": [
+      "不存活，缓存存在每个项目文件夹内，随它一起删除",
+      "只有锁文件条目存活，模块内容从不存活",
+      "存活，每用户缓存独立于任一项目文件夹，直到被逐出或清除",
+      "缓存只在当前目录有 deno.lock 时存活"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认缓存是跨项目共享的每用户存储，因此删除克隆不会清除下载。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "`deno cache --reload`（或某说明符的 --reload）发生什么？",
+    "options": [
+      "项目从 deno init 模板重新初始化",
+      "所有任务重新运行一次",
+      "node_modules 被删除并重建为空",
+      "指定/全部远程模块被重新获取，绕过/刷新缓存副本（必要时更新锁完整性）"
+    ],
+    "correctIndex": 3,
+    "explanation": "重载绕过指定说明符的缓存副本并重新获取其当前内容。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "依赖从 deno.json imports 移除后，其锁文件条目通常会怎样？",
+    "options": [
+      "它们成为孤儿，下一次解析更新锁文件时被修剪",
+      "它们永久保留，并在每次运行继续下载",
+      "整个锁文件因此被删除",
+      "移除 imports 自动改写锁文件版本字段"
+    ],
+    "correctIndex": 0,
+    "explanation": "锁维护会修剪没有任何说明符到达的条目，使 deno.lock 与已声明图保持同步。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "`deno remove <package>` 对 Deno 项目配置做什么？",
+    "options": [
+      "从 DENO_DIR 全局删除该缓存包",
+      "从导入映射/依赖移除该包条目（并刷新解析），使代码导入在修复前失败",
+      "卸载全局 deno install 二进制",
+      "改写其余包在 deno.lock 中的哈希"
+    ],
+    "correctIndex": 1,
+    "explanation": "remove 删除该包的配置条目，因此其导入在代码更新前失败。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "deno.lock 的完整性条目对 JSR 与 npm 压缩包存储什么？",
+    "options": [
+      "仅包 README 的哈希，供文档检查",
+      "注册表认证的密码或令牌",
+      "已获取包内容的校验和，用于验证下载与锁定一致",
+      "每个依赖文件的编译时间戳"
+    ],
+    "correctIndex": 2,
+    "explanation": "内容校验和让 Deno 能对照锁定记录检测被更改或篡改的注册表载荷。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "@^1、@~1.2 与 @1 等 semver 范围样式允许什么有何不同？",
+    "options": [
+      "三者都是同一确切版本，不允许任何更新",
+      "@~ 允许新大版本而 @^ 禁止小版本更新",
+      "范围只影响 npm 包，从不影响 jsr: 说明符",
+      "@^1 允许主版本 1 内的兼容小版本/补丁更新，@~1.2 固定在 1.2 一带，@1 则像仅主版本固定一样跟踪最新 1.x"
+    ],
+    "correctIndex": 3,
+    "explanation": "脱字符、波浪符与仅主版本范围表达 Deno 解析说明符时遵循的不同更新策略。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "Deno 工作区根目录需要 package.json 吗？",
+    "options": [
+      "需要，成员只通过 package.json workspaces 发现",
+      "只有成员自身使用 npm 依赖时才需要",
+      "根 package.json 取代 deno.json 中的 workspace 字段",
+      "不需要：工作区可以只有 Deno，由根 deno.json 的 workspace 声明协调"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deno 工作区在 deno.json 中声明，因此混合或纯 Deno 成员集共享同一机制。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "Deno 如何决定 workspace.members 通配符实际包含哪些文件夹？",
+    "options": [
+      "匹配模式且是工作区成员（携带成员配置）的文件夹，而不是任意匹配路径",
+      "通配符触及的每个文件路径，包括零散源文件",
+      "仅已含 node_modules 的文件夹",
+      "每个通配符模式字母序第一个文件夹"
+    ],
+    "correctIndex": 0,
+    "explanation": "成员匹配作用于有自身配置的包文件夹，这正是使文件夹成为成员的东西。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "成员原有的私有 deno.lock 在加入带根锁文件的工作区后会怎样？",
+    "options": [
+      "两份锁文件都被查阅且必须逐条一致",
+      "工作区解析使用单个根锁文件；成员旧的私有锁不再生效",
+      "成员保留其锁，根锁对它被忽略",
+      "Deno 把两份锁文件合并进成员文件夹"
+    ],
+    "correctIndex": 1,
+    "explanation": "单个共享根锁是工作区不变式，取代搬迁前的逐成员锁。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "工作区成员能否用相对路径而非包名导入兄弟成员？",
+    "options": [
+      "不能，工作区中禁止跨成员相对导入",
+      "成员间的相对导入自动把兄弟源码发布进该包",
+      "本地按路径可以，但发布该成员时兄弟引用必须是正式的包说明符",
+      "路径导入在运行时和发布时都忽略兄弟的 exports 字段"
+    ],
+    "correctIndex": 2,
+    "explanation": "仓库内跨成员相对导入可用，而已发布的包必须通过注册表解析引用兄弟成员。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "成员未定义自身配置时，从工作区根继承哪些配置？",
+    "options": [
+      "什么都不继承；成员必须复制每个设置",
+      "只继承根的 tasks，从不继承 imports 或工具选项",
+      "继承反而从成员向上流到根",
+      "共享的根设置（如 imports、lint/fmt/编译器选项）在成员未覆盖时适用"
+    ],
+    "correctIndex": 3,
+    "explanation": "根到成员的继承提供默认，成员配置可为其自身子树覆盖。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "何时 Deno 工作区比单个包划算？",
+    "options": [
+      "多个包共享工具链、锁文件，以及跨兄弟包协调的发布/版本时",
+      "只要项目不止一个源文件",
+      "仅部署到 Deno Deploy 的项目",
+      "仅当集合中没有任何包会发布时"
+    ],
+    "correctIndex": 0,
+    "explanation": "共享解析与配置就是回报；单个包得不到这种协调价值。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "工作区根 deno.json 本身必须是有 name 与 exports 可发布的包吗？",
+    "options": [
+      "是，每个根必须以包形式发布，否则工作区无效",
+      "不是：根可以纯粹为声明成员和共享配置而存在，本身不是可发布的包",
+      "只有单成员的根才需要 name/version",
+      "根需要 exports 但从不需要 name"
+    ],
+    "correctIndex": 1,
+    "explanation": "虚拟根协调成员而不自身充当包，不同于描述可发布单元的成员配置。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "命令在深层嵌套的成员文件内运行时，Deno 如何找到工作区根？",
+    "options": [
+      "它只查当前工作目录，在子文件夹中失败",
+      "它在 DENO_DIR 中搜索最近的工作区",
+      "它从文件/命令位置向上走到声明工作区成员的配置",
+      "工作区发现要求 deno init 注册绝对路径"
+    ],
+    "correctIndex": 2,
+    "explanation": "向上发现配置正是让从成员文件夹运行的命令仍能解析共享工作区的原因。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "列显式成员路径而非通配符的 workspace 字段起什么作用？",
+    "options": [
+      "显式列表仅为文档；真正匹配靠通配符",
+      "它为所列成员禁用锁文件共享",
+      "列表中的路径是发布目标，不是成员",
+      "它精确枚举预期的成员，而不是模式匹配文件夹，避免意外纳入"
+    ],
+    "correctIndex": 3,
+    "explanation": "显式成员路径精确枚举预期的包，而不是模式匹配文件夹。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "当其他成员按包名导入时，工作区成员自身 exports 字段控制什么？",
+    "options": [
+      "哪些入口点/子路径对导入者（包括兄弟）开放，而不是任意文件访问",
+      "成员是否出现在 deno task 列表中",
+      "仅 npm 发布，本地导入绕过它",
+      "成员的版本号"
+    ],
+    "correctIndex": 0,
+    "explanation": "成员的 exports 声明导入者（包括兄弟）可加载哪些入口点与子路径。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "practical",
+    "question": "```ts\nawait Deno.readTextFile('./config.json');\nconsole.log('read');\n```\n以 `deno run --allow-write=./config.json main.ts` 运行，会发生什么？",
+    "options": [
+      "它打印 'read'，因为写入访问蕴含对同一路径的读取访问",
+      "它打印 'read'，因为该文件已用作入口点",
+      "它抛 PermissionDenied：写入授权不包括读取，读取是单独的权限",
+      "它提示把写入授权升级为读取授权"
+    ],
+    "correctIndex": 2,
+    "explanation": "该授权只命名了写入路径；读取是单独权限，因此读取在任何文件访问前被拒绝。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.args);\n```\n以 `deno run main.ts --allow-read` 运行，打印什么？",
+    "options": [
+      "`[]`，因为 Deno 无论它在哪里出现都把它当作标志消费",
+      "报错称标志必须位于脚本名之前",
+      "`[ 'main.ts' ]`",
+      "`[ '--allow-read' ]`——脚本名之后它只是普通程序参数，不是标志"
+    ],
+    "correctIndex": 3,
+    "explanation": "位置决定含义：main.ts 之后该标记只是 Deno.args[0]，绝不是追溯的权限标志。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "practical",
+    "question": "```ts\nconst cmd = new Deno.Command('curl', { args: ['-s', 'https://example.com'] });\nawait cmd.output();\n```\n仅带 `--allow-run=echo` 运行，结果如何？",
+    "options": [
+      "生成 curl 时抛 PermissionDenied，因为授权命名的是 echo 而非 curl",
+      "它运行 curl，因为只要有 --allow-run 的任何形式就允许任何子进程",
+      "它运行 curl 但之后阻断其网络访问",
+      "它回退改为运行 echo"
+    ],
+    "correctIndex": 0,
+    "explanation": "生成权限按实际可执行文件名匹配，而 curl 不是已授予的 echo 命令。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "practical",
+    "question": "```ts\ntry {\n  const lib = Deno.dlopen('./native.so', {});\n  console.log('loaded');\n} catch (e) { console.log(e.name); }\n```\n不带 --allow-ffi 运行（native.so 存在），打印什么？",
+    "options": [
+      "'loaded'，因为 dlopen 只需要 --allow-read",
+      "PermissionDenied——动态加载原生代码受 --allow-ffi 门控",
+      "仅关于空符号表的 TypeError",
+      "'loaded'，在 Deno 于终端提示后"
+    ],
+    "correctIndex": 1,
+    "explanation": "dlopen 加载原生代码，这正是 --allow-ffi 控制的；缺少标志会按名失败它。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "practical",
+    "question": "```ts\nconst state = await Deno.permissions.query({ name: 'env' });\nconsole.log(state.state);\n```\n交互运行、无 env 标志且无先前请求时，报告何种状态？",
+    "options": [
+      "'granted'，因为 env 读取总是允许",
+      "'denied'，因为未标记的权限被永久拒绝",
+      "'prompt'，表示既未授予也未拒绝，会在运行时询问",
+      "'granted'，除非传入 --deny-env"
+    ],
+    "correctIndex": 2,
+    "explanation": "既无授予也无拒绝记录时，query 报告未决定的 'prompt' 状态，而不是编造决定。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.hostname());\n```\n带 `--allow-sys=hostname` 运行，会发生什么？",
+    "options": [
+      "PermissionDenied，因为 --allow-sys 必须裸用才能工作",
+      "它打印 uid 而不是主机名",
+      "它打印空字符串，因为限定隐藏了值",
+      "它打印机器主机名，因为 sys 访问恰好被限定到该查询"
+    ],
+    "correctIndex": 3,
+    "explanation": "sys 权限可收窄到 hostname 查询，而这次调用恰好需要那种限定类型。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "practical",
+    "question": "```ts\nconst res = await fetch('http://api.example.com/data');\nconsole.log(res.status);\n```\n带 `--allow-net=api.example.com:443` 运行，会发生什么？",
+    "options": [
+      "PermissionDenied：授权覆盖端口 443（https 默认），但本次请求目标是端口 80",
+      "状态 200，因为主机授权覆盖每个端口",
+      "状态 200，因为端口只对监听服务器重要",
+      "自动重定向到端口 443"
+    ],
+    "correctIndex": 0,
+    "explanation": "主机加端口的限定把授权固定到端口 443 流量，因此默认 HTTP 端口 80 在其之外。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "practical",
+    "question": "```ts\nawait Deno.permissions.request({ name: 'read', path: './a.txt' });\nawait Deno.permissions.revoke({ name: 'read', path: './a.txt' });\nconsole.log((await Deno.permissions.query({ name: 'read', path: './a.txt' })).state);\n```\n用户确认请求的终端中，最后打印什么？",
+    "options": [
+      "'granted'——revoke 只影响下一个进程",
+      "'denied'——revoke() 在运行时撤回已授予的权限",
+      "'prompt'——revoke 忘掉授予，因而可再次询问",
+      "它抛错，因为已授予权限无法撤销"
+    ],
+    "correctIndex": 1,
+    "explanation": "revoke() 移除进程其余部分内的已授予权限，此后查询报告 denied。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "practical",
+    "question": "```ts\nconst r = await fetch('https://sub.example.com/x');\nconsole.log(r.status);\n```\n在健康网络上带 `--allow-net=*.example.com` 运行，该子域名会怎样？",
+    "options": [
+      "PermissionDenied，因为主机限定不支持通配符",
+      "PermissionDenied，因为子域名需要单独的精确授权（apex 专用）",
+      "请求被允许（视服务器是否回复），因为通配符主机模式匹配 sub.example.com",
+      "它先被重定向到 example.com"
+    ],
+    "correctIndex": 2,
+    "explanation": "通配符主机模式匹配子域名，因此网络允许时 sub.example.com 属于 *.example.com。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "practical",
+    "question": "```ts\nawait Deno.writeTextFile('./only-write.txt', 'data');\ntry { console.log(await Deno.readTextFile('./only-write.txt')); } catch (e) { console.log(e.name); }\n```\n仅带 `--allow-write=./only-write.txt` 运行，打印什么？",
+    "options": [
+      "'data'——成功的写入蕴含对该路径的读取",
+      "写入本身抛 PermissionDenied，在内容落盘前",
+      "空字符串，因为读取被静默过滤",
+      "PermissionDenied——写入成功了，但读回文件需要 --allow-read"
+    ],
+    "correctIndex": 3,
+    "explanation": "完成的写入不会扩大为对同一路径的读取访问；每个能力各自检查。",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "practical",
+    "question": "```ts\nimport { greet } from './greet';\n```\n磁盘上只有 greet.ts，且无导入映射重映射。会发生什么？",
+    "options": [
+      "它自动尝试已知扩展名从而加载 greet.ts",
+      "若有 greet.js 则加载它，否则加载 greet.ts",
+      "它在 node_modules 中搜索名为 'greet' 的包",
+      "模块解析失败，因为 Deno 基于 URL 的解析中 './greet' 并不命名文件 greet.ts"
+    ],
+    "correctIndex": 3,
+    "explanation": "'./greet' 命名不存在的 URL，因为 greet.ts 才是真实文件且无映射桥接两者。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "practical",
+    "question": "```ts\nconst mod = await import('./lazy.ts');\nconsole.log('loaded', typeof mod);\n```\nmain.ts 不导入任何其他内容。lazy.ts 何时被获取与求值？",
+    "options": [
+      "在 await 表达式处，先前代码已运行之后——动态导入推迟加载直到执行时",
+      "在初始模块图构建期间，任何顶层代码运行之前",
+      "仅当 `mod` 首次在属性访问中使用时",
+      "从不，除非 lazy.ts 同时也是入口点"
+    ],
+    "correctIndex": 0,
+    "explanation": "动态导入在该表达式执行时加载，这正是懒加载之所以懒的原因。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "practical",
+    "question": "```ts\nimport * as m from './m.ts';\nconsole.log('y' in m);\n```\n其中 m.ts 为 `export const x = 1; const y = 2;`。打印什么？",
+    "options": [
+      "true——所有顶层声明都出现在命名空间上",
+      "false——y 从未被导出，因此不是模块命名空间的属性",
+      "true，但其值为 undefined",
+      "导入时抛 SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "模块命名空间只暴露已导出绑定，因此 y 之类的私有声明不存在于 m 中。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "practical",
+    "question": "```ts\nimport data from './cfg.json' with { type: 'json' };\nconsole.log(data.port);\n```\n其中 cfg.json 为 `{\"port\": 9000}` 且运行带 --allow-read。打印什么？",
+    "options": [
+      "'9000' 作为含引号的字符串",
+      "undefined，因为 JSON 导入在运行时不可读",
+      "9000",
+      "报错要求 --allow-json 标志"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSON 类型属性启用 JSON 模块加载，data.port 读取解析出的数字 9000。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "practical",
+    "question": "```ts\nconsole.log(import.meta.resolve('./sibling.ts'));\n```\n位于 /app/src/main.ts 内。打印何种值？",
+    "options": [
+      "sibling.ts 的文本内容",
+      "模块被导入前为 undefined",
+      "相对的 './sibling.ts' 原样",
+      "绝对的已解析说明符（/app/src/sibling.ts 的 file: URL）——字符串，而不是模块内容"
+    ],
+    "correctIndex": 3,
+    "explanation": "import.meta.resolve 返回绝对的已解析说明符字符串，不获取也不求值模块。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "practical",
+    "question": "```ts\nimport './side-effect.ts';\nimport { value } from './side-effect.ts';\nconsole.log(value);\n```\nside-effect.ts 在顶层记录 'evaluated' 并导出 value = 7。'evaluated' 打印几次？",
+    "options": [
+      "一次——两条语句解析为同一模块实例",
+      "两次，每条导入语句一次",
+      "零次，因为裸副作用导入被提升移除",
+      "每个导入文件一次"
+    ],
+    "correctIndex": 0,
+    "explanation": "两条语句解析为同一 URL 因此同一实例，其顶层日志恰好运行一次。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "practical",
+    "question": "```ts\nconst name = './' + 'dyn' + '.ts';\nconst m = await import(name);\nconsole.log(typeof m);\n```\ndyn.ts 存在。会发生什么？",
+    "options": [
+      "它抛错，因为动态导入需要字符串字面量",
+      "它在运行时解析计算出的说明符并像任何动态导入一样加载 dyn.ts",
+      "只有 dyn.ts 已在别处被静态导入时才加载 './dyn.ts'",
+      "它把表达式当作裸说明符"
+    ],
+    "correctIndex": 1,
+    "explanation": "说明符在运行时计算，然后像其他一样解析，在该 await 时加载 dyn.ts。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "practical",
+    "question": "```ts\nimport { inc, get } from './counter.ts';\ninc();\nimport { get as get2 } from './counter.ts';\nconsole.log(get() === get2());\n```\n打印什么？",
+    "options": [
+      "false——每条导入语句得到状态的自身副本",
+      "它抛重复导出错误",
+      "true——两次导入共享同一计数器模块状态",
+      "false——第二次导入被完全忽略"
+    ],
+    "correctIndex": 2,
+    "explanation": "同一 URL 的重复导入共享同一模块实例，因此 get() 与 get2() 读取同一计数器闭包。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "practical",
+    "question": "```ts\nconst url = new URL('../shared/util.ts', import.meta.url);\nconsole.log(url.protocol);\n```\n打印什么？",
+    "options": [
+      "'./'——相对前缀被保留",
+      "'deno:'——本地模块得到 deno: 方案",
+      "空字符串，因为 URL 需要 http 基准",
+      "'file:'——对 import.meta.url 的相对解析产生绝对文件 URL"
+    ],
+    "correctIndex": 3,
+    "explanation": "对 import.meta.url 的 URL 解析产生 file: 协议，因为本地模块 URL 是文件 URL。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "practical",
+    "question": "```ts\n// a.ts\nimport './b.ts';\nconsole.log('a');\n// b.ts\nimport './a.ts';\nconsole.log('b');\n```\n入口先导入 a.ts。控制台顺序是什么？",
+    "options": [
+      "'b' 后 'a'——b 在其（已在加载的）对 a 的依赖被跳过后求值，然后 a 完成",
+      "'a' 后 'b'",
+      "在任一行打印前抛循环依赖错误",
+      "'a'、'b'、'a'、'b' 重复"
+    ],
+    "correctIndex": 0,
+    "explanation": "深度优先求值先运行已链接的依赖；a 仍在加载时 b 已完成，然后 a 记录。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "practical",
+    "question": "```json\n{ \"imports\": { \"@std/assert\": \"jsr:@std/assert@1\", \"react\": \"npm:react@18\" } }\n```\n这个 deno.json 片段设置了什么？",
+    "options": [
+      "Deno 对这些裸名称使用的说明符到目标的映射，尚未安装任何东西",
+      "为 assert 与 react 的已安装 node_modules 树",
+      "名为 '@std/assert' 与 'react' 的两个任务",
+      "立即写入 deno.lock 的版本固定"
+    ],
+    "correctIndex": 0,
+    "explanation": "该片段只声明裸名称如何映射；代码真正导入时才获取包。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "practical",
+    "question": "```json\n{ \"compilerOptions\": { \"strict\": true, \"strictt\": true } }\n```\n`deno check` 时发生什么？",
+    "options": [
+      "它被静默忽略，strict 检查继续",
+      "Deno 对未知键 'strictt' 警告/报错，而不是静默启用拼错的选项",
+      "因一个键未知而禁用类型检查",
+      "deno.json 在磁盘上被自动纠正"
+    ],
+    "correctIndex": 1,
+    "explanation": "未知 compilerOption 键被明确暴露，正是为避免拼写错误静默禁用预期的 strict。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "practical",
+    "question": "```json\n{ \"unstable\": [\"kv\"] }\n```\n且代码调用 `await Deno.openKv()`，是在普通 `deno run main.ts` 下运行。会发生什么？",
+    "options": [
+      "它抛错，因为不稳定特性总是需要 CLI 标志",
+      "它抛类型错误，因为 kv 需要 @types/kv",
+      "它可用：配置为本次运行启用了 kv 不稳定特性",
+      "它运行，但 Deno.openKv 返回 undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "在配置中 unstable 下列出 kv 与其 CLI 标志效果相同：该特性为本次运行启用。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "practical",
+    "question": "```json\n{ \"lock\": false }\n```\n位于工作区根，然后成员运行 `deno cache`。deno.lock 会怎样？",
+    "options": [
+      "无论如何在成员文件夹创建锁文件",
+      "deno cache 拒绝在无锁文件的情况下运行",
+      "根 deno.json 获得完整的固定版本",
+      "根处不写/更新任何锁文件；工作区禁用锁定"
+    ],
+    "correctIndex": 3,
+    "explanation": "根处 lock:false 关闭工作区的锁定，因此 cache 操作不写根锁文件。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "practical",
+    "question": "```json\n{ \"fmt\": { \"lineWidth\": 100, \"exclude\": [\"gen/**\"] }, \"lint\": { \"exclude\": [\"gen/**\"] } }\n```\n`deno fmt` 与 `deno lint` 对含样式错误的 gen/out.ts 运行。发生什么？",
+    "options": [
+      "两个工具都跳过该生成文件，因为它在各自工具的配置中被排除",
+      "fmt 跳过它但 lint 仍报告，因为排除只适用于 fmt",
+      "两者都重写/报告该文件，因为排除需要 CLI 标志",
+      "两者都因通配符重叠而报配置错误失败"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个工具查阅自己的排除列表，且 gen/** 在两者中都被排除，因此不触碰该文件。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "practical",
+    "question": "```json\n{ \"nodeModulesDir\": \"auto\" }\n```\n文件导入 npm: 包且 Deno 运行时，什么改变了？",
+    "options": [
+      "Deno 把整个缓存切换到 node_modules 并删除 ~/.cache/deno",
+      "Deno 为需要磁盘真实文件的依赖实体化 node_modules 目录（auto 创建）",
+      "生成列出全部依赖的 package.json",
+      "npm: 导入停止工作"
+    ],
+    "correctIndex": 1,
+    "explanation": "auto 实体化按需为需要磁盘真实文件的包创建 node_modules 条目。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "practical",
+    "question": "```bash\ndeno fmt ./src\n```\n其中 ./src/a.ts 位于文件夹的 deno.json 把 fmt lineWidth 设为 100 之下，而 shell 文件夹 deno.json 设为 80。哪个宽度适用于 a.ts？",
+    "options": [
+      "80——shell 的当前目录配置总是胜出",
+      "都不适用；格式化拒绝 cwd 配置之外的文件",
+      "100——离文件最近的配置管辖它",
+      "两遍都应用两个宽度"
+    ],
+    "correctIndex": 2,
+    "explanation": "离文件最近的配置胜出，因为 Deno 按文件位置而非 shell 目录解析配置。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"build\": \"deno check .\" } }\n```\n从有自身无 tasks 的 deno.json 的子文件夹运行 `deno task build`。发生什么？",
+    "options": [
+      "它运行子文件夹（缺失的）build 任务并报 unknown-task 错误",
+      "它从内置默认执行 'deno check .'",
+      "它提示在子文件夹配置中创建 tasks",
+      "Deno 发现父项目配置/tasks（或报告该成员中未找到），这取决于工作区布局——它不会从子文件夹空配置捏造任务"
+    ],
+    "correctIndex": 3,
+    "explanation": "发现从子文件夹向上走，因此找到父项目配置，而不是空的本地配置。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "practical",
+    "question": "```json\n{ \"imports\": { \"#/\": \"./src/\" } }\n```\n且代码为 `import { x } from '#/util.ts'`。加载什么？",
+    "options": [
+      "通过导入映射中的前缀映射加载 ./src/util.ts",
+      "注册表中名为 '#/' 的包",
+      "报错，因为 imports 键不能以 '/' 结尾",
+      "它相对导入者加载 ./util.ts"
+    ],
+    "correctIndex": 0,
+    "explanation": "带尾随斜杠的键是前缀映射，因此 '#/' 被 './src/' 取代得到 ./src/util.ts。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "practical",
+    "question": "```bash\nrm deno.lock\ndeno run main.ts\n```\n其中 main.ts 导入 jsr:@std/assert@1。发生什么？",
+    "options": [
+      "因锁文件必备而运行失败",
+      "Deno 在 @1 内重新解析、按需下载，并写出固定确切版本的新 deno.lock",
+      "Deno 运行未固定的最新版本且不写任何东西",
+      "调用 npm install 重建锁"
+    ],
+    "correctIndex": 1,
+    "explanation": "删除锁文件触发在 @1 范围内全新解析，并写出固定它的新 deno.lock。",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "practical",
+    "question": "```ts\nimport { readFileSync } from 'node:fs';\nconsole.log(readFileSync('./a.txt', 'utf8'));\n```\n以 `deno run --allow-read main.ts` 运行。会发生什么？",
+    "options": [
+      "PermissionDenied，因为 node: 说明符在另一方向完全绕过权限",
+      "它打印文件文本——node:fs 是 Deno 内置兼容层，受相同读取权限门控",
+      "TypeError：node: 模块在 Deno 中只是类型",
+      "它试图从 npm 下载名为 'fs' 的包"
+    ],
+    "correctIndex": 1,
+    "explanation": "node:fs 可用，因为它就是 Deno 的 Node 层，而 --allow-read 正是该层仍强制的权限。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "practical",
+    "question": "```ts\nconst path = (await import('node:path')).default;\nconsole.log(path.join('a', '..', 'b'));\n```\n在 POSIX 上打印什么？",
+    "options": [
+      "'a/../b' 未规范化",
+      "'a/b'，因为 '..' 被当作字面文件夹",
+      "'b'——各段把 a/.. 规范化消去（node:path 语义）",
+      "它抛错，因为 node:path join 拒绝 '..'"
+    ],
+    "correctIndex": 2,
+    "explanation": "path.join 规范化各段，因此 'a'、'..'、'b' 按标准 Node 路径语义折叠为 'b'。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "practical",
+    "question": "```ts\nimport express from 'npm:express@4';\nconsole.log(typeof express);\n```\n打印什么？",
+    "options": [
+      "'object'，带要解包的 default 键",
+      "'undefined'，直到 package.json 列出 express",
+      "它抛错，要求先 npm install",
+      "'function'——Express 的 CommonJS 导出作为默认导出暴露"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 是 CommonJS 函数导出，对 ESM 暴露为默认绑定。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "practical",
+    "question": "```json\n{ \"dependencies\": { \"chalk\": \"^5\" } }\n```\n在 package.json 中，且代码在 Deno 下做 `import chalk from 'chalk'`（未运行 npm install）。会发生什么？",
+    "options": [
+      "Deno 通过其 package.json 处理解析裸 'chalk'——自己安装/缓存它（受 node_modules 设置约束），无需单独 npm install",
+      "在你手动运行 npm install 前失败",
+      "它从操作系统已全局安装的 chalk 加载",
+      "它忽略 package.json 且总是对裸说明符报错"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deno 自行读取 package.json 并解析已声明的依赖，无需单独的 npm install 步骤。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "practical",
+    "question": "```ts\nimport _ from 'npm:lodash';\nconsole.log(_.camelCase('hello world'));\n```\nlodash 无类型且无 @ts-types 标注。`deno check` 做什么？",
+    "options": [
+      "它以 'module has no types' 硬错误使检查总是失败",
+      "它通常把该导入当作 any/无类型处理（带相关的严格性注意事项），而不是编造精确类型",
+      "它自动从注册表下载 lodash 类型",
+      "它拒绝检查任何导入 npm: 说明符的文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "无类型的 npm 代码按隐式 any 附近检查而非失败，因为 Deno 无法为它编造精确类型。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "practical",
+    "question": "```ts\nimport { join } from 'node:path';\nconsole.log(join('/root', 'child'));\n```\n在 POSIX 上打印什么？",
+    "options": [
+      "'root/child'，前导斜杠丢弃",
+      "'child'，因为绝对根被丢弃",
+      "'/root/child'",
+      "它对绝对段抛错"
+    ],
+    "correctIndex": 2,
+    "explanation": "join 保留前导根段，产生绝对 POSIX 路径 /root/child。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "practical",
+    "question": "```ts\nconst fs = await import('node:fs/promises');\nconst t = await fs.readFile('./x.txt', 'utf8');\nconsole.log(t);\n```\n仅在 `--allow-net` 下运行。会发生什么？",
+    "options": [
+      "读取正常——node:fs/promises 绕过 Deno 权限",
+      "读取正常，因为 promises API 豁免",
+      "TypeError：Deno 中 fs/promises 没有 readFile",
+      "PermissionDenied——网络授权不覆盖文件读取，无论模块方案如何"
+    ],
+    "correctIndex": 3,
+    "explanation": "promises fs API 底层仍是文件读取，因此仅网络的授权拒绝它。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "practical",
+    "question": "```ts\nimport pkg from 'npm:some-cjs-package';\nconsole.log(Object.keys(pkg).slice(0, 1));\n```\n对典型 CJS 包，导入的默认绑定持有何物？",
+    "options": [
+      "包的 module.exports 对象/函数——require() 会返回的东西",
+      "键为压缩包文件名的命名空间对象",
+      "除非设置 __esModule 互操作标志，否则为 undefined",
+      "仅包的版本字符串"
+    ],
+    "correctIndex": 0,
+    "explanation": "导入 CJS 包把其 module.exports（对象或函数）绑定为默认导出。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "practical",
+    "question": "```ts\nconsole.log(typeof process !== 'undefined' ? typeof process.exit : 'no-process');\n```\n在 Deno 下打印什么？",
+    "options": [
+      "总是 'no-process'；process 在 Deno 中从不定义",
+      "'function'——Deno 提供包含 exit 的 Node process 兼容对象",
+      "打印字面词 'undefined'，因为 process 是 null",
+      "它抛 ReferenceError 而不是打印"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deno 为 Node 风格代码提供 process 兼容对象，包括 exit。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "practical",
+    "question": "```ts\nimport { createRequire } from 'node:module';\nconst req = createRequire(import.meta.url);\nconsole.log(typeof req);\n```\n打印什么？",
+    "options": [
+      "'object'——createRequire 返回模块命名空间",
+      "它抛错，因为 Deno ESM 禁止 require",
+      "'function'——createRequire 产生锚定在此模块的可工作 require",
+      "'undefined'，除非文件是 .cts"
+    ],
+    "correctIndex": 2,
+    "explanation": "createRequire(import.meta.url) 构建锚定该模块的 require 函数，因此 typeof 为 function。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "practical",
+    "question": "```ts\nDeno.serve({ port: 8000 }, () => Response.json({ ok: true }));\n```\n客户端 GET localhost:8000。看到什么 Content-Type？",
+    "options": [
+      "text/plain，因为所有 Response 默认文本",
+      "application/octet-stream 直到路由器设置 JSON",
+      "application/json，由 Response.json 设置",
+      "完全没有内容类型标头"
+    ],
+    "correctIndex": 2,
+    "explanation": "Response.json 自己设置 application/json，因此客户端看到它不需要路由器或额外标头代码。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "practical",
+    "question": "```ts\nDeno.serve((req) => new Response(req.method === 'POST' ? 'posted' : 'nope', { status: req.method === 'POST' ? 201 : 405 }));\n```\nGET 到达。返回什么？",
+    "options": [
+      "状态 200，主体 'nope'",
+      "状态 201，因为 POST 是代码中的成功路径",
+      "Deno.serve 因无路由匹配自动给出 404",
+      "状态 405，主体 'nope'——处理器按 req.method 分支"
+    ],
+    "correctIndex": 3,
+    "explanation": "三元运算符为 GET 选择 405 分支，Deno.serve 发送的正是处理器返回的内容。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "practical",
+    "question": "```ts\nDeno.serve(async (req) => {\n  const body = await req.json();\n  return new Response('got ' + body.n);\n});\n```\n带 --allow-net 的 JSON `{\"n\": 7}` POST 到达。客户端收到什么？",
+    "options": [
+      "'got 7'——req.json() 解析请求主体",
+      "'got undefined'，因为主体必须用 Deno.readTextFile 读取",
+      "415，因为 Deno.serve 无法读取 JSON 主体",
+      "它挂起，因为处理器必须返回流"
+    ],
+    "correctIndex": 0,
+    "explanation": "req.json() 消费并解析主体，给处理器 n=7 回显。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "practical",
+    "question": "```ts\nconst server = Deno.serve({ port: 0 }, () => new Response('ok'));\nconsole.log(server.addr.port > 0);\n```\n打印什么？",
+    "options": [
+      "false——端口 0 在 server.addr 中仍是 0",
+      "true——端口 0 向操作系统要空闲端口，server.addr 报告实际绑定的端口",
+      "它抛错，因为端口 0 对 Deno.serve 无效",
+      "选项回显的字符串 '0'"
+    ],
+    "correctIndex": 1,
+    "explanation": "端口 0 把选择委派给操作系统，server.addr 随后揭示实际绑定的具体空闲端口。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "practical",
+    "question": "```ts\nDeno.serve(() => { throw new Error('boom'); });\n```\n请求到达。客户端收到什么？",
+    "options": [
+      "进程以 'boom' 退出",
+      "空的 200 响应，无主体",
+      "500 Internal Server Error——框架捕获该抛错而不是崩溃进程",
+      "状态 200 的字面文本 'boom'"
+    ],
+    "correctIndex": 2,
+    "explanation": "处理器抛错由框架转化为 500 响应，而不是进程崩溃。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "practical",
+    "question": "```ts\nDeno.serve((req, info) => new Response(info.remoteAddr.hostname));\n```\n127.0.0.1 的请求到达。主体是什么？",
+    "options": [
+      "'localhost:8000'——服务器自身监听地址",
+      "客户端发送的 Host 标头值",
+      "'undefined'，因为连接信息仅服务器有",
+      "'127.0.0.1'——remoteAddr 标识客户端连接"
+    ],
+    "correctIndex": 3,
+    "explanation": "第二个处理器参数中的 remoteAddr 描述客户端连接，这里为回环 127.0.0.1。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "practical",
+    "question": "```ts\nconst r = new Response('x', { status: 204 });\nconsole.log('ok');\n```\n打印什么？",
+    "options": [
+      "构造 Response 时抛错——204 不得携带主体",
+      "'ok'——Deno 静默丢弃主体",
+      "'ok'，但 r.status 悄然变为 200",
+      "它只在响应真正发出时抛错，构造时不抛"
+    ],
+    "correctIndex": 0,
+    "explanation": "构造带主体的 204 违反不变式，因此 Response 构造器立即抛错。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "practical",
+    "question": "```ts\nDeno.serve({ port: 9000, onListen({ port }) { console.log('port', port); } }, () => new Response('ok'));\n```\n启动时（带 --allow-net）打印什么？",
+    "options": [
+      "'port 0'，因为 onListen 在绑定前触发",
+      "绑定后经 onListen 打印 'port 9000'",
+      "什么都不打印——onListen 只在错误时触发",
+      "第一次命中时的完整请求 URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "onListen 在绑定成功后触发，向日志报告已配置端口 9000。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "practical",
+    "question": "```ts\nconst h = new Headers();\nh.append('set-cookie', 'a=1');\nh.append('set-cookie', 'b=2');\nconsole.log(h.getSetCookie().join(','));\n```\n打印什么？",
+    "options": [
+      "'b=2'——append 取代了先前的 cookie",
+      "它抛错，因为 set-cookie 不能 append",
+      "'a=1,b=2'——两个 cookie 作为独立的 Set-Cookie 值保留",
+      "'a=1; b=2' 合并成单个 cookie 字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "append() 累积多个 Set-Cookie 值，getSetCookie() 返回两者。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "practical",
+    "question": "```ts\nDeno.serve(async (req) => {\n  const path = new URL(req.url).pathname;\n  return new Response(path === '/ping' ? 'pong' : 'other');\n});\n```\nGET /ping 到达。主体是什么？",
+    "options": [
+      "'other'，因为 Deno.serve 没有路径概念",
+      "404，因为 /ping 从未注册为路由",
+      "自动从 RequestURI 回显的 'ping'",
+      "'pong'——处理器通过解析请求 URL 自行路由"
+    ],
+    "correctIndex": 3,
+    "explanation": "处理器自行解析 pathname，仅在匹配的 /ping 分支回答 'pong'。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "practical",
+    "question": "```ts\nconst res = await fetch('https://example.com/missing');\nconsole.log(res.ok, res.status);\n```\n在 example.com 对 /missing 返回 404 的健康网络上，打印什么？",
+    "options": [
+      "它抛错而不是打印",
+      "true 200，因为 fetch 规范化错误",
+      "true 404，因为 ok 表示“请求完成”",
+      "false 404——fetch 解析；ok/status 描述 HTTP 结果"
+    ],
+    "correctIndex": 3,
+    "explanation": "404 是已解析的响应：ok 为 false，status 携带真实 HTTP 结果。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "practical",
+    "question": "```ts\nconst u = new URL('https://x.dev/search?q=deno');\nu.searchParams.set('page', '2');\nconsole.log(u.href);\n```\n打印什么？",
+    "options": [
+      "'https://x.dev/search?q=deno&page=2'",
+      "'https://x.dev/search?page=2'——set 取代整个查询",
+      "'https://x.dev/search?q=deno' 不变，直到被 fetch",
+      "它抛错，因为 searchParams 只读"
+    ],
+    "correctIndex": 0,
+    "explanation": "set() 就地修改已有查询，在未动的 q 参数旁追加 page=2。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "practical",
+    "question": "```ts\nconst body = new FormData();\nbody.append('name', 'deno');\nconst r = await fetch(url, { method: 'POST', body });\nconsole.log(r.headers.get('content-type'));\n```\n请求使用何种内容类型（服务器所见）？",
+    "options": [
+      "application/json，因为 FormData 序列化为 JSON",
+      "multipart/form-data，带自动生成边界参数",
+      "总是 application/x-www-form-urlencoded",
+      "text/plain，因为 FormData 未设置内容类型"
+    ],
+    "correctIndex": 1,
+    "explanation": "FormData 主体作为 multipart/form-data 发送，fetch 为你生成边界参数。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "practical",
+    "question": "```ts\nconst ac = new AbortController();\nac.abort();\ntry { await fetch('https://example.com', { signal: ac.signal }); } catch (e) { console.log(e.name); }\n```\n打印什么？",
+    "options": [
+      "'ok'，因为 abort 只影响后续请求",
+      "关于信号类型的 TypeError",
+      "AbortError——已中止信号立即拒绝",
+      "什么都不打印；fetch 挂起直到超时"
+    ],
+    "correctIndex": 2,
+    "explanation": "已中止的信号让 fetch 在发送前立即以 AbortError 拒绝。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "practical",
+    "question": "```ts\nconst r = await fetch('https://example.com/redirect', { redirect: 'manual' });\nconsole.log(r.status);\n```\n端点回复 301。打印什么？",
+    "options": [
+      "跟随到目标后的 200",
+      "它抛重定向错误",
+      "302，因为 manual 把 301 降级为 302",
+      "301——manual 模式呈现重定向响应本身"
+    ],
+    "correctIndex": 3,
+    "explanation": "手动模式呈现重定向本身，其状态这里是端点的 301。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "practical",
+    "question": "```ts\nawait fetch('https://api.example.com/x', { method: 'POST', body: JSON.stringify({ a: 1 }) });\n```\n无显式内容类型标头。字符串主体时服务器收到什么内容类型？",
+    "options": [
+      "text/plain;charset=UTF-8（字符串主体的默认），而非 application/json",
+      "由载荷看起来像 JSON 推断出的 application/json",
+      "字符串主体不发送内容类型标头",
+      "所有 fetch 主体都是 application/octet-stream"
+    ],
+    "correctIndex": 0,
+    "explanation": "字符串主体默认 text/plain;charset=UTF-8；fetch 从不根据载荷形状猜测 JSON。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "practical",
+    "question": "```ts\nconst q = new URLSearchParams({ q: 'a b&c' });\nconsole.log(q.toString());\n```\n打印什么？",
+    "options": [
+      "'q=a b&c' 原样，未编码",
+      "'q=a+b%26c'——空格与 & 被表单编码",
+      "它抛错，因为 & 在值中非法",
+      "'q=a%20b%26c'，此 API 用 %20 表示空格"
+    ],
+    "correctIndex": 1,
+    "explanation": "URLSearchParams 对值做表单编码，在序列化中把空格变成 +、& 变成 %26。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "practical",
+    "question": "```ts\nconsole.log(new URL('https://EXAMPLE.com:443/Path').hostname);\n```\n打印什么？",
+    "options": [
+      "'EXAMPLE.com' 保留大小写",
+      "'example.com:443' 包含默认端口",
+      "'example.com'——主机名规范化为小写",
+      "它抛错，因为大写主机无效"
+    ],
+    "correctIndex": 2,
+    "explanation": "URL 解析把主机名规范化为小写，与字面量中输入的大小写无关。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "practical",
+    "question": "```ts\nconst u = new URL('./sibling.ts', 'https://example.com/app/main.ts');\nconsole.log(u.href);\n```\n打印什么？",
+    "options": [
+      "'https://example.com/sibling.ts'，从根解析",
+      "'./sibling.ts' 不变，因为协议不同",
+      "无服务器基准则抛错",
+      "'https://example.com/app/sibling.ts'"
+    ],
+    "correctIndex": 3,
+    "explanation": "相对解析替换基准的最后一个路径段，得到 /app/sibling.ts。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "practical",
+    "question": "```ts\nconst res = await fetch('https://missing.example.invalid');\nconsole.log('after');\n```\n带 --allow-net 但该主机无 DNS 条目。发生什么？",
+    "options": [
+      "await 拒绝（网络/DNS 失败），该路径上 'after' 不打印",
+      "它以状态 404 解析并打印 'after'",
+      "它以空主体和状态 0 解析",
+      "它无限重试直到 DNS 出现"
+    ],
+    "correctIndex": 0,
+    "explanation": "DNS 失败是网络层拒绝，因此执行从不到达其后日志行。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "practical",
+    "question": "```ts\nconst text = await Deno.readTextFile('./hello.txt');\nconsole.log(text);\n```\nhello.txt 包含 `hi`（带 --allow-read 运行）。打印什么？",
+    "options": [
+      "hi",
+      "'hi'，包含字面引号",
+      "它打印文件字节长度而不是内容",
+      "它因 readTextFile 添加尾随换行而抛错"
+    ],
+    "correctIndex": 0,
+    "explanation": "readTextFile 原样返回文件解码文本，这里是两个字符 hi。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "practical",
+    "question": "```ts\nawait Deno.writeTextFile('./out.txt', 'hello');\nconsole.log('wrote');\n```\n仅带 --allow-read 运行。发生什么？",
+    "options": [
+      "'wrote' 打印，然后文件被秘密丢弃",
+      "写入时 PermissionDenied，'wrote' 从不打印——写入需要 --allow-write",
+      "它提示并创建空内容的 out.txt",
+      "它写入 stdout 而不是磁盘"
+    ],
+    "correctIndex": 1,
+    "explanation": "写入在任何字节落盘前被拒绝，因为本进程只获授予读取访问。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "practical",
+    "question": "```ts\nawait Deno.remove('./tmp.txt');\nconsole.log('removed');\n```\ntmp.txt 不存在且未给 force/recursive 选项。发生什么？",
+    "options": [
+      "'removed' 打印，占位符被静默删除",
+      "它创建再删除 tmp.txt，使调用成功",
+      "它抛 NotFound——无 force 删除缺失路径是错误",
+      "PermissionDenied，因为 remove 是写入而默认只授予读取"
+    ],
+    "correctIndex": 2,
+    "explanation": "无 force 删除缺失路径按设计是 NotFound 错误，而不是静默成功。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "practical",
+    "question": "```ts\nawait Deno.mkdir('./a/b/c', { recursive: true });\nawait Deno.mkdir('./a/b/c', { recursive: true });\nconsole.log('made');\n```\n在 --allow-write 下运行。打印什么？",
+    "options": [
+      "第二次调用抛 AlreadyExists",
+      "第一次调用就因父目录缺失抛错",
+      "两次调用之间删除 ./a/b/c",
+      "'made'——递归 mkdir 容忍第二次调用时已存在的目录"
+    ],
+    "correctIndex": 3,
+    "explanation": "递归 mkdir 对已有目录是幂等的，因此第二次相同的调用也成功。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "practical",
+    "question": "```ts\nawait Deno.symlink('./real.txt', './link.txt');\nconsole.log(await Deno.readLink('./link.txt'));\n```\n两文件都允许时。打印什么？",
+    "options": [
+      "'./real.txt'——readLink 返回存储的目标",
+      "'real.txt' 的内容，即目标文件文本",
+      "带项目前缀的绝对规范路径",
+      "它抛错，因为符号链接是只读对象"
+    ],
+    "correctIndex": 0,
+    "explanation": "readLink 回显存储的符号链接目标字符串 './real.txt'，而不是文件内容或规范路径。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "practical",
+    "question": "```ts\nconst fd = await Deno.open('./out.bin', { create: true, write: true });\nawait fd.write(new TextEncoder().encode('ABC'));\nconsole.log((await fd.stat()).size);\n```\n打印什么？",
+    "options": [
+      "0——stat 缓存了写入前的值",
+      "3——对已打开文件的 stat 报告写入的三个字节",
+      "1——stat 把字节数算少了 1",
+      "它抛错，因为 fd.stat 需要重新打开"
+    ],
+    "correctIndex": 1,
+    "explanation": "fd.stat() 反映刚刚通过同一已打开句柄写入的三个字节。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "practical",
+    "question": "```ts\ntry { await Deno.readTextFile('./missing.txt'); } catch (e) { console.log(e.name); }\n```\n带 --allow-read。打印什么？",
+    "options": [
+      "PermissionDenied，因为缺失文件被当作禁止",
+      "IsADirectory，因为缺失路径解析为当前工作目录",
+      "NotFound",
+      "readTextFile 参数检查的 TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "读取授权下缺失文件以 NotFound 失败，不同于权限拒绝。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "practical",
+    "question": "```ts\nconsole.log((await Deno.stat('./some-dir')).isDirectory);\n```\n对已有目录。打印什么？",
+    "options": [
+      "false——stat 从不报告目录，只报告文件",
+      "undefined——isDirectory 是必须作方法调用的 getter",
+      "它抛错，因为 stat 只对文件有效",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "stat 对目录路径报告 isDirectory true，因为条目类型是元数据的一部分。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "practical",
+    "question": "```ts\nconst dir = await Deno.makeTempFile({ suffix: '.log' });\nconsole.log(dir.endsWith('.log'));\n```\n打印什么？",
+    "options": [
+      "true——生成的临时路径保留请求的后缀",
+      "false——临时文件忽略 suffix",
+      "它抛错，因为 makeTempFile 无 suffix 选项",
+      "路径在当前工作目录中恰好是 '.log'"
+    ],
+    "correctIndex": 0,
+    "explanation": "makeTempFile 在生成路径唯一词干时遵循请求的后缀。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "practical",
+    "question": "```ts\nawait Deno.chmod('./script.sh', 0o755);\nconsole.log('chmod ok');\n```\n仅带 --allow-read 运行。发生什么？",
+    "options": [
+      "'chmod ok' 打印且模式改变，因为读取蕴含元数据控制",
+      "PermissionDenied——chmod 受 --allow-write 门控，而非读取",
+      "它成功但只在内存中；退出时模式还原",
+      "TypeError，因为 0o755 不是有效模式数字"
+    ],
+    "correctIndex": 1,
+    "explanation": "模式变更是写入，因此只读授权以 PermissionDenied 拒绝 chmod。",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "practical",
+    "question": "```ts\nsetTimeout(() => console.log('later'), 0);\nconsole.log('now');\n```\n打印顺序是什么？",
+    "options": [
+      "'later' 后 'now'，因为 0ms 定时器立即触发",
+      "'now' 后 'later'——定时器回调在后续轮次运行",
+      "只有 'now'——零延迟定时器被丢弃",
+      "只有 'later'——同步代码被推迟到定时器之后"
+    ],
+    "correctIndex": 1,
+    "explanation": "同步代码先运行；零延迟定时器回调推迟到后续轮次。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "practical",
+    "question": "```ts\nconsole.log(new TextEncoder().encode('A')[0]);\n```\n打印什么？",
+    "options": [
+      "'A'——encode 返回原字符串",
+      "0——单字符时 encode 返回空数组",
+      "65——'A' 的 UTF-8 字节",
+      "它抛错，因为数字不能索引"
+    ],
+    "correctIndex": 2,
+    "explanation": "编码 'A' 得到其单个 UTF-8 字节值 65，位于索引零。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "practical",
+    "question": "```ts\nqueueMicrotask(() => console.log('micro'));\nPromise.resolve().then(() => console.log('promise'));\nconsole.log('sync');\nsetTimeout(() => console.log('timer'), 0);\n```\n打印顺序是什么？",
+    "options": [
+      "micro、promise、sync、timer",
+      "sync、timer、micro、promise",
+      "timer、sync、promise、micro",
+      "sync、micro、promise、timer"
+    ],
+    "correctIndex": 3,
+    "explanation": "sync 先记录，然后微任务按注册顺序，最后才轮到定时器回调。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "practical",
+    "question": "```ts\nconst id = setInterval(() => console.log('tick'), 1000);\nclearInterval(id);\nconsole.log('done');\n```\n打印什么？",
+    "options": [
+      "仅 'done'——间歇器在任何 tick 触发前被清除",
+      "'tick' 一次，然后 'done'",
+      "它永远挂起，因为被清除的间歇器仍运行一次",
+      "它抛错，因为 clearInterval 需要回调而非 id"
+    ],
+    "correctIndex": 0,
+    "explanation": "在触发前清除意味着间歇器永不运行，只剩下最后的日志。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "practical",
+    "question": "```ts\nconst o = { when: new Date(0), missing: undefined };\nconst c = structuredClone(o);\nconsole.log(c.when instanceof Date, 'missing' in c);\n```\n打印什么？",
+    "options": [
+      "false false——回退到 JSON 语义",
+      "true true——structuredClone 保留 Date 实例与 undefined 属性",
+      "true false——Date 存活但 undefined 键如 JSON 一样被丢弃",
+      "它抛错，因为 Date 不可克隆"
+    ],
+    "correctIndex": 1,
+    "explanation": "structuredClone 保留 Date 实例，甚至保留 JSON 会丢弃的 undefined 值键。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "practical",
+    "question": "```ts\nconst t = new EventTarget();\nlet n = 0;\nt.addEventListener('ping', () => n++, { once: true });\nt.dispatchEvent(new Event('ping'));\nt.dispatchEvent(new Event('ping'));\nconsole.log(n);\n```\n打印什么？",
+    "options": [
+      "2——once 只对注册去重",
+      "0——dispatchEvent 是异步的，两者都稍后进行",
+      "1——once 监听器在第一次分发后自已移除",
+      "它在第二次分发时抛错"
+    ],
+    "correctIndex": 2,
+    "explanation": "第一次分发后 once 监听器消失，因此计数器停在一。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "practical",
+    "question": "```ts\nconsole.log(new CustomEvent('ready', { detail: { n: 7 } }).detail.n);\n```\n打印什么？",
+    "options": [
+      "undefined——detail 只能通过构造器的第二次分发设置",
+      "'ready'——detail 持有类型",
+      "它抛错，因为 CustomEvent 需要目标",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "构造器把 detail 存到事件上，读取 .detail.n 得回 7。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "practical",
+    "question": "```ts\nconst m = new Map();\nm.set('x', { nested: true });\nconst copy = structuredClone(m);\ncopy.get('x').nested = false;\nconsole.log(m.get('x').nested);\n```\n打印什么？",
+    "options": [
+      "true——克隆是深的，因此修改它不触及原值",
+      "false——structuredClone 如浅拷贝一样共享嵌套对象",
+      "undefined——Map 值根本不克隆",
+      "它抛错，因为 Map 不是结构化可克隆的"
+    ],
+    "correctIndex": 0,
+    "explanation": "深克隆意味着修改克隆的嵌套对象触不到原 Map 的值。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "practical",
+    "question": "```ts\nconst c = new AbortController();\nconsole.log(c.signal.aborted);\nc.abort();\nconsole.log(c.signal.aborted);\n```\n打印什么？",
+    "options": [
+      "true 后 true，因为信号从一开始就中止",
+      "false 后 true",
+      "undefined 后 false",
+      "无监听器调用 abort() 时抛错"
+    ],
+    "correctIndex": 1,
+    "explanation": "signal.aborted 恰在调用 abort() 时从 false 翻为 true。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "practical",
+    "question": "```ts\nconst t0 = performance.now();\nawait new Promise((r) => setTimeout(r, 5));\nconsole.log(performance.now() - t0 >= 5);\n```\n打印什么（约略，带定时器宽限）？",
+    "options": [
+      "false——performance.now 只在手动推进时改变",
+      "undefined——now() 差值不是数字",
+      "true——单调时钟上至少约过了 5ms",
+      "它抛错，因为 performance 是浏览器专有"
+    ],
+    "correctIndex": 2,
+    "explanation": "等待定时器期间单调时钟上流过 5 毫秒以上。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "practical",
+    "question": "```ts\nDeno.test('adds', () => { assertEquals(1 + 1, 2); });\n```\n运行器对该测试报告什么？",
+    "options": [
+      "失败，因为 assertEquals 需要异步上下文",
+      "被忽略，因为名称没有 _test 后缀",
+      "通过（assertEquals 成立），而不是静默跳过该文件",
+      "只有该文件还导出测试时才通过"
+    ],
+    "correctIndex": 2,
+    "explanation": "1+1 等于 2，因此断言成立，测试报告通过。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "practical",
+    "question": "```ts\nassertEquals([1, 2], [2, 1]);\n```\n来自 @std/assert。在测试内发生什么？",
+    "options": [
+      "通过，因为数组只按引用长度比较",
+      "默认比较前对两数组排序",
+      "记录警告，但测试仍通过",
+      "断言抛错/使测试失败：顺序不同的数组深相等不成立"
+    ],
+    "correctIndex": 3,
+    "explanation": "顺序敏感的深相等对 [1,2] 与 [2,1] 失败，使测试失败。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "practical",
+    "question": "```ts\nDeno.test({ name: 'slow', ignore: true }, () => { throw new Error('no'); });\n```\n该测试会怎样？",
+    "options": [
+      "被跳过/忽略，报告为 ignored，而不是失败",
+      "它运行并使整个套件失败",
+      "它运行，但其错误被降级为警告",
+      "ignore 标志只在 --filter 时适用"
+    ],
+    "correctIndex": 0,
+    "explanation": "ignore:true 把测试注册为跳过，因此其抛错函数体从不运行或失败。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "practical",
+    "question": "```ts\n// sum.ts (no _test suffix)\nDeno.test('adds', () => {});\n```\n普通 `deno test`（无显式文件参数）对 sum.ts 做什么？",
+    "options": [
+      "运行它，因为含 Deno.test 的任何文件都会被发现",
+      "默认不发现/不运行它，因为文件名不是测试模式",
+      "报错让你重命名文件",
+      "运行它，但作为错误报告零个测试"
+    ],
+    "correctIndex": 1,
+    "explanation": "普通 deno test 只发现常规测试文件名，因此不拾取 sum.ts。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "practical",
+    "question": "```ts\nDeno.test({ name: 'leaky', sanitizeOps: false }, async () => {\n  setInterval(() => {}, 1000);\n});\n```\n泄漏间歇器但禁用 sanitizeOps 时发生什么？",
+    "options": [
+      "无论 sanitizeOps 如何总是失败，因为定时器是资源",
+      "运行器在报告前自动清除该间歇器",
+      "该测试可通过，而泄漏的操作被容忍于本测试（资源/定时器仍可能被其他检查捕获或让进程忙）",
+      "sanitizeOps: false 把间歇器转成测试步骤"
+    ],
+    "correctIndex": 2,
+    "explanation": "为该测试禁用 sanitizeOps 时容忍其泄漏间歇器，而不是因此失败。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "practical",
+    "question": "```ts\nDeno.test('async ok', async () => {\n  await new Promise((r) => setTimeout(r, 1));\n  assertEquals(2, 2);\n});\n```\n运行器报告什么？",
+    "options": [
+      "失败，因为异步测试需要 done 回调",
+      "超时部分运行前即刻通过，忽略后续断言",
+      "跳过，因为 Deno.test 只同步",
+      "await 异步函数后通过"
+    ],
+    "correctIndex": 3,
+    "explanation": "运行器 await 该异步函数，因此后续断言在报告通过前被包含。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "practical",
+    "question": "```bash\ndeno test --filter adds\n```\n测试名为 'adds numbers' 与 'subtracts'。运行什么？",
+    "options": [
+      "仅 'adds numbers'（名称上的子串/模式匹配）",
+      "两者都运行，因为 filter 作用于文件而非名称",
+      "两者都不运行，因为 --filter 需要带锚点的正则",
+      "所有测试，不匹配的只是输出中隐藏"
+    ],
+    "correctIndex": 0,
+    "explanation": "按名称匹配只选 'adds numbers'，使 'subtracts' 在此 filter 下不运行。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "practical",
+    "question": "```ts\nDeno.bench('parse', () => { JSON.parse('{\"a\":1}'); });\n```\n经 `deno bench` 运行。它报告什么？",
+    "options": [
+      "测试失败，因为 bench 函数不含断言",
+      "基准函数的耗时/吞吐量测量，而不是通过/失败判定",
+      "parse 函数的覆盖率百分比",
+      "除非传入 --allow-all 否则什么都不报告"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deno.bench 对被测函数报告耗时测量，而不是断言。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "practical",
+    "question": "```ts\nDeno.test('steps', async (t) => {\n  await t.step('inner', () => { assertEquals(1, 2); });\n});\n```\n运行器报告什么？",
+    "options": [
+      "父测试通过，因为步骤失败是隔离的警告",
+      "运行任何东西前在注册时抛错",
+      "内层步骤失败（因此父测试失败），报告中指名该步骤",
+      "什么都不报告；步骤只在 deno bench 下报告"
+    ],
+    "correctIndex": 2,
+    "explanation": "步骤内失败的断言使该步骤失败，从而其父测试在报告中失败。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "practical",
+    "question": "```bash\ndeno test --coverage ./cov\n```\n其后无其他。下一步 ./cov 供什么？",
+    "options": [
+      "已完成可打开的 HTML 报告",
+      "下次运行要执行的测试文件",
+      "因覆盖率输出必须是文件而非目录而失败",
+      "它持有已收集的覆盖率数据，供 `deno coverage ./cov` 转成报告（text/lcov/cobertura）"
+    ],
+    "correctIndex": 3,
+    "explanation": "原始覆盖率数据落入 ./cov，备好供 deno coverage 格式化成报告。",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "practical",
+    "question": "```bash\ndeno fmt --check file.ts\n```\n对未格式化文件。退出行为如何？",
+    "options": [
+      "零退出，因为 --check 静默格式化它",
+      "它格式化文件并零退出",
+      "它因未格式化而删除文件",
+      "非零退出，报告该文件将被重新格式化，不修改它"
+    ],
+    "correctIndex": 3,
+    "explanation": "--check 比较而不写入，当文件将被重新格式化时以非零退出。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "practical",
+    "question": "```ts\nfunction f() {\n  const unused = 1;\n  return 2;\n}\n```\n带推荐的 no-unused-vars 规则的 `deno lint`。发生什么？",
+    "options": [
+      "它报告未用变量诊断（本身不改写文件）",
+      "它自动删除未用变量",
+      "它什么都不报告，因为未用变量是类型错误，不是 lint",
+      "它在传入 --fix 前抛错"
+    ],
+    "correctIndex": 0,
+    "explanation": "未用的局部变量正是推荐 unused-vars 规则诊断的，诊断不改写代码。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "practical",
+    "question": "```bash\ndeno lint file.ts\n```\n对间距糟糕且无修复标志的文件。之后磁盘上的文件……",
+    "options": [
+      "作为副作用被重新格式化为规范风格",
+      "不变——lint 报告诊断，本身不重新格式化",
+      "因 lint 失败被删除",
+      "仅间距规则被部分修复"
+    ],
+    "correctIndex": 1,
+    "explanation": "普通 lint 从不修改文件；重新格式化是 deno fmt 的工作，不是 lint 副作用。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "practical",
+    "question": "```json\n{ \"fmt\": { \"lineWidth\": 100 } }\n```\n然后 `deno fmt` 对长行运行。发生什么？",
+    "options": [
+      "该设置被忽略，因为 fmt 宽度固定 80",
+      "deno fmt 因 lineWidth 必须逐文件设置而报错",
+      "行按已配置的 100 列宽度换行，覆盖默认 80",
+      "文件在 100 列处被拆分为多个文件"
+    ],
+    "correctIndex": 2,
+    "explanation": "已配置 lineWidth 100 管辖换行，而不是 fmt 通常的默认宽度。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "practical",
+    "question": "```bash\ndeno lint --fix bad.ts\n```\n其中可修复规则匹配。之后 bad.ts 是什么？",
+    "options": [
+      "不变，修复仅列在输出中",
+      "同时被格式化并做类型检查",
+      "重命名为 bad.ts.fixed",
+      "就地修改，应用了该规则的自动修复"
+    ],
+    "correctIndex": 3,
+    "explanation": "可修复诊断由 --fix 就地应用，改变磁盘上的 bad.ts。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "practical",
+    "question": "```json\n{ \"lint\": { \"exclude\": [\"gen/**\"] } }\n```\n且 `deno lint` 对含 lint 错误的 gen/out.ts 运行。该错误会怎样？",
+    "options": [
+      "不报告——该文件被排除出 lint",
+      "因是生成文件而以更高严重性报告",
+      "deno lint 因通配符报配置错误失败",
+      "只报告文件中第一个错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "被排除的生成文件根本不产生 lint 诊断，包括其本应有的错误。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "practical",
+    "question": "```bash\ndeno fmt --check\n```\n对完美格式化的项目。退出码是什么？",
+    "options": [
+      "1，因为 --check 总是报告某些东西",
+      "0，无文件被报为未格式化",
+      "2，Deno 中格式化成功专用",
+      "它重写每个文件并以 0 退出"
+    ],
+    "correctIndex": 1,
+    "explanation": "干净树以退出码 0 通过 --check，没有文件被报。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "practical",
+    "question": "markdown 文件含有围栏 ts 块，其代码为 `const  x=1;` 且间距不规则。`deno fmt` 对该 markdown 文件如何处理围栏 TS 块？",
+    "options": [
+      "它不触碰 markdown，只格式化 .ts 文件",
+      "它移除围栏并发出原始 TS",
+      "它格式化 markdown 围栏内的 TS 代码块（规范间距）",
+      "它因 markdown 不能含代码块而报错"
+    ],
+    "correctIndex": 2,
+    "explanation": "fmt 格式化 markdown 内识别的代码块，规范化 TS 片段的间距。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "practical",
+    "question": "```ts\nconst x = 1;   \n```\n带尾随空格，然后 `deno fmt` 运行。尾随空格会怎样？",
+    "options": [
+      "尾随空格保留，因为 fmt 只动缩进",
+      "文件多出一条尾随注释，解释移除",
+      "它抛错，因为尾随空白是语法错误",
+      "它们被格式化移除；语义不变"
+    ],
+    "correctIndex": 3,
+    "explanation": "格式化作为规范布局的一部分去除尾随空白，不改变语义。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "practical",
+    "question": "```bash\ndeno fmt --line-width 40 file.ts\n```\ndeno.json 把 lineWidth 设为 100。哪个宽度管辖本次运行？",
+    "options": [
+      "40——CLI 标志为本次调用覆盖配置",
+      "100——配置总是胜过 CLI",
+      "两设置平均为 70",
+      "因两设置冲突而报错"
+    ],
+    "correctIndex": 0,
+    "explanation": "显式的 --line-width 标志在单次运行中胜过 deno.json 的 100。",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"test\": \"deno test --allow-read\" } }\n```\n`deno task test` 做什么？",
+    "options": [
+      "经任务运行器运行 shell 命令 `deno test --allow-read`",
+      "对项目做类型检查而不运行测试",
+      "创建测试文件脚手架",
+      "无论命令文本如何都带 --allow-all 运行测试"
+    ],
+    "correctIndex": 0,
+    "explanation": "任务运行器原样执行已配置的 shell 命令，包括标志。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"check\": \"deno lint && deno fmt --check\" } }\n```\nLint 失败。`deno task check` 中 fmt 部分会怎样？",
+    "options": [
+      "fmt --check 仍然运行并缓解失败",
+      "由于 && shell 语义，lint 失败后 fmt --check 不运行（任务在 lint 处失败）",
+      "两命令并行运行，任一结果都以相同方式使任务失败",
+      "deno task 重试 lint 直到 fmt 通过"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shell 的 && 短路：失败的 lint 以非零退出，因此 fmt --check 从不运行。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "practical",
+    "question": "```bash\ndeno task\n```\n在任务为 dev/build/test 的项目中。打印什么？",
+    "options": [
+      "默认运行 dev 任务",
+      "按序运行全部三个任务",
+      "列出可用任务名（及命令），而不是运行其中一个",
+      "报错要求任务参数"
+    ],
+    "correctIndex": 2,
+    "explanation": "无任务名就是列表模式，打印项目可用任务供选择。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"greet\": \"deno run greet.ts\" } }\n```\n以 `deno task greet -- world` 运行，greet.ts 记录 Deno.args[0]。打印什么？",
+    "options": [
+      "字面 '--'，'world' 被丢弃",
+      "什么都不打印，因为任务参数被 deno task 自身消费",
+      "'greet'——任务名成为第一个参数",
+      "'world'——-- 后的额外参数被追加到命令并到达程序"
+    ],
+    "correctIndex": 3,
+    "explanation": "-- 后的参数被转发到命令上，因此 greet.ts 看到 world 作为 Deno.args[0]。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"build\": { \"command\": \"deno check .\", \"dependencies\": [\"clean\"] }, \"clean\": \"echo clean\" } }\n```\n`deno task build` 的输出顺序是什么？",
+    "options": [
+      "依赖的 'clean' 在 build 命令自身输出之前运行",
+      "先检查输出，然后 'clean' 作清理",
+      "两命令竞速；顺序按设计不确定",
+      "只有 'clean' 运行；依赖取代主命令"
+    ],
+    "correctIndex": 0,
+    "explanation": "已声明的依赖在主命令之前完成，因此 clean 的 echo 在先。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "practical",
+    "question": "```bash\ndeno task\n```\n在最近的 deno.json 无 tasks 字段的文件夹中。发生什么？",
+    "options": [
+      "它捏造默认 test 任务",
+      "它报告未定义任务（针对该配置），而不是运行任何东西",
+      "它自动对入口文件运行 deno run",
+      "它以 0 退出，运行了 package.json 中的每个脚本"
+    ],
+    "correctIndex": 1,
+    "explanation": "空的任务集被如实报告，而不是捏造可运行的默认。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"dev\": \"deno run --watch --allow-net main.ts\" } }\n```\n启动它会在文件变化时监视文件并重启，因为……",
+    "options": [
+      "deno task 默认对每个任务监视",
+      "任务名 'dev' 特殊触发监视模式",
+      "--watch 是任务命令的一部分，并在相关文件变化时重启程序",
+      "deno.json tasks 总是在文件监视器下运行"
+    ],
+    "correctIndex": 2,
+    "explanation": "监视来自任务自身的 --watch 标志，文件变化时重启服务器。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "practical",
+    "question": "```json\n{ \"scripts\": { \"start\": \"deno run main.ts\" } }\n```\n仅在 package.json 中，然后 `deno task start`。发生什么？",
+    "options": [
+      "它报 unknown task 错误，因为需要 deno.json",
+      "它运行 npm start 而非脚本文本",
+      "它提示先把脚本迁移进 deno.json",
+      "package.json 脚本作为任务浮现并运行 `deno run main.ts`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deno task 把 package.json scripts 当作任务读取，直接运行脚本文本。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"two\": \"deno eval \\\"console.log(1)\\\" && deno eval \\\"console.log(2)\\\"\" } }\n```\n`deno task two` 按什么顺序打印？",
+    "options": [
+      "先 1 后 2——&& 只在第一条成功后顺序运行第二条",
+      "先 2 后 1，因为 shell 从右到左求值",
+      "两者同时，运行器非确定地交错",
+      "只有 2，因为后命令覆盖先命令"
+    ],
+    "correctIndex": 0,
+    "explanation": "用 && 连接的顺序 shell 命令按书写顺序 1 在 2 前运行与打印。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.cwd());\n```\nshell 位于 project/sub 时经 task 调用。任务的程序以什么为当前工作目录？",
+    "options": [
+      "总是包含 deno.json 的文件夹",
+      "project/sub——调用目录，被任务命令继承",
+      "总是用户主目录",
+      "即使成员任务也是工作区根"
+    ],
+    "correctIndex": 1,
+    "explanation": "被生成的任务进程继承 shell 当前目录，这里是 project/sub。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "practical",
+    "question": "```ts\n// main\nworker.postMessage(41);\n// worker\nself.onmessage = (e) => self.postMessage(e.data + 1);\n```\nMain 的 onmessage 收到什么？",
+    "options": [
+      "41 原样回显",
+      "42——worker 以递增值回复",
+      "undefined，因为数字不能 post",
+      "它抛错，因为 postMessage 需要对象"
+    ],
+    "correctIndex": 1,
+    "explanation": "worker 给收到的克隆数字加一，把 42 发回 main。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "practical",
+    "question": "```ts\nconst w = new Worker(new URL('./w.ts', import.meta.url).href, { type: 'module' });\n```\n在普通 `deno run main.ts`（无标志）下运行。实例化时发生什么？",
+    "options": [
+      "它立即抛错，因为 worker 总是需要 --allow-all",
+      "它在所有情况下自动继承每个标志，包括 --allow-all",
+      "worker 以默认/继承的限制启动，其特权操作尝试取决于其权限选项；创建它本身不是 --allow-all 授权",
+      "它同步在主线程运行 w.ts"
+    ],
+    "correctIndex": 2,
+    "explanation": "实例化本身是平常的；内部特权遵循 worker 配置的 permissions 选项。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "practical",
+    "question": "```ts\n// worker\nself.onmessage = (e) => { e.data.n = 99; };\n```\nMain 经 postMessage 发送 { n: 1 }。之后 main 的原对象是什么？",
+    "options": [
+      "{ n: 99 }——对象跨线程按引用共享",
+      "被发送冻结/密封",
+      "被清空，因为发送转移了所有权",
+      "仍是 { n: 1 }——消息被结构化克隆，因此 worker 的修改触不到 main 的副本"
+    ],
+    "correctIndex": 3,
+    "explanation": "消息跨线程边界被克隆，因此 worker 的修改触不到 main 的对象。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "practical",
+    "question": "```ts\nw.terminate();\nconsole.log('after');\n```\nworker 在紧循环中计算时。发生什么？",
+    "options": [
+      "worker 被突兀停止，'after' 在主线程打印；worker 无机会清理",
+      "worker 完成循环，回复，然后停止",
+      "它抛错，因为忙碌的 worker 无法终止",
+      "Main 阻塞直到 worker 下次让出"
+    ],
+    "correctIndex": 0,
+    "explanation": "terminate() 立即停止忙碌的 worker，main 的下一行照常运行。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "practical",
+    "question": "```ts\n// worker after some awaited delay\nself.onmessage = () => {};\n```\n在该注册执行前 main 发消息。可能怎样？",
+    "options": [
+      "Deno 保证永久排队直到处理器出现",
+      "消息可能错过/被丢弃，因为尚未注册监听器——应在发出就绪信号前注册处理器",
+      "那种情况下 main 的 postMessage 同步抛错",
+      "worker 注册后重放全部消息"
+    ],
+    "correctIndex": 1,
+    "explanation": "迟注册 onmessage 与传入消息竞速，消息可能在监听器存在前丢失。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "practical",
+    "question": "```ts\nconst ch = new BroadcastChannel('room');\nch.postMessage('hi');\n```\n在 worker 中，主线程也监听 'room'。main 收到什么？",
+    "options": [
+      "什么都不收到——通道只在两个 worker 间工作",
+      "发送它的 worker 回显回自身消息",
+      "'hi'——BroadcastChannel 投递给订阅同名通道的其他上下文",
+      "它抛错，因为 BroadcastChannel 是浏览器专有"
+    ],
+    "correctIndex": 2,
+    "explanation": "BroadcastChannel 把 'hi' 投递给 main，因为两上下文都订阅了 'room'。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "practical",
+    "question": "```ts\nconst s = new SharedArrayBuffer(4);\nnew Int32Array(s)[0] = 7;\nconsole.log(new Int32Array(s)[0]);\n```\n在一个 worker 中。打印什么？",
+    "options": [
+      "0——SharedArrayBuffer 视图是副本",
+      "它抛错，因为 SAB 在 Deno 中总是需要特殊标志",
+      "undefined，因为 Int32Array 不能查看 SAB",
+      "7——共享缓冲区持有其他线程也能看到的值"
+    ],
+    "correctIndex": 3,
+    "explanation": "SharedArrayBuffer 是真正共享的，因此写入的 7 经新视图读回。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "practical",
+    "question": "```ts\n// worker\nself.close();\nconsole.log('unreachable?');\n```\nself.close() 做什么？",
+    "options": [
+      "它终止 worker 脚本本身；该 worker 中其后代码不作正常流程运行",
+      "它关闭主线程到此 worker 的句柄",
+      "它在 Deno worker 中是无操作的占位符",
+      "它先冲刷并关闭所有打开文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "self.close() 结束 worker 自身脚本执行，因此后续语句不运行。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "practical",
+    "question": "```ts\nworker.onerror = (e) => console.log('main caught', e.message);\n```\nworker 抛 new Error('boom')。main 中打印什么？",
+    "options": [
+      "什么都不打印，因为 worker 错误只出现在 worker 自身控制台",
+      "'main caught boom'（错误事件的消息）——Worker 对象上的 onerror 是主线程通道",
+      "主进程在处理运行器运行前崩溃",
+      "Deno 本身只向 stderr 打印 'boom'"
+    ],
+    "correctIndex": 1,
+    "explanation": "main 中 Worker 对象的 onerror 收到未捕获错误的消息 'boom'。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "practical",
+    "question": "```ts\nconst buf = new Uint8Array([1, 2]);\nworker.postMessage({ buffer: buf }, [buf.buffer]);\nconsole.log(buf[0]);\n```\n转移后 main 的 buf[0] 读到什么？",
+    "options": [
+      "1——转移复制缓冲区并保留原值完整",
+      "postMessage 时抛错",
+      "undefined——底层缓冲区被转移（中和）给 worker，使 main 视图分离",
+      "0，因为被转移缓冲区的就地清零"
+    ],
+    "correctIndex": 2,
+    "explanation": "转移缓冲区使发送者侧分离，使 main 中 buf[0] 为 undefined。",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.env.get('PORT'));\n```\n以 `deno run --allow-env main.ts` 运行且 shell 中 PORT=3000。打印什么？",
+    "options": [
+      "3000 作为数字，自动解析",
+      "undefined，因为 env 值需要 --env-file",
+      "'3000'——来自环境的字符串",
+      "PermissionDenied，因为 --allow-env 需要范围列表"
+    ],
+    "correctIndex": 2,
+    "explanation": "环境值是字符串，因此 PORT 在 env 授权下读回为 '3000'。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.env.get('SECRET') ?? 'unset');\n```\n仅带 `--allow-env=PORT` 运行，shell 中 SECRET 未设置。发生什么？",
+    "options": [
+      "'unset' 打印，因为缺失变量绕过权限限定",
+      "它照样打印 shell 的 SECRET，因为限定只是建议性的",
+      "它打印 'PORT' 作为回退名称",
+      "读取 SECRET 时 PermissionDenied——限定只覆盖 PORT，因此 ?? 默认从不适用"
+    ],
+    "correctIndex": 3,
+    "explanation": "只限定到 PORT 意味着 SECRET 读取在 ?? 回退适用前被拒绝。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.env.has('MISSING'));\n```\n带 --allow-env 且 MISSING 未设置。打印什么？",
+    "options": [
+      "false",
+      "undefined，因为 has() 镜像 get() 的缺失哨兵",
+      "它对缺失名称抛 NotFound",
+      "'' 空字符串"
+    ],
+    "correctIndex": 0,
+    "explanation": "has() 直接回答存在性，对未设置名称返回 false。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "practical",
+    "question": "```ts\nDeno.env.set('X', '1');\nconsole.log(Deno.env.get('X'));\n```\n在 --allow-env 下。打印什么？",
+    "options": [
+      "undefined——set 只影响子进程",
+      "'1'——进程内先 set 后 get",
+      "它抛错，因为 env 启动后只读",
+      "'X'——set 存名称而非值"
+    ],
+    "correctIndex": 1,
+    "explanation": "set() 写入进程环境，因此立即的 get() 返回 '1'。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "practical",
+    "question": "```ts\nconsole.log(typeof (Deno.env.get('PORT') ?? '8000'));\n```\nPORT 未设置且带 --allow-env。打印什么？",
+    "options": [
+      "'undefined'，因为 get 失败时 ?? 产生 undefined",
+      "'number'，因为 deno 解析数字默认",
+      "'string'——回退默认也是字符串",
+      "typeof 运行前抛 NotFound"
+    ],
+    "correctIndex": 2,
+    "explanation": "查找回退与缺失值都保持字符串/undefined，因此 typeof 是 'string'。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "practical",
+    "question": "```bash\nPORT=8080 deno run --allow-env main.ts\n```\n其中 main.ts 记录 Deno.env.get('PORT')。打印什么？",
+    "options": [
+      "undefined——内联赋值需要 .env 文件",
+      "只在 POSIX shell 打印；Deno 忽略内联 env",
+      "PermissionDenied，因为内联变量绕过 --allow-env",
+      "'8080'——内联 shell 赋值供给 Deno 进程环境"
+    ],
+    "correctIndex": 3,
+    "explanation": "内联 shell 赋值在程序之前，落入其环境供 Deno.env 读取。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.env.toObject().CI);\n```\n在 `--allow-env=CI` 下且 shell 中 CI=true。打印什么？",
+    "options": [
+      "'true'——toObject() 在该授权下反映限定变量（未限定的变量可能按授权缺席）",
+      "undefined——toObject() 完全忽略限定授权",
+      "在 toObject() 调用本身抛 PermissionDenied",
+      "'CI'——返回键而非值"
+    ],
+    "correctIndex": 0,
+    "explanation": "toObject() 只反映 env 授权暴露的变量，包括此限定下的 CI。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "practical",
+    "question": "```bash\ndeno run --env-file=.staging --allow-env main.ts\n```\n.staging 设 MODE=staging 且 main 记录 Deno.env.get('MODE')。打印什么？",
+    "options": [
+      "undefined——--env-file 只影响 deno task，不影响 deno run",
+      "'staging'——env 文件的值被加载进进程环境",
+      "它因 .staging 无 .env 后缀而抛错",
+      "'MODE'，因为文件只加载键"
+    ],
+    "correctIndex": 1,
+    "explanation": "--env-file=.staging 加载该文件条目，因此 MODE 读为 'staging'。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "practical",
+    "question": "```ts\nDeno.env.set('MODE', 'prod');\nconsole.log(Deno.env.get('MODE'));\n```\n在 `--allow-env=MODE` 下，shell 中 MODE=dev。打印什么？",
+    "options": [
+      "'dev'——继承的 shell 值胜过 set()",
+      "它抛错，因为 MODE 被限定只读",
+      "'prod'——set 在进程内覆盖继承的 shell 值",
+      "两值拼接为 'devprod'"
+    ],
+    "correctIndex": 2,
+    "explanation": "set() 在进程内胜过继承的 shell 值 dev。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "practical",
+    "question": "```bash\nDENO_DIR=/tmp/ci-cache deno cache main.ts\n```\n这改变了什么？",
+    "options": [
+      "它自动把工作目录改为 /tmp/ci-cache",
+      "它禁用缓存，使依赖每次运行重新下载",
+      "除非 deno.json 设 dir 字段否则被忽略",
+      "Deno 在此及带该 env 的后续运行，把模块缓存存于/用 /tmp/ci-cache 下"
+    ],
+    "correctIndex": 3,
+    "explanation": "DENO_DIR 重定向 Deno 保存缓存的位置，这里本次运行操作用 /tmp/ci-cache。",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "practical",
+    "question": "```ts\nconst x: string = 42;\nconsole.log(x);\n```\n以普通 `deno run main.ts` 运行。发生什么？",
+    "options": [
+      "它打印 42，因为类型被擦除而不检查",
+      "它经运行时强制把 '42' 作为字符串打印",
+      "它打印 undefined，因为 x 连同其类型被擦除",
+      "执行前类型检查失败（运行默认检查）；程序不打印 42"
+    ],
+    "correctIndex": 3,
+    "explanation": "运行时默认检查在错误类型值执行或打印前使构建失败。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "practical",
+    "question": "```ts\nconst s: string = 42;\nconsole.log(s);\n```\n以 `deno run --no-check main.ts` 运行。打印什么？",
+    "options": [
+      "42——跳过检查，值原样运行",
+      "类型错误，因为 --no-check 只影响 deno check",
+      "由检查器字符串化的 '42'",
+      "它抛错，因为 --no-check 禁止记录错误类型变量"
+    ],
+    "correctIndex": 0,
+    "explanation": "跳过检查让 JavaScript 值 42 即使带标注也能运行并打印。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "practical",
+    "question": "```ts\n// @ts-check\nlet v: string = 'a';\nv = 42;\n```\n在 add.js 中，然后 `deno check add.js`。发生什么？",
+    "options": [
+      "无事发生：JS 文件永不检查，即使有 @ts-check",
+      "它报告重新赋值的类型错误——@ts-check 让 JS 文件选择加入检查",
+      "它改写文件移除 @ts-check",
+      "只有同时传入 --allow-all 才失败"
+    ],
+    "correctIndex": 1,
+    "explanation": "@ts-check 让 JS 文件选择加入检查，因此无效重新赋值被报告。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "practical",
+    "question": "```ts\n// @ts-expect-error\nconst x: string = 42;\nconsole.log('ran');\n```\n`deno check` 对该文件做什么？",
+    "options": [
+      "无论如何都以 'unused @ts-expect-error directive' 失败",
+      "失败，因为 @ts-expect-error 在 Deno 中被禁",
+      "通过（无错误），因为指令预期并抑制那个特定错误",
+      "它抑制整个文件的所有错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "预期的错误存在，因此指令合法地抑制它，检查通过。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "practical",
+    "question": "```ts\n// @ts-expect-error\nconst x: string = 'fine';\nconsole.log(x);\n```\n然后 `deno check`。发生什么？",
+    "options": [
+      "静默通过，如 @ts-ignore 一样",
+      "只在运行时报错，检查时不报",
+      "什么都不打印，因为该行被移除",
+      "报错：指令未用，因为没有错误可抑制"
+    ],
+    "correctIndex": 3,
+    "explanation": "未用的 @ts-expect-error 本身是错误，因为无可抑制的东西。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "practical",
+    "question": "```ts\nimport type { User } from './types.ts';\nconst u: User = { id: 1 };\nconsole.log(u.id);\n```\ntypes.ts 在运行时加载什么？",
+    "options": [
+      "类型导入什么都不加载——它被擦除；只有值代码运行",
+      "types.ts 如普通导入一样为其副作用执行",
+      "types.ts 必须在运行时存在，否则程序无法加载",
+      "通过网络作为声明获取 types.ts"
+    ],
+    "correctIndex": 0,
+    "explanation": "import type 完全被擦除，因此 types.ts 不贡献运行时加载或副作用。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "practical",
+    "question": "```ts\nclass C { #secret = 42; reveal() { return this.#secret; } }\nconsole.log(new C().reveal());\n```\n在 deno run 下的 .ts 文件中。打印什么？",
+    "options": [
+      "它抛错，因为私有字段需要 --unstable 标志",
+      "42——#private 字段是标准 JS/TS，正常运行",
+      "undefined，因为 #secret 是仅类型语法",
+      "每次运行检查时都报类型错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "#private 字段是普通 JS/TS 特性，在 deno run 下正常运行。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "practical",
+    "question": "```ts\nexport const cfg = { port: 8000 } as const;\ntype P = typeof cfg.port;\nconst p: P = 8000;\nconsole.log(p);\n```\n在 deno check 下。p 如何对待？",
+    "options": [
+      "拒绝：P 放宽为 number，字面量 8000 不可赋给它",
+      "拒绝，因为 as const 使 port 只读不可读",
+      "接受：多亏 const 断言，P 是字面量类型 8000",
+      "只有 --no-check 时才接受"
+    ],
+    "correctIndex": 2,
+    "explanation": "const 断言把字面量类型 8000 固定下来，因此赋值满足它。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "practical",
+    "question": "```ts\nclass P { constructor(private x: number) {} get() { return this.x; } }\nconsole.log(new P(3).get());\n```\n在 deno run 下。打印什么？",
+    "options": [
+      "它抛错，因为参数属性是可擦除语法违规",
+      "undefined，因为私有参数只是类型",
+      "检查错误，要求总是显式字段",
+      "3——参数属性由 Deno 的 TS 流水线转译/发出"
+    ],
+    "correctIndex": 3,
+    "explanation": "参数属性被转译为显式字段加赋值，因此 get() 返回 3。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "practical",
+    "question": "```bash\ndeno check main.ts\n```\n其中 main.ts 有效但导入 './missing.ts'。退出行为？",
+    "options": [
+      "非零：检查在解析缺失模块时失败，不执行程序",
+      "零，因为检查忽略导入",
+      "它运行 main.ts 看是否真需要该导入",
+      "零加警告，因为缺失导入只是运行时的问题"
+    ],
+    "correctIndex": 0,
+    "explanation": "缺失导入在检查时使图解析失败，以非零退出而不执行代码。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "practical",
+    "question": "```ts\nimport { assertEquals } from 'jsr:@std/assert@1';\n```\n'@1' 配置什么？",
+    "options": [
+      "大版本范围：满足该主版本的 @std/assert 最新 1.x",
+      "确切固定到 1.0.0，不允许补丁",
+      "包的第一个子路径导出",
+      "解析器忽略的构建号"
+    ],
+    "correctIndex": 0,
+    "explanation": "@1 选择主版本 1 内最新兼容发布，而不是某个确切补丁发布。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "practical",
+    "question": "```bash\ndeno publish --dry-run\n```\n它做什么？",
+    "options": [
+      "上传一小时后自动过期的测试版本",
+      "运行发布检查（类型/lint/元数据/干运行验证）而不上传任何东西",
+      "从本地配置删除该包版本",
+      "打印该包的 npm 注册表页面"
+    ],
+    "correctIndex": 1,
+    "explanation": "--dry-run 在本地执行发布验证，不上传任何版本。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "practical",
+    "question": "```json\n{ \"name\": \"@scope/pkg\", \"version\": \"0.1.0\" }\n```\n无 exports 字段，然后 `deno publish`。发生什么？",
+    "options": [
+      "它自动猜测 main.ts 为入口并发布",
+      "它把文件夹中一切都作为 exports 发布",
+      "发布验证失败，因为可发布的包必须声明其 exports",
+      "它只在消费者导入时报错，发布时不报"
+    ],
+    "correctIndex": 2,
+    "explanation": "缺失 exports 使验证失败，因为消费者将无已声明入口点可导入。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "practical",
+    "question": "```ts\nimport { x } from './util';\n```\n位于为 JSR 准备的包内（磁盘上只有 util.ts）。发布/检查结果？",
+    "options": [
+      "发布自动把它改写为 './util.ts'",
+      "JSR 消费者在安装时从其当前目录解析它",
+      "它发布正常，因为 JSR 在服务端添加扩展名",
+      "它解析失败：相对说明符需要显式扩展名，JSR 发布强制模块图有效"
+    ],
+    "correctIndex": 3,
+    "explanation": "无扩展名的裸相对说明符无法解析，发布强制有效封闭的图。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "practical",
+    "question": "```bash\ndeno add jsr:@std/async\n```\n在全新 Deno 项目中更新什么？",
+    "options": [
+      "deno.json 的 imports（或选定的说明符位置）获得 jsr:@std/async 映射，其后解析/锁更新",
+      "创建 package.json dependencies 条目",
+      "npm 复制进 node_modules/@std/async",
+      "只有 shell 历史记录该命令"
+    ],
+    "correctIndex": 0,
+    "explanation": "deno add 把 jsr: 说明符记录在项目配置中供解析器使用。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "practical",
+    "question": "```ts\nimport { a } from 'jsr:@std/assert@0';\nimport { b } from 'jsr:@std/assert@1';\n```\n加载什么？",
+    "options": [
+      "一个共享实例，因为包名胜过版本",
+      "两个大版本作为独立模块实例：0.x 与 1.x 的主版本范围说明符独立解析",
+      "错误：同一包两个版本被禁",
+      "只有第一次导入加载；第二次被去重到它"
+    ],
+    "correctIndex": 1,
+    "explanation": "不同主版本范围在同一程序中解析为独立版本与模块实例。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "practical",
+    "question": "```bash\ndeno publish\n```\n对导出有慢速/推断复杂类型的包。发生什么？",
+    "options": [
+      "它发布更快，因为推断类型更早上传",
+      "它自动把类型转换成 any",
+      "发布因慢类型错误失败/警告，要求导出上有显式类型标注",
+      "JSR 存储该包但为消费者剥离其类型"
+    ],
+    "correctIndex": 2,
+    "explanation": "慢类型导出使发布检查失败，直到显式标注使类型快速且可命名。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "practical",
+    "question": "```ts\nconst data = await Deno.readTextFile('./data.txt');\n```\n位于已发布包顶层，读取仓库相对文件。作为 JSR 消费者导入时，问题是什么？",
+    "options": [
+      "JSR 自动把 data.txt 嵌入消费者缓存",
+      "它可工作，因为 JSR 把相对路径改写为包 URL",
+      "已发布包完全禁止顶层 await",
+      "顶层代码在消费者上下文/当前目录与权限下运行，因此仓库相对读取对消费者损坏或被拒绝"
+    ],
+    "correctIndex": 3,
+    "explanation": "导入时仓库相对读取在消费者当前目录/权限下运行，因此作为库会损坏。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "practical",
+    "question": "```json\n{ \"name\": \"@scope/pkg\", \"version\": \"1.0.0\", \"exports\": { \".\": \"./mod.ts\" } }\n```\n消费者做 `import { x } from 'jsr:@scope/pkg'`。加载什么？",
+    "options": [
+      "经包 '.' 导出加载 mod.ts——已声明的公开入口点",
+      "仓库 package.json 的 main 字段",
+      "包根最大的 .ts 文件",
+      "消费者在无斜杠说明符后命名的任意文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "'.' 导出把 mod.ts 命名为包入口，裸作用域导入加载它。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "practical",
+    "question": "```bash\ndeno publish --dry-run\n```\n在缺失 exports 字段的包中。输出行为如何？",
+    "options": [
+      "它成功并打印预期包的预览 URL",
+      "它在验证期间报告缺失/无效 exports 问题，不上传",
+      "它静默为干运行添加默认 exports 字段",
+      "它照样上传，因为干运行跳过验证"
+    ],
+    "correctIndex": 1,
+    "explanation": "验证在干运行中也报告缺失 exports 问题，同时不上传任何东西。",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "practical",
+    "question": "```bash\ndeno run --inspect-brk --allow-read main.ts\n```\n启动时发生什么？",
+    "options": [
+      "程序正常运行，DevTools 后来再附加",
+      "用户代码运行前执行暂停，直到调试器附加（检查器端点打印出来供 DevTools）",
+      "失败，因为 --inspect-brk 不能与 --allow-read 组合",
+      "它打印覆盖率并退出，不运行 main.ts"
+    ],
+    "correctIndex": 1,
+    "explanation": "--inspect-brk 在启动/main.ts 执行前停住，直到调试器附加。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "practical",
+    "question": "```bash\ndeno test --coverage\n```\n然后 `deno coverage`。第二条命令供什么？",
+    "options": [
+      "用覆盖率阈值再次运行测试",
+      "删除原始覆盖率数据文件",
+      "把测试运行收集的覆盖率渲染成人/CI 报告",
+      "自动把覆盖率上传到托管服务"
+    ],
+    "correctIndex": 2,
+    "explanation": "deno coverage 把已收集原始数据渲染成测试运行之后的报告。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "practical",
+    "question": "```ts\n// failing assertion inside util.ts:12, called from main.ts:3\n```\n栈跟踪指向 util.ts 第 12 行。这告诉你什么？",
+    "options": [
+      "bug 必然在 main.ts，因为跟踪总是责怪调用者",
+      "util.ts 第 12 行是转译 JS，与磁盘源码无关",
+      "Deno 跟踪从不包含调用者帧",
+      "抛错代码在 util.ts；main.ts:3 是调用者帧——两者都在完整跟踪中出现"
+    ],
+    "correctIndex": 3,
+    "explanation": "顶帧把抛错定位到 util.ts，而 main.ts:3 作为其调用者被保留。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "practical",
+    "question": "```bash\ndeno cache --reload=false main.ts\n```\n离线清除缓存后、带远程导入。什么诊断最先有用？",
+    "options": [
+      "deno info（模块图/缓存状态）确认缺什么，然后在期望加载前恢复网络/缓存",
+      "deno publish 重新上传依赖",
+      "deno fmt 修复导入说明符",
+      "带 --allow-all 重跑以绕过网络限制"
+    ],
+    "correctIndex": 0,
+    "explanation": "在责怪说明符前，deno info 展示图需要什么及缓存现状。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "practical",
+    "question": "```bash\ndeno coverage --lcov ./cov.lcov\n```\n在 `deno test --coverage` 之后。.lcov 文件供什么？",
+    "options": [
+      "Deno 本身从覆盖率数据重跑测试",
+      "消费 lcov 格式覆盖率报告的 CI/工具（上传字段、徽章、门控）",
+      "类型检查器下次跳过被覆盖文件",
+      "浏览器直接打开的 HTML 覆盖率页面"
+    ],
+    "correctIndex": 1,
+    "explanation": "lcov 报告是供 CI 上传、门控与仪表盘的机器可消费覆盖率。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "practical",
+    "question": "```bash\ndeno run --inspect=127.0.0.1:9229 main.ts\n```\n该标志选择什么？",
+    "options": [
+      "只选 worker 的调试器端口，不是主线程",
+      "检查器之外的覆盖率输出端口",
+      "DevTools 连接的检查器监听地址/端口（这里回环 9229）",
+      "禁用检查器并打印假端点"
+    ],
+    "correctIndex": 2,
+    "explanation": "标志形式把检查器监听固定到回环端口 9229 供 DevTools 定位。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "practical",
+    "question": "```ts\nDeno.test('x', () => { /* breakpoint set inside callback */ });\n```\n在 VS Code Deno 调试会话下。断点何时停止？",
+    "options": [
+      "仅所有测试完成后，作为事后分析",
+      "从不，因为测试不能调试",
+      "仅当测试文件同时是入口点时",
+      "该测试回调在测试运行期间执行时，在那里暂停会话"
+    ],
+    "correctIndex": 3,
+    "explanation": "测试回调内的调试器断点在 Deno.test 运行期间执行该回调时触发。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "practical",
+    "question": "```bash\ntwo workers spawn while debugging with --inspect\n```\n在 chrome://inspect 中预期……",
+    "options": [
+      "worker 的独立目标/会话与主目标并列，各自可检查",
+      "总共只有一个目标，所有线程共享不分离",
+      "除非用了 --inspect-brk 否则无 worker 目标",
+      "worker 目标只在它们调用 postMessage 后出现"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个 worker 在 chrome://inspect 中都有自己与主目标并列的检查目标。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "practical",
+    "question": "```bash\ndeno test --coverage=./cov --clean\n```\n--clean 对覆盖率运行做什么？",
+    "options": [
+      "运行后删除测试文件",
+      "收集新结果前清除输出位置中先前的覆盖率数据",
+      "移除模块缓存以强制重新下载",
+      "跳过上次运行通过的测试"
+    ],
+    "correctIndex": 1,
+    "explanation": "--clean 清除陈旧覆盖率输出，使新运行数据从空白开始。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "practical",
+    "question": "```ts\nconsole.log('handler hit');\nreturn new Response('ok');\n```\n位于有请求但无日志的 Deno.serve 处理器内。可能原因？",
+    "options": [
+      "Deno 处理器内禁用 console.log",
+      "请求成功时绕过处理器",
+      "该处理器代码路径不是为请求服务的（路由分支错误/缺失），或输出在别处被缓冲——日志语句根本未为该请求执行",
+      "Deno.serve 记录需要 --allow-hrtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "无日志意味着该日志行从未为请求执行，指向处理器路由问题。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.args);\n```\n以 `deno run main.ts a b` 运行。打印什么？",
+    "options": [
+      "`[ 'main.ts', 'a', 'b' ]`，包含脚本名",
+      "`[]`，因为参数需要先用解析库",
+      "`[ 'a', 'b' ]`——脚本后的位置参数落入 Deno.args",
+      "它抛错，因为 Deno.args 需要 --allow-env"
+    ],
+    "correctIndex": 2,
+    "explanation": "脚本名之后的参数按序填充 Deno.args，不包含脚本名本身。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "practical",
+    "question": "```ts\nconsole.log('hi');\nDeno.exit(3);\nconsole.log('bye');\n```\n输出与退出码是什么？",
+    "options": [
+      "打印 'hi' 和 'bye'，然后自然终止时以 3 退出",
+      "什么都不打印并以 0 退出，因为 exit 冲刷掉 stdout",
+      "它抛异常而不是退出",
+      "打印 'hi'，以代码 3 退出，'bye' 从不打印"
+    ],
+    "correctIndex": 3,
+    "explanation": "exit(3) 立即以代码 3 终止，因此随后日志行从不运行。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "practical",
+    "question": "```ts\nconst out = await new Deno.Command('echo', { args: ['hi'] }).output();\nconsole.log(new TextDecoder().decode(out.stdout).trim());\n```\n在 --allow-run 下。打印什么？",
+    "options": [
+      "hi",
+      "echo hi，包含词 echo 作为程序输出",
+      "undefined，因为 output() 只返回退出码",
+      "它抛错，因为 stdout 是流而非字节"
+    ],
+    "correctIndex": 0,
+    "explanation": "output() 捕获 echo 的 stdout 字节，解码裁剪后就只剩 'hi'。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "practical",
+    "question": "```ts\nconsole.log(import.meta.main);\n```\n在入口文件，以及它导入的助手中的相同表达式。打印什么？",
+    "options": [
+      "两者都 false，因为 main 只适用于 worker",
+      "入口中 true，助手中 false",
+      "两者都 true，因为整个图共享入口地位",
+      "两者都 undefined，除非手动赋值"
+    ],
+    "correctIndex": 1,
+    "explanation": "只有入口模块看到 import.meta.main 为 true；被导入的助手看到 false。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "practical",
+    "question": "```ts\nsetInterval(() => console.log('tick'), 60000);\nconsole.log('setup done');\n```\n顶层代码完成之后发生什么？",
+    "options": [
+      "进程在 'setup done' 后立即退出",
+      "它因未清除间歇器报错退出",
+      "'setup done' 打印，但进程保持存活（活间歇器让循环每分钟记录 'tick'）",
+      "顶层代码结束时自动清除间歇器"
+    ],
+    "correctIndex": 2,
+    "explanation": "活间歇器是待定工作，让循环（和进程）无限运行。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.version.deno.split('.')[0]);\n```\n在 Deno 2.x 上。打印什么？",
+    "options": [
+      "无引号数字 2",
+      "'deno'——名称的第一个点段",
+      "它抛错，因为 version.deno 是对象",
+      "'2'——作为字符串的主版本段"
+    ],
+    "correctIndex": 3,
+    "explanation": "在第一个点处切分版本字符串，得到主版本 '2'。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "practical",
+    "question": "```ts\nconst cmd = new Deno.Command('echo', { args: ['hi'] });\nconst out = await cmd.output();\nconsole.log(out.code, out.success);\n```\n打印什么？",
+    "options": [
+      "`0 true`——clean echo 的退出码零与成功真",
+      "`undefined undefined`，因为 output() 隐藏状态",
+      "`1 false`，因为 Deno 中找不到 echo",
+      "它抛错，因为 Command 需要 node:child_process 而非它"
+    ],
+    "correctIndex": 0,
+    "explanation": "成功的 echo 经 Command 的 output 对象报告 code 0 与 success true。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "practical",
+    "question": "```ts\nDeno.serve(() => new Response('ok'));\nconsole.log('serving');\n```\n带 --allow-net。此进程何时终止？",
+    "options": [
+      "打印 'serving' 后随顶层代码结束立即退出",
+      "它持续作为服务器运行直到被杀死/关停；监听服务器是让循环存活的待定工作",
+      "第一个请求完成时它退出",
+      "一个事件循环轮次无请求后它退出"
+    ],
+    "correctIndex": 1,
+    "explanation": "监听服务器计为待定工作，因此进程一直服务直到外部停止。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "practical",
+    "question": "```ts\nconsole.log(typeof Deno.exit);\n```\n打印什么？",
+    "options": [
+      "'object'，因为 Deno.exit 本身是命名空间",
+      "'undefined'，直到传入不稳定标志",
+      "'function'——exit 是 Deno 命名空间上的可调用项",
+      "默认标志下抛 PermissionDenied"
+    ],
+    "correctIndex": 2,
+    "explanation": "Deno.exit 是命名空间对象上的普通可调用函数。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "practical",
+    "question": "```ts\nconst p = await new Deno.Command('false').output();\nconsole.log(p.code, p.success);\n```\n打印什么？",
+    "options": [
+      "它抛错，因为 output() 在非零退出时拒绝",
+      "`0 true`，因为 false 被当作无操作",
+      "`undefined false`，因为代码被隐藏",
+      "`1 false`——失败命令的代码浮现而 output() 不抛错"
+    ],
+    "correctIndex": 3,
+    "explanation": "失败命令经 output() 浮现 code 1 与 success false，而不是抛错。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "practical",
+    "question": "```bash\ndeno eval \"1+2\"\n```\n打印什么？",
+    "options": [
+      "'1+2' 被字面回显，求值无",
+      "报错，因为 eval 需要文件参数",
+      "什么都不打印，因为 eval 只运行带副作用的语句",
+      "3——表达式被求值，其值被打印"
+    ],
+    "correctIndex": 3,
+    "explanation": "eval 求值表达式 1+2 并打印其值 3。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "practical",
+    "question": "```bash\ndeno cache main.ts\n```\n部署前。它完成什么？",
+    "options": [
+      "把 main.ts 的图获取/类型检查进缓存，使后续运行/离线启动复用它，不执行 main.ts",
+      "运行 main.ts 一次并丢弃其输出",
+      "把 main.ts 编译为名为 main 的二进制",
+      "删除超过一天的陈旧缓存条目"
+    ],
+    "correctIndex": 0,
+    "explanation": "缓存预取并检查图，使部署与冷启动无需下载。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "practical",
+    "question": "```bash\ndeno run --allow-net server.ts --port 9000\n```\n程序从何处读取 9000……",
+    "options": [
+      "deno.json 的 server.port 字段，由 --port 自动创建",
+      "Deno.args（脚本名之后的一切都是程序参数，由程序自身解析）",
+      "--allow-net 标志值，它兼作端口",
+      "deno run 从 --port 设置的环境变量 PORT"
+    ],
+    "correctIndex": 1,
+    "explanation": "server.ts 之后的标记是程序参数，因此应用自身从 Deno.args 解析端口。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "practical",
+    "question": "```bash\ndeno check main.ts\n```\n因类型错误以 1 退出。`deno run main.ts` 对同一文件会……",
+    "options": [
+      "正常运行，因为 run 从不做类型检查",
+      "只运行错误行之前的语句",
+      "同样以默认运行前类型检查失败（除非用 --no-check），因此不执行有错代码",
+      "提示交互修复类型错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "run 默认也做类型检查，因此没有 --no-check 时同一类型错误阻止执行。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "practical",
+    "question": "```bash\ndeno init my-app\n```\n创建的 my-app 通常含……",
+    "options": [
+      "package-lock.json 与 node_modules 树",
+      "只有空文件夹加 .git 目录",
+      "可直接发布的编译二进制",
+      "入门入口文件（main.ts）与 deno.json 配置（脚手架内容可随模板/版本而异）"
+    ],
+    "correctIndex": 3,
+    "explanation": "init 放下常规入门文件，如 main.ts 与 deno.json。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "practical",
+    "question": "```bash\ndeno compile --output app main.ts\n```\n然后在无 Deno 的机器上运行 ./app。发生什么？",
+    "options": [
+      "独立可执行文件运行（它嵌入运行时/脚本），受编译调用中烘焙的权限约束",
+      "失败，要求先安装 Deno",
+      "在编辑器打开 main.ts，因为需要源码",
+      "首次运行时自动下载 Deno"
+    ],
+    "correctIndex": 0,
+    "explanation": "编译二进制嵌入 Deno，因此可在无 Deno 安装的机器上运行。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "practical",
+    "question": "```bash\ndeno test --no-check\n```\n跳过……",
+    "options": [
+      "名称含 'check' 的测试运行",
+      "测试文件的类型检查，直接运行已转译测试",
+      "测试期间的权限提示",
+      "_test 文件的测试发现模式"
+    ],
+    "correctIndex": 1,
+    "explanation": "--no-check 跳过测试运行的类型检查，直接执行已转译测试。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "practical",
+    "question": "```bash\ndeno --version\n```\n为……打印版本",
+    "options": [
+      "仅 deno CLI 版本，一行",
+      "deno.lock 中每个依赖",
+      "deno 本身以及捆绑的 V8 与 TypeScript 版本",
+      "操作系统内核与 CPU 型号"
+    ],
+    "correctIndex": 2,
+    "explanation": "--version 报告此安装捆绑的 deno、V8 与 TypeScript 版本。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "practical",
+    "question": "```bash\ndeno install --global -n greet https://example.com/greet.ts\n```\n然后在 shell 输入 `greet hello` 做什么？",
+    "options": [
+      "运行 deno.json 中仓库的 greet 任务",
+      "把 greet.ts 下载进当前工作目录并执行一次",
+      "报错因为全局安装需要 package.json bin 字段",
+      "以 `greet` 命令运行已安装的 greet 脚本，'hello' 为其参数"
+    ],
+    "correctIndex": 3,
+    "explanation": "全局安装把 'greet' 注册到 PATH，因此调用它以其参数运行脚本。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "practical",
+    "question": "```bash\ndeno upgrade\n```\n用户 DENO_DIR 只读时运行。结果如何？",
+    "options": [
+      "它失败写入新二进制/缓存到那里，报告 I/O/权限错误，而不是静默成功",
+      "它回退到当前工作目录照样升级",
+      "它部分升级并把 deno.json 标记为损坏",
+      "它成功，因为升级完全忽略 DENO_DIR"
+    ],
+    "correctIndex": 0,
+    "explanation": "把升级二进制写进只读 DENO_DIR 以权限/IO 错误失败。",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "practical",
+    "question": "```bash\ndeno add jsr:@std/fs\n```\n在全新项目中。更新什么？",
+    "options": [
+      "deno.json imports 获得到 jsr: 说明符的 @std/fs 映射（其后锁解析跟随）",
+      "package.json 获得 dependencies 条目",
+      "npm 解出 node_modules/@std/fs",
+      "立即创建 vendor/ 文件夹"
+    ],
+    "correctIndex": 0,
+    "explanation": "deno add 把 @std/fs 的 jsr: 映射写入 deno.json imports 供后续解析。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "practical",
+    "question": "```ts\nimport { assertEquals } from '@std/assert';\n```\n导入映射为 `@std/assert -> jsr:@std/assert@1` 且锁文件固定 1.0.5，在全新克隆上。解析哪个版本？",
+    "options": [
+      "今天 @std/assert 的最新版（任意主版本）",
+      "@1 主版本范围内锁文件的 1.0.5",
+      "恰好 1.0.0，忽略锁文件",
+      "在克隆上重跑 deno add 前报错"
+    ],
+    "correctIndex": 1,
+    "explanation": "全新克隆上锁文件的确切 1.0.5 固定在导入映射的 @1 主版本范围内胜出。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "practical",
+    "question": "```bash\n# network unavailable, deps previously cached\ndeno run main.ts\n```\n若完整图已缓存，会发生什么？",
+    "options": [
+      "失败，因为运行总是重新验证远程模块",
+      "提示把 deno vendor 作前置条件运行",
+      "在无未触发 reload/refetch 时，无网络从缓存运行",
+      "静默切换到 node_modules 副本"
+    ],
+    "correctIndex": 2,
+    "explanation": "已缓存模块无需获取，因此完整已缓存的图可离线运行。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "practical",
+    "question": "```ts\nimport React from 'react';\n```\n导入映射为 `'react' -> 'npm:react@18'`。加载什么？",
+    "options": [
+      "JSR 中字面名为 react 的不存在注册表包",
+      "导入者文件夹中的本地文件 ./react.ts",
+      "失败，因为无 package.json 时裸 'react' 被禁",
+      "经 Deno 的 npm 兼容加载 npm React 18 包，按 nodeModules 设置缓存/实体化"
+    ],
+    "correctIndex": 3,
+    "explanation": "导入映射把裸 'react' 改写为 npm:react@18 目标，由 Deno 加载。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "practical",
+    "question": "```bash\n# deno.lock hand-edited to a bogus hash\ndeno run main.ts\n```\n接下来通常发生什么？",
+    "options": [
+      "解析/完整性验证失败（或锁被修复/拒绝），而不是静默信任被篡改条目",
+      "Deno 执行缓存字节并静默改写哈希使其匹配",
+      "什么都不变，因为哈希从不检查",
+      "deno.json 从锁文件再生"
+    ],
+    "correctIndex": 0,
+    "explanation": "错误哈希使完整性验证或锁修复失败，而不是被静默信任。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "practical",
+    "question": "```bash\ndeno vendor\n```\n然后用 vendored 配置运行。应用依赖于什么？",
+    "options": [
+      "只依赖 Deno 全局缓存，如前一样",
+      "依赖的本地 vendor/ 副本，而不是那些模块的远程缓存/网络",
+      "运行中的本地注册表服务器",
+      "package-lock.json 解析"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vendored 运行从 vendor/ 副本读取依赖源码，而不是远程缓存。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "practical",
+    "question": "```ts\nimport { x } from 'jsr:@std/assert@1';\n```\n在 `deno cache --reload=jsr:@std/assert@1` 之后。刷新了什么？",
+    "options": [
+      "整个 DENO_DIR 缓存被清除",
+      "deno.json imports 被改写为新主版本",
+      "该说明符的已缓存远程内容被重新获取，更新缓存（内容变化时还有锁完整性）",
+      "所有 JSR 包都升级到最新主版本"
+    ],
+    "correctIndex": 2,
+    "explanation": "重载说明符重新获取其内容，刷新缓存副本与完整性记录。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "practical",
+    "question": "```bash\ndeno remove jsr:@std/assert\n```\n在 deno.json imports 把 '@std/assert' 映射到 jsr 的项目中。该条目会怎样？",
+    "options": [
+      "保留，因为 remove 只动 package.json",
+      "条目在 deno.jsonc 中变成注释占位符",
+      "deno.lock 整体作为副作用被删除",
+      "被移除包的导入映射条目被删除（下次解析时修剪锁）"
+    ],
+    "correctIndex": 3,
+    "explanation": "remove 从导入映射修剪该包，因此其映射条目消失。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "practical",
+    "question": "```ts\nimport { join } from 'jsr:@std/path/join';\nconsole.log(join('a', 'b'));\n```\n打印什么（包可用时）？",
+    "options": [
+      "'a/b' 在 POSIX 上——路径模块用平台分隔符连接",
+      "'ab' 无分隔符拼接",
+      "'a\\b' 在每个平台上强制",
+      "它打印说明符字符串而不是连接"
+    ],
+    "correctIndex": 0,
+    "explanation": "@std/path join 插入 POSIX 分隔符，由 'a' 与 'b' 产生 'a/b'。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "practical",
+    "question": "```bash\n# same specifier, remote content changed, lockfile present\ndeno run main.ts\n```\nDeno 如何应对变化的字节？",
+    "options": [
+      "它执行新内容并悄然更新哈希",
+      "对 deno.lock 哈希的完整性验证失败，而不是静默执行被更改内容",
+      "它永远回退到先前缓存副本",
+      "它自动删除 deno.lock 并重新解析"
+    ],
+    "correctIndex": 1,
+    "explanation": "变化的字节使锁文件完整性检查失败，而不是被不察觉地执行。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "practical",
+    "question": "```json\n{ \"workspace\": { \"members\": [\"./packages/*\"] } }\n```\npackages/a 与 packages/b 各有 deno.json。根处 `deno info` 看到……",
+    "options": [
+      "只有 packages/a，第一个通配符匹配",
+      "packages/a 与 packages/b 都作为带各自配置的工作区成员",
+      "在每个内部运行 deno init 前无成员",
+      "packages/ 下每个 .ts 文件都是单独成员"
+    ],
+    "correctIndex": 1,
+    "explanation": "通配符匹配两个成员文件夹，其 deno.json 成为根处工作区成员。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "practical",
+    "question": "```ts\nimport { b } from 'jsr:@scope/b';\n```\n在 packages/a 内，packages/b 是名为 @scope/b 的工作区成员。解析使用……",
+    "options": [
+      "从网络获取的 @scope/b 已发布 JSR 副本",
+      "按名称猜测的相对文件 packages/b.ts",
+      "本地工作区成员 packages/b（经工作区解析），而不是下载的注册表副本",
+      "失败，因为成员不能相互导入"
+    ],
+    "correctIndex": 2,
+    "explanation": "工作区解析把 @scope/b 映射到本地成员 packages/b，而不是注册表。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "practical",
+    "question": "```bash\ndeno test\n```\n在工作区根发现……",
+    "options": [
+      "仅根文件夹中的测试文件",
+      "仅第一个成员的测试",
+      "什么都不发现，因为 test 总是逐成员运行",
+      "工作区成员间的测试（视各成员文件而定），在共享根解析下运行"
+    ],
+    "correctIndex": 3,
+    "explanation": "根 deno test 在共享解析下发现跨工作区成员的测试文件。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "practical",
+    "question": "```json\n// member deno.json\n{ \"fmt\": { \"lineWidth\": 100 } }\n```\n根设 80。成员内 `deno fmt` 使用……",
+    "options": [
+      "100——成员较近配置对成员文件覆盖根",
+      "80——工作区内根配置总是胜出",
+      "它对冲突宽度报错",
+      "合并平均的两个宽度"
+    ],
+    "correctIndex": 0,
+    "explanation": "成员较近的 deno.json 管辖其文件，因此其 lineWidth 100 覆盖根的 80。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "practical",
+    "question": "```bash\n# inside member packages/foo\ndeno add jsr:@std/fs\n```\n依赖落入共享锁文件处。锁更新落到……",
+    "options": [
+      "packages/foo/deno.lock，该成员私有",
+      "工作区根 deno.lock，所有成员共享",
+      "DENO_DIR 中仅该成员的新锁文件",
+      "deno.json 本身，取代 imports"
+    ],
+    "correctIndex": 1,
+    "explanation": "共享解析把锁更新写到单个根 deno.lock，供整个工作区使用。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "practical",
+    "question": "```bash\ndeno task build\n```\n在有自身 tasks 的工作区成员文件夹内。运行什么？",
+    "options": [
+      "总是根的 build 任务，与当前目录无关",
+      "两任务顺序运行，先成员后根",
+      "该成员的 build 任务（最近成员配置），而不是同名根任务",
+      "报错，因为任务不能在成员内运行"
+    ],
+    "correctIndex": 2,
+    "explanation": "最近的成员配置提供任务，因此从成员内运行它自身的 build 任务。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "practical",
+    "question": "```json\n{ \"workspace\": { \"members\": [\"./packages/*\"] } }\n```\n然后新增带 deno.json 的 packages/newpkg。它何时成为成员？",
+    "options": [
+      "只有根处重跑 deno init 后",
+      "在通配符被改写显式命名它前永不",
+      "只有 deno publish 注册后",
+      "一旦它匹配通配符且有有效的成员 deno.json，Deno 在后续从根运行中把它当作成员"
+    ],
+    "correctIndex": 3,
+    "explanation": "匹配通配符且有有效成员 deno.json 的文件夹在后续运行中加入通配工作区。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "practical",
+    "question": "```bash\ndeno publish\n```\n在工作区成员内。发布什么？",
+    "options": [
+      "该成员包（它自身的 name/version/exports），不是一次性整个工作区",
+      "工作区每个成员作为一次发布",
+      "只有根包，忽略成员",
+      "拒绝，因为 publish 仅限根"
+    ],
+    "correctIndex": 0,
+    "explanation": "发布作用于当前成员包的 name、version 与 exports，而不是整个工作区。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "practical",
+    "question": "```ts\nimport { x } from '@scope/b/sub';\n```\n成员 @scope/b 声明 exports { './sub': './src/sub.ts' }。加载什么？",
+    "options": [
+      "packages/b 下字面名为 sub.ts 的任意文件",
+      "经成员 exports 映射，packages/b 内的 ./src/sub.ts",
+      "成员根导出，因为本地忽略子路径",
+      "失败，因为子路径导出只在 JSR 可用"
+    ],
+    "correctIndex": 1,
+    "explanation": "子路径导入经成员 exports 映射解析到其 src/sub.ts 入口。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "practical",
+    "question": "```bash\n# single app: main.ts at root, no packages/ folders\ndeno run main.ts\n```\n最简单的正确项目形态是什么？",
+    "options": [
+      "工作区根加一个 dummy 成员包",
+      "带 scripts 的 package.json，而不是任何 deno.json",
+      "根处单个 deno.json（无需工作区）配置这一个应用",
+      "无缘无故用成员文件夹包裹 main.ts"
+    ],
+    "correctIndex": 2,
+    "explanation": "单个根 deno.json 是单个独立应用最简单的正确形态。",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
     ]
   }
 ];

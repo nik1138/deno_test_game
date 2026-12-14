@@ -8906,5 +8906,6805 @@ export const questions = [
       "web-apis",
       "filesystem-and-streams"
     ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "What does the shorthand flag -A do when passed to `deno run`?",
+    "options": [
+      "It is shorthand for --allow-all, granting every permission category (read, write, net, env, run, sys and ffi) at once",
+      "It only allows reading files under the current directory",
+      "It starts the program in the background as a daemon",
+      "It disables the permission prompt only for network calls"
+    ],
+    "correctIndex": 0,
+    "explanation": "-A is only a compact spelling of --allow-all, so it enables every permission category in one flag.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "Why are --allow-read and --allow-write separate grants rather than one file flag?",
+    "options": [
+      "Because reads happen on disk while writes happen in memory",
+      "Writing is a more destructive capability, so a program can legitimately need to read a tree without being allowed to modify it (and vice versa)",
+      "Because Deno merges them only when --allow-all is used",
+      "Because one flag is for local files and the other is for remote files"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reading and writing are split because modification is destructive; granting one must never silently grant the other.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "What does a permission query state of 'prompt' mean for an operation?",
+    "options": [
+      "The operation is permanently forbidden",
+      "The operation was already granted by a command-line flag",
+      "The operation has not been granted or denied and Deno would ask the user at runtime if a prompt is available",
+      "The operation is allowed only in --allow-all mode"
+    ],
+    "correctIndex": 2,
+    "explanation": "'prompt' is the undecided state: Deno would ask the user, which is why it is distinct from both granted and denied.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "What extra capability does the --allow-ffi permission gate?",
+    "options": [
+      "Fetching remote modules over HTTPS",
+      "Running shell commands as subprocesses",
+      "Reading environment variables",
+      "Loading and calling into native shared libraries (.so, .dylib, .dll) via the FFI API"
+    ],
+    "correctIndex": 3,
+    "explanation": "Native library loading executes machine code outside the sandbox, so Deno gates it behind its own --allow-ffi permission.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "Where are permissions for a Deno process actually decided?",
+    "options": [
+      "By flags on the launching command (and runtime grant/revoke calls), not by declarations inside individual imported modules",
+      "By a permissions block in each source module",
+      "By settings in the imported module's own deno.json only",
+      "By the entry file's first comment pragma"
+    ],
+    "correctIndex": 0,
+    "explanation": "Permissions belong to the process launch, not to modules, because every importer shares the same host process and flags.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "What happens to flags placed after the entry script name, as in `deno run main.ts --allow-read`?",
+    "options": [
+      "They are still parsed as Deno flags because position does not matter",
+      "They are passed to the program as arguments (Deno.args), not interpreted as Deno permission flags",
+      "Deno errors out telling you to move them before the script",
+      "They are silently ignored entirely"
+    ],
+    "correctIndex": 1,
+    "explanation": "Only tokens before the entry point are CLI flags; after it, Deno treats the rest as the program's own arguments.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "What does scoping --allow-run to specific commands, such as --allow-run=git, restrict?",
+    "options": [
+      "Which files spawned commands may read",
+      "Only the arguments passed to any command, not the command itself",
+      "Which executables Deno.Command (and similar APIs) may spawn; other commands are denied",
+      "HTTP requests made by spawned commands"
+    ],
+    "correctIndex": 2,
+    "explanation": "A command-scoped run grant whitelists spawnable executables, so other programs stay denied even though run access exists.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "What does bare --allow-sys grant that scoped forms such as --allow-sys=hostname refine?",
+    "options": [
+      "Permission to write system files under /etc",
+      "All network syscalls",
+      "The ability to kill other processes",
+      "Access to system-information APIs in general, while a scoped grant limits it to the named kind of system info (hostname, uid, osRelease and similar)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bare --allow-sys opens all system-info queries, whereas a scoped form narrows syscalls to the named information kind.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "Which statement about runtime permission grants is correct?",
+    "options": [
+      "A successful Deno.permissions.request() grants that permission for the rest of the process, and revoke() can take it away again",
+      "Once granted at runtime it persists to disk for the next run",
+      "Requesting a permission rewrites the command line for the next launch",
+      "A runtime grant applies only to the single next API call and then expires"
+    ],
+    "correctIndex": 0,
+    "explanation": "Runtime grants live in process memory until revoked, which is why they neither persist to disk nor rewrite the command line.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "Why does Deno check permissions before the protected side effect happens?",
+    "options": [
+      "Because permission checks are asynchronous and must race the operation",
+      "So a denied write, fetch or spawn never partially executes; the call fails with PermissionDenied instead of acting first and apologising later",
+      "Because Deno cannot undo network requests, but files are rolled back",
+      "Only to produce a nicer error message"
+    ],
+    "correctIndex": 1,
+    "explanation": "Checking first means a denied operation performs no partial write, request or spawn before failing.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "What must a Deno import specifier for a local TypeScript module include that Node-style resolution usually omits?",
+    "options": [
+      "A package name from package.json dependencies",
+      "The exact file extension (and the real .js/.ts name on disk), because specifiers are resolved as URLs",
+      "A query string pin-pointing the export",
+      "The file's MIME type in the specifier"
+    ],
+    "correctIndex": 1,
+    "explanation": "Specifiers are URLs, so the extension is part of the address and cannot be guessed from sibling-file convenience rules.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "What does `import.meta.url` contain in a Deno module?",
+    "options": [
+      "The HTTP Referer header of the first request",
+      "The command-line argument that launched the process",
+      "The URL the module was loaded from, usable as a base for relative resolution with `new URL('./x', import.meta.url)`",
+      "Only an opaque module id with no path information"
+    ],
+    "correctIndex": 2,
+    "explanation": "import.meta.url is the module's own loaded-from URL, making it the correct base for relative URL resolution.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "When does Deno normally download a remote module it encounters?",
+    "options": [
+      "Only when the module is first executed at runtime midway through a run, never earlier",
+      "Only in interactive mode, never in CI",
+      "Only if the module has no extension",
+      "When the module graph is being built for a run/check/cache, after which it is stored in the local cache"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deno resolves and caches the graph up front, so remote modules are downloaded during graph building, then reused.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "What does `export` on a declaration in a Deno module control?",
+    "options": [
+      "Whether importers can reach that binding through the module namespace; non-exported declarations stay private to the module",
+      "Whether the file is included in the module graph at all",
+      "Whether the module may use top-level await",
+      "Whether the module is fetched over the network"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exports define the module's public surface; everything else stays private inside the module instance.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "Why can `await import(someVariable)` be risky in Deno?",
+    "options": [
+      "Dynamic imports bypass the cache and always fail offline",
+      "The variable's value becomes a specifier resolved like any other import, so attacker-controlled values can pull in unexpected local or remote code",
+      "Dynamic imports cannot load TypeScript modules",
+      "Dynamic imports ignore deno.json import maps"
+    ],
+    "correctIndex": 1,
+    "explanation": "A computed specifier is resolved at runtime, so untrusted values can steer loading just like a literal import could.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "What is a bare specifier (no `./`, `../`, URL or scheme) in Deno?",
+    "options": [
+      "Always a package from a global registry Deno searches automatically",
+      "Always relative to the current working directory",
+      "A name resolved through the import map (and workspace/package configuration), failing if nothing maps it",
+      "A synonym for a file in the same folder as the importer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bare names have no inherent location and only gain meaning through the configured import map or workspace.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "What does a circular import between two Deno modules typically do on first load?",
+    "options": [
+      "It always throws a fatal cycle error before any code runs",
+      "It duplicates each module once per cycle forever",
+      "It is silently rewritten to remove the cycle",
+      "It loads with hoisted bindings/live bindings possibly still uninitialised in the cycle, rather than necessarily throwing"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cycles still load with live bindings that may be uninitialised mid-cycle, rather than being rejected outright.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "What does Deno's JSON module import require that older Node-style imports did not?",
+    "options": [
+      "An import attribute such as `with { type: 'json' }` declaring the JSON module type",
+      "A --allow-json permission flag",
+      "Conversion of the JSON to a .ts wrapper first",
+      "The JSON file to live under a folder named json"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSON modules need an explicit type attribute so Deno knows to parse the file as a JSON module, not code.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "How does Deno treat importing the same URL twice in one program?",
+    "options": [
+      "Each importer gets a private copy with independent top-level state",
+      "Both importers share one module instance (module state is a singleton per resolved URL)",
+      "The second import throws a duplicate-module error",
+      "One copy is created per import statement syntax used"
+    ],
+    "correctIndex": 1,
+    "explanation": "One resolved URL means one evaluated module instance, and all importers share its top-level state.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "What does `new URL('./worker.ts', import.meta.url)` give a Deno program that a plain './worker.ts' string does not?",
+    "options": [
+      "A promise that loads the module immediately",
+      "Permission to read the file without --allow-read",
+      "An absolute file URL anchored at the importing module, independent of the process working directory",
+      "A bare specifier registered in the import map"
+    ],
+    "correctIndex": 2,
+    "explanation": "Anchoring to import.meta.url yields an absolute file URL that works no matter where the process was launched from.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "What is the difference between deno.json and deno.jsonc?",
+    "options": [
+      "deno.jsonc can only hold compilerOptions, while deno.json holds everything",
+      "deno.json is for publishing and deno.jsonc is for running",
+      "deno.jsonc additionally permits comments (and trailing commas) in the file; both are the same configuration document",
+      "They are unrelated files for different tools"
+    ],
+    "correctIndex": 2,
+    "explanation": "deno.jsonc is the comment-tolerant spelling of the same config file, not a different configuration system.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "What does the top-level 'imports' field in deno.json NOT do?",
+    "options": [
+      "It does not affect bare specifiers at all",
+      "It cannot map to jsr: or npm: specifiers",
+      "It cannot map a prefix to a folder",
+      "It does not download or install anything by itself; it only maps specifiers to targets Deno then resolves"
+    ],
+    "correctIndex": 3,
+    "explanation": "The imports map is pure specifier rewriting; fetching and locking happen later during resolution.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "What does the 'lock' field in deno.json configure?",
+    "options": [
+      "Which lockfile Deno uses (or whether locking is disabled), overriding auto-discovery",
+      "Whether source files are locked read-only during a run",
+      "The format of deno task output",
+      "An optional password for encrypted modules"
+    ],
+    "correctIndex": 0,
+    "explanation": "The lock setting selects or disables lockfile behaviour, separate from what the specifiers themselves say.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "What does the 'unstable' array in deno.json do?",
+    "options": [
+      "Marks entire folders as unstable and skips them in fmt",
+      "Enables unstable Deno features (such as kv or webgpu) for the project without passing CLI flags each run",
+      "Pins the Deno binary version for CI",
+      "Disables type checking for listed files"
+    ],
+    "correctIndex": 1,
+    "explanation": "unstable entries switch on gated runtime features for the project instead of repeating CLI flags per run.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "Which files does a deno.json 'fmt' or 'lint' configuration apply to when Deno runs inside a nested subfolder with its own deno.json?",
+    "options": [
+      "The root config always wins over nested configs for all files",
+      "Both configs are merged key-by-key with lint rules unioned",
+      "The nearest enclosing configuration governs that folder's files; nested configs shadow the parent for their subtree",
+      "Configuration is only ever read from the current working directory"
+    ],
+    "correctIndex": 2,
+    "explanation": "Configuration is discovered from the file upward, so the nearest deno.json governs its own subtree.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "What does the deno.json fmt option `singleQuote` do when set to true?",
+    "options": [
+      "It restricts the whole project to one quoted file at a time",
+      "It makes the JSON config itself use single quotes",
+      "It disables both quote styles in generated code",
+      "It makes `deno fmt` emit single quotes for string literals instead of its default double quotes"
+    ],
+    "correctIndex": 3,
+    "explanation": "It is a fmt output option, so it changes the quotes fmt writes, not the meaning of strings or the config file syntax.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "What happens when deno.lock is deleted from a project?",
+    "options": [
+      "Deno recreates it on the next run/cache that resolves dependencies, re-resolving versions within the specifiers' ranges",
+      "The project can no longer run until npm install recreates it",
+      "All cached modules are deleted",
+      "deno.json is regenerated from scratch"
+    ],
+    "correctIndex": 0,
+    "explanation": "A missing lockfile is regenerated by re-resolving within the declared ranges on the next graph build.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "What does the 'nodeModulesDir' setting in deno.json control?",
+    "options": [
+      "The name of the folder Deno uses for its module cache",
+      "Whether (and how) Deno materialises a node_modules folder for npm/node_specifier dependencies instead of its isolated cache layout",
+      "Whether package.json is required at all",
+      "Which Node version is emulated"
+    ],
+    "correctIndex": 1,
+    "explanation": "nodeModulesDir controls materialising real node_modules trees for npm compatibility instead of cache-only layout.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "Why does Deno look for configuration relative to the file being processed, not only the shell's folder?",
+    "options": [
+      "Because the current directory is ignored entirely by Deno",
+      "To avoid reading deno.json in subfolders",
+      "So tools like deno fmt and deno check apply the right project config to each file even when invoked from elsewhere",
+      "Only for publishing, not for running"
+    ],
+    "correctIndex": 2,
+    "explanation": "Per-file config discovery lets one CLI invocation format or check files belonging to different nested projects correctly.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "What is the role of deno.lock alongside deno.json?",
+    "options": [
+      "deno.lock replaces deno.json as the only config file",
+      "deno.lock stores compiler output for incremental builds",
+      "deno.lock lists task definitions for deno task",
+      "deno.json records intended specifiers and config; deno.lock pins the exact resolved versions and integrity hashes Deno must reproduce"
+    ],
+    "correctIndex": 3,
+    "explanation": "deno.json states intent in ranges and mappings, while deno.lock records the exact pinned outcome to reproduce.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "What does importing with the node: scheme in Deno give you that a bare 'fs' import may not?",
+    "options": [
+      "A package downloaded from the npm registry named 'fs'",
+      "Only TypeScript type definitions, no runtime code",
+      "A guarantee the module ignores permission checks",
+      "An explicit, unambiguous reference to Deno's built-in Node compatibility module, resolved without any package.json lookup"
+    ],
+    "correctIndex": 3,
+    "explanation": "The node: scheme unambiguously selects Deno's built-in Node layer instead of any look-alike package name.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "What is the role of package.json in a Deno-first project?",
+    "options": [
+      "It may carry npm dependencies/scripts for interoperability, but Deno projects do not need it to run Deno-native code with jsr:/npm: specifiers",
+      "It is mandatory before any Deno program can run",
+      "It replaces deno.json entirely when present",
+      "It stores Deno's module cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "package.json is optional interoperability baggage in Deno-first projects because jsr: and npm: specifiers resolve directly.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "Why can a Node library need --allow-* flags when it runs under Deno even though it needed none under Node?",
+    "options": [
+      "Node libraries always request all permissions explicitly",
+      "Deno still enforces its permission model on the underlying capabilities (files, network, env) the library uses",
+      "Deno disables its Node layer unless flags are passed",
+      "Libraries must opt into Deno's sandbox per import"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deno's permissions still guard the capabilities underneath Node APIs, so libraries need the matching --allow flags.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "How are @types packages used for untyped npm packages in Deno?",
+    "options": [
+      "Deno auto-installs @types for every npm import with no configuration",
+      "@types packages execute at runtime to add missing functions",
+      "They can be referenced (for example via a types declaration or compilerOptions types) so the checker sees declarations for the JS",
+      "They only work if the package is also in package.json"
+    ],
+    "correctIndex": 2,
+    "explanation": "@types declarations only inform the checker; they add no runtime behaviour to the untyped JavaScript.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "What is Deno's expected behaviour for an npm package containing a native .node addon?",
+    "options": [
+      "Native addons load exactly as under Node, guaranteed",
+      "Deno recompiles the addon from source automatically",
+      "The addon is fetched from a Deno CDN instead",
+      "It is risky/unsupported territory: native addons are generally not expected to load, so prefer pure-JS alternatives"
+    ],
+    "correctIndex": 3,
+    "explanation": "Native addons are platform binaries outside Deno's supported surface, so loading one is expected to fail.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "What fundamentally differs between `import 'node:fs'` and `import 'npm:some-package'`?",
+    "options": [
+      "The first is a built-in Node API provided by Deno itself; the second downloads an external npm package and adapts it",
+      "Both download from npm, one is just cached",
+      "node: imports need package.json; npm: imports do not",
+      "node: is types-only while npm: is runtime-only"
+    ],
+    "correctIndex": 0,
+    "explanation": "node: names a built-in API Deno implements, while npm: names an external package Deno downloads and adapts.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "What does the --node-modules-dir flag (and its deno.json setting) change about npm dependency layout?",
+    "options": [
+      "It changes where Deno's own binary is installed",
+      "It controls whether Deno creates a real node_modules directory mirroring dependencies, instead of only using its isolated cache",
+      "It is required for any npm: import to resolve",
+      "It deletes node_modules after each run"
+    ],
+    "correctIndex": 1,
+    "explanation": "nodeModulesDir settings decide whether npm packages appear as a real node_modules tree or stay cache-managed.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "How does a CommonJS npm package's export typically surface when imported from ESM under Deno?",
+    "options": [
+      "As many named exports with no default, exactly like its source files",
+      "It cannot be imported from ESM at all",
+      "As the module's default export (module.exports), so `import pkg from 'npm:pkg'` is the usual pattern",
+      "Only via require() calls, never import"
+    ],
+    "correctIndex": 2,
+    "explanation": "CommonJS packages publish a single exports object, which ESM surfaces as the default export.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "What happens to `process.env` style code from Node libraries under Deno?",
+    "options": [
+      "It always throws because Deno has no process object at all",
+      "It reads deno.json instead of environment variables",
+      "It requires --allow-all to exist",
+      "Deno provides a process compatibility global (backed by the env permission model), so such code can work subject to --allow-env"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deno emulates Node globals like process on top of its own env permission model for library compatibility.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "What is __dirname in Deno Node-compat code?",
+    "options": [
+      "Deno supplies Node-style globals such as __dirname/__filename derived from the module location for compatibility code",
+      "__dirname is always the package.json folder",
+      "Accessing it throws in ESM under Node rules with no shim",
+      "It returns the current working directory always"
+    ],
+    "correctIndex": 0,
+    "explanation": "__dirname is provided as a compatibility global derived from the current module's location.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "What does Deno.serve return to its caller?",
+    "options": [
+      "A server handle (with the bound address and a shutdown method) separate from the per-request handler",
+      "The first Response produced by the handler",
+      "Only the listening port number as a string",
+      "Nothing; Deno.serve is fire-and-forget with no handle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deno.serve hands back a server object so callers can inspect the bound address and shut the server down.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "What is the second argument a Deno.serve handler receives besides the Request?",
+    "options": [
+      "A writable response stream to write directly",
+      "Connection info (such as the remote address), describing who the request came from",
+      "The deno.json configuration object",
+      "Only the HTTP version string"
+    ],
+    "correctIndex": 1,
+    "explanation": "The handler's second parameter carries connection metadata such as the client's remote address.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "Why must a Response with status 204 or 304 have a null body?",
+    "options": [
+      "Because Deno.serve strips bodies silently and would corrupt the response",
+      "Because browsers ignore bodies on 204 anyway so Deno forbids them stylistically",
+      "Those statuses forbid a message body, and constructing a Response with a body and such a status throws",
+      "Only for HEAD requests, not for explicit 204/304 constructions"
+    ],
+    "correctIndex": 2,
+    "explanation": "204/304 responses must have no body, and the Response constructor enforces that instead of sending an illegal body.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "How can a Deno.serve handler tell GET /users/42 from GET /users/43 without a router?",
+    "options": [
+      "Deno.serve automatically calls different handlers per path segment",
+      "Only by registering routes with Deno.serve options",
+      "By inspecting the Host header, which encodes the path",
+      "By parsing req.url (for example new URL(req.url).pathname) and branching on the path/method in the handler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Handlers receive the full Request, so routing is simply parsing req.url and branching on path and method.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "How does Deno.serve support WebSocket upgrades in a handler, at a high level?",
+    "options": [
+      "The handler can upgrade the connection (e.g. via the web-standard upgrade helpers) and then communicate over the socket",
+      "You must abandon Deno.serve and use raw TCP listeners for any upgrade",
+      "WebSockets require a separate Deno.serve call per connection",
+      "Upgrade requests are handled by a built-in echo service automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Upgrade handling happens inside the handler via web-standard upgrade helpers before messaging over the socket.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "What does Response.json(data) do beyond JSON.stringify?",
+    "options": [
+      "It minifies the JSON with a faster native encoder only",
+      "It serialises the value and sets the application/json content type for you",
+      "It also sets the status to 201 automatically",
+      "It streams the value without holding it in memory"
+    ],
+    "correctIndex": 1,
+    "explanation": "Response.json both serialises and labels the payload application/json, saving a manual header.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "How can a handler set a cookie on a Deno.serve response?",
+    "options": [
+      "Only through a frameworks-only helper; raw Responses cannot set cookies",
+      "By returning a special cookie object instead of a Response",
+      "By setting a Set-Cookie header on the returned Response (Headers, including append for multiple cookies)",
+      "Cookies must be set by the client via fetch options"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cookies travel in Set-Cookie headers, which any Response can carry through its Headers object.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "What signals the end of a Deno.serve handler's work to the framework?",
+    "options": [
+      "Calling res.close() on the Request object",
+      "Sending a null body",
+      "Exiting the function via return with no value counts as a 200 empty response automatically",
+      "Returning (or resolving with) a Response; until then that request remains in flight"
+    ],
+    "correctIndex": 3,
+    "explanation": "A request stays in flight until its Response promise settles; returning it is how handlers finish work.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "What does the onListen option of Deno.serve receive?",
+    "options": [
+      "The bound listening address (hostname/port) once the server is actually listening",
+      "Every incoming request before the handler runs",
+      "Only an error if binding fails",
+      "The deno.json tasks that were started"
+    ],
+    "correctIndex": 0,
+    "explanation": "onListen reports the actually bound hostname/port once listening succeeds, including OS-assigned ports.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "Which permission and port constraints apply when Deno.serve binds a privileged port such as 80 as a non-root user?",
+    "options": [
+      "Deno automatically escalates to root for port 80",
+      "It still needs --allow-net, and the OS may refuse privileged ports for unprivileged users independently of Deno",
+      "Port 80 never needs --allow-net because it is the default",
+      "Binding port 0 avoids the net permission entirely"
+    ],
+    "correctIndex": 1,
+    "explanation": "Privileged ports are an OS restriction layered under Deno's net permission, so both must allow binding.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "What does fetch() resolve with when the server replies 404?",
+    "options": [
+      "A rejection with an HttpError the caller must catch",
+      "A Response with status 404 — HTTP error statuses are not rejections; only network-level failures reject",
+      "undefined, because 404 responses have no body",
+      "An automatic retry until a 2xx arrives"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fetch rejects only on network-level failure; HTTP statuses such as 404 resolve normally for the caller to inspect.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "How do you streamsend a large or generated body with fetch() instead of buffering a string?",
+    "options": [
+      "Fetch only accepts strings and Uint8Array bodies",
+      "By setting method to 'STREAM' and body to the generator",
+      "By passing a ReadableStream (with duplex mode where required) as the request body",
+      "Large bodies must be split into many GET requests"
+    ],
+    "correctIndex": 2,
+    "explanation": "A ReadableStream body lets fetch send generated data incrementally instead of buffering it all first.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "What does the redirect: 'manual' option of fetch() change?",
+    "options": [
+      "fetch refuses to send the request if a redirect might occur",
+      "fetch follows redirects but rewrites POST to GET without telling you",
+      "fetch exposes the redirect chain in an error object",
+      "fetch returns the 3xx response itself instead of following the Location header"
+    ],
+    "correctIndex": 3,
+    "explanation": "Manual redirect mode hands the 3xx response to the caller rather than transparently following Location.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "Why might fetch() reject in Deno even when the URL is well-formed and the host exists?",
+    "options": [
+      "Network-level causes (DNS, TLS, connection refused) or a missing --allow-net grant reject the promise",
+      "Any non-2xx status rejects it",
+      "Fetch rejects unless a body is supplied for GET",
+      "Fetch rejects when the response is not JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "DNS, TLS, connection and permission failures all reject fetch before any HTTP status exists to report.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "What does url.searchParams do when mutated on a URL object?",
+    "options": [
+      "It returns a copy and leaves the original URL untouched",
+      "It updates the URL's query string in place, so url.href reflects the change",
+      "It only affects the next fetch call, not url.href",
+      "It encodes the existing path as well"
+    ],
+    "correctIndex": 1,
+    "explanation": "searchParams is a live view of the URL, so mutating it rewrites href's query string in place.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "How does Deno handle WebSocket client connections relative to fetch()?",
+    "options": [
+      "WebSocket is an upgrade performed by calling fetch with a protocol header only",
+      "WebSockets are opened by Deno.connect with HTTP verbs",
+      "WebSocket is a separate web-standard API (still net-permission gated), not a fetch option",
+      "WebSocket requires the http-server topic's Deno.serve on the client"
+    ],
+    "correctIndex": 2,
+    "explanation": "WebSocket is its own permission-gated web API for sockets, separate from fetch's request/response model.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "When fetch() follows a redirect from a POST to a 302 response, what happens to the method and body?",
+    "options": [
+      "The POST and its body are resent verbatim to every redirect target",
+      "Fetch refuses to follow 302 redirects for POST requests entirely",
+      "The method stays POST but the body is converted to a query string",
+      "The follow-up becomes a GET and the original body is dropped, per standard redirect method rewriting"
+    ],
+    "correctIndex": 3,
+    "explanation": "Redirect handling rewrites non-GET/HEAD methods to GET for 301/302/303 (with body dropped) before fetch follows Location.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "How is multipart/form-data typically sent with fetch() in Deno?",
+    "options": [
+      "By passing a FormData body; fetch generates the boundary and content type automatically",
+      "By manually concatenating strings with a fixed boundary you invent",
+      "Only via Deno.connect raw sockets; fetch cannot send multipart",
+      "By base64-encoding the whole body as JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "A FormData body makes fetch generate the multipart boundary and content type automatically.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "What does fetch() do with a relative URL like fetch('/api') in a server-side Deno script?",
+    "options": [
+      "It resolves against localhost:8000 on port 8000 automatically",
+      "It has no base URL to resolve against (unlike a browser page), so it fails unless you supply an absolute URL",
+      "It resolves against the entry file's directory on disk",
+      "It resolves against the last URL passed to Deno.serve"
+    ],
+    "correctIndex": 1,
+    "explanation": "Server-side fetch has no page base URL, so a leading-slash relative URL cannot be resolved absolutely.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "What extra property does Deno's fetch-style APIs rely on for cancelling an in-flight request?",
+    "options": [
+      "Cancelling by calling fetch again with the same URL",
+      "Setting a timeout header the server must honour",
+      "An AbortSignal passed in options, typically from an AbortController the caller can abort",
+      "Dropping all references and letting GC cancel it reliably"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cancellation flows through an AbortSignal in fetch options, typically supplied by an AbortController.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "Why prefer streaming a very large file (open/read chunks or readable stream) over Deno.readFile?",
+    "options": [
+      "Streaming is faster because the OS compresses chunks on the fly",
+      "readFile refuses files above a fixed size limit",
+      "Streaming processes the file in chunks with bounded memory instead of loading the whole file into one Uint8Array",
+      "Streaming skips permission checks for open files"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chunked streaming bounds memory use, whereas readFile materialises the entire file in one buffer.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "What does Deno.truncate do to an open file?",
+    "options": [
+      "It deletes the file and recreates it empty with the same name",
+      "It copies the first bytes of a file into memory as a preview",
+      "It changes only the file's access timestamps",
+      "It resizes the file to the given number of bytes, discarding data past that point when shrinking"
+    ],
+    "correctIndex": 3,
+    "explanation": "truncate(pathOrRid, len) sets the file length directly, which is handy for cutting a log or preallocating space.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "How do you check whether a path exists without reading its contents in Deno?",
+    "options": [
+      "Call Deno.stat (or lstat for symlink semantics) and handle NotFound, typically via a small helper",
+      "readTextFile it and treat an empty string as missing",
+      "Use Deno.readDir on the file path",
+      "There is no supported way; existence checks are banned"
+    ],
+    "correctIndex": 0,
+    "explanation": "stat answers existence and metadata without the cost or side effects of reading file contents.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "What do Deno.makeTempDir and makeTempFile create?",
+    "options": [
+      "Empty files named exactly 'tmp' in the cwd",
+      "Uniquely-named temporary directories/files (with generated names) intended for scratch work",
+      "Copies of the largest file in the project",
+      "Directories that are automatically deleted when the process exits, guaranteed"
+    ],
+    "correctIndex": 1,
+    "explanation": "Temp APIs generate collision-free scratch paths, unlike fixed 'tmp' names that concurrent runs would clash on.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "What does Deno.link(existingPath, newPath) create?",
+    "options": [
+      "A symbolic link that stores the target path as text",
+      "A compressed copy of the file under the new name",
+      "A hard link: another directory name pointing at the same underlying file/inode",
+      "A shortcut file containing only the original path string"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hard links share one inode, so both names see the same contents and metadata changes; symlink() is the path-storing alternative.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "What does Deno.realPath(path) return for a path containing symlinks?",
+    "options": [
+      "The stored symlink target exactly as written, unresolved",
+      "Only the final file name component of the path",
+      "A file URL string suitable for import()",
+      "The canonical absolute path with symlinks resolved (and . / .. segments collapsed)"
+    ],
+    "correctIndex": 3,
+    "explanation": "realPath follows the whole link chain to the canonical location, unlike readLink which reports a single stored target.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "What does stat on an open Deno.FsFile tell you that Deno.stat(path) by name might not?",
+    "options": [
+      "Metadata (size, times, kind) for that open handle, without re-resolving the path name",
+      "Only the file's contents, like read",
+      "Nothing extra; the two are identical in every case",
+      "The number of other processes holding the file"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stat through an open handle describes that file object itself, avoiding any path re-resolution race.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "What does Deno.remove(path, { recursive: true }) do that the plain form does not?",
+    "options": [
+      "It also deletes the parent directories up to the root",
+      "It deletes a non-empty directory tree under the path instead of failing on non-empty directories",
+      "It moves the path to a trash folder instead of unlinking",
+      "It requires no write permission"
+    ],
+    "correctIndex": 1,
+    "explanation": "Recursive remove opts into deleting non-empty directory trees that the plain form refuses to touch.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "Which permission does Deno.chmod(path, 0o755) need, and what does it change?",
+    "options": [
+      "--allow-read, and it changes ownership to the caller",
+      "--allow-net, and it changes the file's URL permissions",
+      "--allow-write, and it changes the file's permission bits (mode)",
+      "--allow-sys, and it changes the process uid"
+    ],
+    "correctIndex": 2,
+    "explanation": "chmod changes mode bits and is classified as a write operation, hence the write permission.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "What does Deno.stat report for a symlink itself (versus Deno.lstat)?",
+    "options": [
+      "Both always describe the target; there is no distinction",
+      "Both always describe the link itself",
+      "stat returns the link target string while lstat follows it",
+      "lstat describes the link itself; stat follows the link and describes the target — the pair exists to make that choice explicit"
+    ],
+    "correctIndex": 3,
+    "explanation": "stat follows links to their target while lstat describes the link itself, making the choice explicit.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "What value does dispatchEvent return for a cancelable event on which preventDefault() was called?",
+    "options": [
+      "true always, because return value reports listener count instead",
+      "The number of listeners that ran for that dispatch",
+      "undefined, because dispatchEvent has no return value in the web model",
+      "false, signalling the event was cancelled; otherwise dispatchEvent returns true"
+    ],
+    "correctIndex": 3,
+    "explanation": "The web model makes dispatchEvent's boolean the cancellation signal for cancelable events.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "What does AbortController provide to web-platform APIs in Deno?",
+    "options": [
+      "A signal that lets the caller cancel async operations such as fetch, and listeners to react to cancellation",
+      "A way to restart a finished fetch automatically",
+      "A timeout that is enforced even if nobody listens to the signal",
+      "Only a type for TypeScript; it has no runtime behaviour"
+    ],
+    "correctIndex": 0,
+    "explanation": "AbortController's signal is the cancellation channel that fetch and other async APIs honour when aborted.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "How do setTimeout and setInterval behave in Deno compared with browsers?",
+    "options": [
+      "They run synchronously before the current call stack finishes",
+      "They are the standard web timer globals: callbacks run on later event-loop turns and are kept alive (and keep the process alive) until cleared",
+      "They are unavailable; Deno requires Deno.sleep instead",
+      "Timers pause automatically while fetch is in flight"
+    ],
+    "correctIndex": 1,
+    "explanation": "Timers are ordinary web globals whose pending callbacks also keep the Deno process alive until cleared.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "What does structuredClone(value) give you that JSON.parse(JSON.stringify(value)) does not?",
+    "options": [
+      "A shallow copy that shares nested objects with the original",
+      "Only a faster way to serialise values to strings",
+      "A deep clone preserving Dates, Maps, Sets, typed arrays and undefined-valued structure that JSON round-tripping drops or stringifies",
+      "A clone that also copies functions by serialising their source"
+    ],
+    "correctIndex": 2,
+    "explanation": "structuredClone preserves rich object types and undefined slots that a JSON round-trip would destroy.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "What does the global CustomEvent add over a plain Event in Deno?",
+    "options": [
+      "Automatic dispatch to all EventTargets in the process",
+      "A guarantee the event bubbles to the main thread from workers",
+      "The ability to cancel default behaviour after dispatch",
+      "A detail payload carried on the event object for listeners to read"
+    ],
+    "correctIndex": 3,
+    "explanation": "CustomEvent simply adds a detail payload to a normal event for listeners to consume.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "What does adding an event listener with { once: true } change on an EventTarget?",
+    "options": [
+      "The listener is removed automatically after its first invocation",
+      "The listener can only be added once ever, even before firing",
+      "It defers the listener to a microtask",
+      "It makes dispatchEvent return the listener count"
+    ],
+    "correctIndex": 0,
+    "explanation": "once:true auto-removes the listener after firing, so later dispatches no longer invoke it.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "What does performance.now() give you that Date.now() does not?",
+    "options": [
+      "Wall-clock time as a locale-formatted string",
+      "A monotonic high-resolution timestamp (milliseconds with sub-ms precision) for measuring durations",
+      "The process start time",
+      "Randomised timestamps safe for seeding crypto"
+    ],
+    "correctIndex": 1,
+    "explanation": "performance.now() is monotonic and high-resolution, unlike wall-clock Date.now() which can jump.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "In what order do synchronous code, a resolved promise's .then callback, queueMicrotask, and a setTimeout(..., 0) callback run?",
+    "options": [
+      "Timers first, then promise callbacks, then sync code",
+      "All four are queued in registration order regardless of kind",
+      "Sync code first, then microtasks (promise callbacks and queueMicrotask), then timer callbacks on a later turn",
+      "setTimeout(0) behaves as a microtask in Deno"
+    ],
+    "correctIndex": 2,
+    "explanation": "Microtasks (promises and queueMicrotask) always drain before the next timer/macrotask turn.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "What does TextDecoder do with invalid UTF-8 bytes when fatal is not enabled?",
+    "options": [
+      "It throws a TypeError on the first invalid byte",
+      "It silently drops invalid bytes and keeps the rest perfectly aligned",
+      "It reinterprets the bytes as Latin-1 to preserve every byte value",
+      "It substitutes the Unicode replacement character U+FFFD for each invalid sequence instead of throwing"
+    ],
+    "correctIndex": 3,
+    "explanation": "Non-fatal decoding follows the Encoding standard's replacement behaviour, while { fatal: true } opts into throwing.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "What limit does crypto.getRandomValues impose on the output buffer size?",
+    "options": [
+      "It throws if the requested array is larger than 65536 bytes, so callers must fill big buffers in chunks",
+      "It accepts buffers of any size with no limit",
+      "It silently truncates output at 1024 bytes without telling the caller",
+      "It limits buffers to exactly 32 bytes for security"
+    ],
+    "correctIndex": 0,
+    "explanation": "The 65536-byte cap blocks accidental huge allocations from one call; generate large random data in multiple calls.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "What happens when a nonstandard-named file is passed explicitly, as in `deno test sum.ts`?",
+    "options": [
+      "It runs that explicitly named file's tests even though plain `deno test` discovery would skip its filename",
+      "It still refuses because only *_test files may ever run",
+      "It runs the file but reports zero tests because Deno.test is ignored outside patterns",
+      "It renames the file to sum_test.ts before running it"
+    ],
+    "correctIndex": 0,
+    "explanation": "Explicit file arguments bypass filename discovery patterns, whereas bare `deno test` only discovers conventional test names.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "Can Deno tests be async, and how does the runner treat a returned promise?",
+    "options": [
+      "No: async functions are fire-and-forget and the test always passes immediately",
+      "Yes: an async test function is awaited, and a rejection fails the test",
+      "Async tests need a --allow-async flag",
+      "Async tests run only under deno bench"
+    ],
+    "correctIndex": 1,
+    "explanation": "The runner awaits async test functions, so a rejected promise fails the test instead of racing past it.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "What do Deno.test's default sanitizers check when a test finishes?",
+    "options": [
+      "Only that assertions were called at least once",
+      "The test file's formatting with deno fmt rules",
+      "Leaked async ops, open resources and timers that the test left behind, failing the test if any remain",
+      "That no console.log output was produced"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sanitizers fail tests that leak operations or resources, catching missing cleanup that would flake later runs.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "What is a test step (t.step) in Deno's runner?",
+    "options": [
+      "A whole separate test file run in its own process",
+      "A benchmark measurement inside a test",
+      "A retry mechanism for flaky tests",
+      "A named sub-step inside a test whose pass/fail is reported separately from the parent test"
+    ],
+    "correctIndex": 3,
+    "explanation": "A step is a named sub-unit inside one test, reported nested under its parent test.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "How do you turn off one specific sanitizer for one Deno test?",
+    "options": [
+      "Pass the matching option (sanitizeOps / sanitizeResources / sanitizeExit) in the Deno.test options object",
+      "Edit deno.json test.sanitize to a false value project-wide only",
+      "Add a comment pragma above the test that disables all checks",
+      "Sanitizers cannot be changed per test"
+    ],
+    "correctIndex": 0,
+    "explanation": "Per-test options such as sanitizeOps:false scope the exception to that one test's checks.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "Does `deno test` type-check test files by default?",
+    "options": [
+      "No: tests are transpiled only, like a bundler",
+      "Yes: tests are type-checked like other Deno code unless --no-check is passed",
+      "Only with --allow-all",
+      "Only when the file also passes deno lint"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tests type-check by default for the same reason runs do; --no-check is the explicit opt-out.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "What does `deno test --filter <pattern>` match against?",
+    "options": [
+      "Assertion messages inside tests",
+      "File paths on disk only",
+      "Test (and step) names: only tests whose names match the pattern run",
+      "Environment variable values"
+    ],
+    "correctIndex": 2,
+    "explanation": "--filter matches against test and step names, selecting which registered tests execute.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "What does `deno bench` measure that `deno test` does not?",
+    "options": [
+      "Whether tests type-check",
+      "Coverage of each line of code",
+      "Memory leaks from leaked timers only",
+      "How long/ how fast benchmark functions run, reporting timings rather than pass/fail correctness"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bench measures execution speed with repeated timings, whereas test asserts correctness pass/fail.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "Which assertions package is the conventional source in Deno tests via JSR?",
+    "options": [
+      "@std/assert from JSR (jsr:@std/assert), imported like other Deno dependencies",
+      "A Node assert module always, with no Deno alternative",
+      "Assertions built into deno.json tasks",
+      "The lint engine's rule assertions"
+    ],
+    "correctIndex": 0,
+    "explanation": "@std/assert on JSR is the standard assertion library Deno tests import.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "What does `deno test --doc` do?",
+    "options": [
+      "It generates HTML documentation for every exported symbol",
+      "It type-checks (and can run) code blocks embedded in JSDoc/documentation examples",
+      "It documents test names into a README file automatically",
+      "It runs tests with documentation comments treated as steps"
+    ],
+    "correctIndex": 1,
+    "explanation": "--doc treats fenced code in doc comments as checkable snippets, keeping examples honest.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "Can deno lint use custom lint rules beyond the built-ins?",
+    "options": [
+      "No: only the built-in recommended set can ever run",
+      "Yes: projects can add custom lint rules via lint plugins/configuration in deno.json",
+      "Custom rules run only in editors, never from the CLI",
+      "Custom rules require forking Deno itself"
+    ],
+    "correctIndex": 1,
+    "explanation": "Custom lint rules can be contributed through lint plugin configuration, extending the built-in rule set.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "How do `deno-lint-ignore` comments suppress a diagnostic?",
+    "options": [
+      "They are ordinary comments lint always ignores, with no suppressive effect",
+      "Only deno fmt understands them, to skip formatting the next line",
+      "A `// deno-lint-ignore <rule>` comment above a line suppresses that rule there, and a file-level form at the top suppresses it file-wide",
+      "They must be placed after the offending code to take effect"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lint suppression comments are scoped by placement: next-line for the specific form, whole-file for the file form at the top.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "Which non-TypeScript files does `deno fmt` also format in a Deno project?",
+    "options": [
+      "Only .ts and .tsx files; every other extension errors",
+      "Binary files, which it rewrites to text form",
+      "deno.lock, which it regenerates with canonical formatting",
+      "Supported data/prose files such as JSON, JSONC, YAML and Markdown, alongside JS/TS"
+    ],
+    "correctIndex": 3,
+    "explanation": "fmt is a multi-language formatter: it walks recognised text formats in the project, not just TypeScript sources.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "What does the fmt `proseWrap` option control for Markdown files?",
+    "options": [
+      "Whether long prose lines in Markdown are rewrapped to lineWidth ('always'), left as authored ('preserve'), or never wrapped ('never')",
+      "The indentation of code blocks inside Markdown",
+      "Whether Markdown files are formatted at all",
+      "The wrapping of TypeScript function signatures"
+    ],
+    "correctIndex": 0,
+    "explanation": "proseWrap governs Markdown paragraph reflowing at fmt time, separate from code line wrapping.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "What does `deno lint --fix` do that plain `deno lint` does not?",
+    "options": [
+      "It formats the files after linting",
+      "It applies automatic fixes for fixable rule violations directly to the files",
+      "It deletes files containing violations",
+      "It runs the test suite after linting"
+    ],
+    "correctIndex": 1,
+    "explanation": "--fix applies the auto-fixable subset of lint diagnostics directly, beyond plain lint's reporting.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "What indentation does `deno fmt` use by default, and which option changes it?",
+    "options": [
+      "Tabs by default, changed only by editing files manually",
+      "Four spaces by default, fixed with no option to change it",
+      "Two spaces by default, changed with the indentWidth fmt option (or --indent-width flag)",
+      "Indentation follows the editorconfig in each file automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Canonical output indents with two spaces unless indentWidth says otherwise for that run or project.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "How do deno.json lint.rules include/exclude differ from lint's top-level exclude paths?",
+    "options": [
+      "They are the same setting spelled two ways",
+      "rules settings select files, while top-level exclude selects rules",
+      "Both only affect deno fmt, not lint",
+      "rules include/exclude/tags select which rule diagnostics apply, while exclude paths skip whole files from linting"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rules settings pick diagnostics by tag/name, while top-level excludes skip whole files from the tool.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "What does excluding a rule tag such as 'recommended' in deno.json lint config achieve?",
+    "options": [
+      "It turns off the whole group of rules carrying that tag instead of listing each rule",
+      "It excludes every file from linting",
+      "It makes lint treat those rules as formatting rules",
+      "It deletes the rules from the Deno binary"
+    ],
+    "correctIndex": 0,
+    "explanation": "Excluding the recommended tag disables that entire group of rules at once instead of rule-by-rule.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "Why might `deno fmt` produce output that surprises someone expecting a fixed personal style?",
+    "options": [
+      "fmt randomises layout to discourage style debates",
+      "fmt applies Deno's canonical formatting choices (wrapping, quotes and spacing rules) consistently, not a configurable house style beyond its options",
+      "fmt delegates to the editor's settings, which vary per machine",
+      "fmt only formats files it has never seen before"
+    ],
+    "correctIndex": 1,
+    "explanation": "fmt enforces Deno's canonical layout choices, which can differ from any given team's manual style.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "What is the effect of lint exclude paths that overlap fmt exclude paths in deno.json?",
+    "options": [
+      "An overlap is a config error that fails both tools",
+      "Lint excludes automatically become fmt excludes even if listed separately",
+      "Each tool honours its own exclude list; overlapping entries simply skip the same files in both tools",
+      "Fmt excludes are ignored for files lint also excludes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Excludes are per-tool lists, so an overlap simply means both tools skip the same generated files.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "How are deno task commands executed with respect to the shell?",
+    "options": [
+      "Directly execve-style with no shell parsing of operators",
+      "Through Deno's own JavaScript evaluator, not a shell",
+      "Through the system shell (sh/cmd semantics), so shell operators such as && and pipes in the command work as written",
+      "Only the first word is run; the rest becomes arguments to it"
+    ],
+    "correctIndex": 2,
+    "explanation": "Task commands are shell lines, so operators like &&, pipes and redirects behave exactly as the shell dictates.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "When a deno task's command exits non-zero, what does `deno task` itself do?",
+    "options": [
+      "It retries the command once and then reports success",
+      "It exits 0 because task failures are only warnings",
+      "It rewrites the command to remove the failing step automatically",
+      "It propagates the failure: deno task exits non-zero and reports the task failed rather than pretending success"
+    ],
+    "correctIndex": 3,
+    "explanation": "Task exit status mirrors the underlying shell command so CI and scripts can rely on deno task's code.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "Can one deno task depend on another task?",
+    "options": [
+      "Yes: a task can declare dependencies on other tasks that run before its command",
+      "No: tasks are always flat single commands with no composition",
+      "Only via editing package.json scripts",
+      "Dependencies run after the dependent task completes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Task dependency declarations run named prerequisite tasks to completion before the dependent command starts.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "Do environment variables exported inside one deno task dependency leak into the next dependency or the main task command?",
+    "options": [
+      "Yes: all dependencies share one persistent shell session and its exports",
+      "No: each dependency/command runs as its own shell process, so exports do not persist between them",
+      "Only variables starting with DENO_ leak between task steps",
+      "Exports leak into the parent terminal after deno task finishes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Separate shell invocations per step mean state such as exported variables lasts only for that command.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "What extra fields can a deno task object form carry besides its command?",
+    "options": [
+      "Only a command string; object form accepts no other fields",
+      "A cron schedule for unattended runs",
+      "A description shown in task listings and a dependencies list of prerequisite tasks",
+      "A list of files to delete before running"
+    ],
+    "correctIndex": 2,
+    "explanation": "Object tasks ({ command, description, dependencies }) enrich plain string tasks with docs and prerequisites.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "When deno.json tasks and package.json scripts define the same task name, which wins for `deno task`?",
+    "options": [
+      "The package.json script always wins over deno.json",
+      "deno task errors on the ambiguity and runs neither",
+      "Both run, deno.json first and then package.json",
+      "The deno.json task takes precedence; the same-named package.json script is shadowed"
+    ],
+    "correctIndex": 3,
+    "explanation": "deno.json is the Deno-first config source, so its task definition shadows a package.json script of the same name.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "How can one deno task depend on another task in deno.json task-object form?",
+    "options": [
+      "By listing it in the task's dependencies array; dependencies complete before the task's own command runs",
+      "By prefixing the command with the other task's name in brackets",
+      "Tasks cannot depend; you must duplicate the command",
+      "By naming the task file after the dependency"
+    ],
+    "correctIndex": 0,
+    "explanation": "A dependencies array on a task object names tasks executed in order before its own command.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "When a deno task declares dependencies, in what order do they run relative to the task's command?",
+    "options": [
+      "The task command runs first, then dependencies clean up after it",
+      "Dependencies run first (in declared order), then the task's own command",
+      "All dependencies and the command run concurrently",
+      "Dependencies run only if the command fails"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dependencies are prerequisites, hence they complete first and the task's command runs afterwards.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "How are extra arguments after the task name passed when running deno task?",
+    "options": [
+      "They are discarded unless the task opts in",
+      "They become new task names to run afterwards",
+      "They are appended to the task's command (after its configured command line), reaching the program as its arguments",
+      "They are passed as environment variables instead"
+    ],
+    "correctIndex": 2,
+    "explanation": "Trailing arguments are appended to the configured command line and arrive as the program's own args.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "Where do deno tasks get their working directory?",
+    "options": [
+      "Always the workspace root, regardless of invocation folder",
+      "Always the folder containing deno.json, even in nested members",
+      "The user's home directory",
+      "The directory from which deno task was invoked (project root discovery does not silently cd for the command)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Task commands inherit the caller's cwd because the runner simply spawns them there.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "What does the `name` option in `new Worker(url, { name: 'parser' })` do?",
+    "options": [
+      "It registers the worker as a deno task named 'parser'",
+      "It names the file the worker is allowed to read",
+      "It sets the main thread's title bar text",
+      "It sets the worker's self.name inside the worker script to that label"
+    ],
+    "correctIndex": 3,
+    "explanation": "The name option is a debugging/identity label exposed to the worker as self.name.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "How can main create a private message channel to a worker using MessageChannel?",
+    "options": [
+      "Create a MessageChannel, postMessage one port to the worker with transfer, then both sides use their port ends",
+      "Workers cannot receive ports; only whole-worker postMessage exists",
+      "MessageChannel only works between two browser tabs, never workers",
+      "The channel is created by calling postMessage with the string 'channel'"
+    ],
+    "correctIndex": 0,
+    "explanation": "Transferring a MessagePort lets main and worker talk over that dedicated port instead of the worker's default one.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "Does a worker share evaluated module instances (top-level state) with the main thread for the same imported URL?",
+    "options": [
+      "Yes: module singletons are shared process-wide across all threads",
+      "No: the worker evaluates its own copy of imported modules, so top-level state is independent per thread",
+      "Only for https modules, not local file modules",
+      "Only if both use type: 'module' explicitly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each thread has its own module graph evaluation, which is why counters in workers do not affect main's copies.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "What globals does a Deno worker's global scope expose for messaging and lifecycle?",
+    "options": [
+      "The full DOM window including document and location.reload",
+      "Only fetch, with no messaging globals at all",
+      "Worker-scope APIs on self such as postMessage, onmessage, close and name, rather than window/document",
+      "A Deno global identical to main including Deno.args of the parent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Workers run in DedicatedWorkerGlobalScope, which provides messaging/lifecycle hooks but no DOM window.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "Which capability is absent inside a Deno web worker compared with browser pages?",
+    "options": [
+      "Timers and fetch are unavailable inside workers",
+      "Workers cannot use TextEncoder or crypto",
+      "Workers cannot import modules from URLs",
+      "DOM APIs such as document/window manipulation are unavailable in the worker global scope"
+    ],
+    "correctIndex": 3,
+    "explanation": "Worker scope trades DOM access for thread isolation; UI work stays on the main thread.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "How is a worker script usually referenced portably in Deno?",
+    "options": [
+      "With a URL built from import.meta.url, e.g. new Worker(new URL('./w.ts', import.meta.url).href, { type: 'module' })",
+      "By bare filename resolved against the cwd always",
+      "Only by absolute OS paths",
+      "By deno.json task name"
+    ],
+    "correctIndex": 0,
+    "explanation": "Building the URL from import.meta.url anchors resolution to the importing module, not process cwd.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "What happens to messages already queued for a worker when main calls terminate()?",
+    "options": [
+      "They are delivered first, then the worker stops cleanly",
+      "Undelivered queued messages are lost because the worker is stopped abruptly and never processes them",
+      "They are replayed to a newly created worker with the same URL",
+      "Main receives an acknowledgement listing dropped messages automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "terminate() is immediate, so anything not yet handled in the worker simply never runs.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "What do SharedArrayBuffer and Atomics add beyond postMessage?",
+    "options": [
+      "Faster structured cloning of arbitrary objects",
+      "Automatic sharing of globals between threads",
+      "True shared memory for numeric buffers that threads can read/write synchronously with atomic operations",
+      "A replacement that makes postMessage unnecessary in all cases"
+    ],
+    "correctIndex": 2,
+    "explanation": "SharedArrayBuffer plus Atomics permit true shared numeric memory and synchronised access across threads.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "Can a Deno worker itself create another Worker?",
+    "options": [
+      "No, only the main thread may ever construct Workers",
+      "Only classic workers can nest; module workers cannot",
+      "Nested workers share the parent worker's global object directly",
+      "Yes, a worker can spawn a nested worker, subject to the permissions governing the nested script"
+    ],
+    "correctIndex": 3,
+    "explanation": "Worker construction is available in worker scope too, enabling worker trees when permissions allow the script.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "How can main hand a worker a direct MessagePort to bypass the worker's own onmessage?",
+    "options": [
+      "Post a MessageChannel port with transfer in an initial message; the worker then communicates over that port",
+      "By assigning worker.port = port on the Worker object",
+      "Ports can only be created inside the worker that uses them",
+      "By sharing the same BroadcastChannel name implicitly"
+    ],
+    "correctIndex": 0,
+    "explanation": "Transferred ports give two contexts a dedicated bidirectional channel independent of the worker's main message handler.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "What does Deno.env.get return for a variable that is set but empty?",
+    "options": [
+      "The empty string '', and Deno.env.has reports true for it",
+      "undefined, identical to a missing variable",
+      "It throws because empty values are treated as unset",
+      "The string 'undefined' as a sentinel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Set-but-empty is a present variable with value '', distinct from absence, which is why has() exists alongside get().",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "What does scoping --allow-env=PORT permit?",
+    "options": [
+      "Only printing PORT, never setting it",
+      "Reading/setting the named variable PORT (and querying it), rather than the whole environment",
+      "All variables whose names start with PORT",
+      "The variable only if it is also in a .env file"
+    ],
+    "correctIndex": 1,
+    "explanation": "A scoped grant names exactly which variables may be touched, leaving the rest denied.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "When a variable is already set in the real shell environment and also appears in a --env-file, which value wins in Deno?",
+    "options": [
+      "The env-file value always overrides the shell, because files load last",
+      "Deno merges them by concatenating shell value and file value",
+      "The real environment value already present is kept; the file does not overwrite existing variables",
+      "The variable is removed entirely on conflict"
+    ],
+    "correctIndex": 2,
+    "explanation": "dotenv-style loading fills gaps without clobbering variables the operator already exported.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "How does bare --allow-env differ from passing --env-file?",
+    "options": [
+      "--env-file alone grants permission, so --allow-env is unnecessary with it",
+      "Bare --allow-env loads a .env file from the cwd automatically",
+      "--env-file restricts access to only the variables in that file",
+      "Bare --allow-env grants access to the process's current environment; --env-file additionally loads file values into that environment"
+    ],
+    "correctIndex": 3,
+    "explanation": "Permission and loading are separate axes: flags permit reads, --env-file populates values to read.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "What does setting NODE_ENV=production do inside plain Deno itself?",
+    "options": [
+      "Nothing built-in: Deno does not special-case NODE_ENV, though applications/frameworks may read it themselves",
+      "It switches Deno into production mode and disables permissions prompts",
+      "It forces --allow-all for the process automatically",
+      "It makes deno run skip type checking"
+    ],
+    "correctIndex": 0,
+    "explanation": "NODE_ENV is an ecosystem convention Deno leaves to user code and frameworks rather than enforcing itself.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "Does a variable changed with Deno.env.set inside a Deno process affect the parent shell after exit?",
+    "options": [
+      "Yes: Deno.env.set writes back into the invoking terminal session permanently",
+      "No: the change is local to the Deno process (and children it spawns) and vanishes when it exits",
+      "It persists if the variable was originally exported by the shell",
+      "It is saved into deno.json tasks for the next run"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each process owns its environment copy, so child mutations never propagate upward to the shell.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "What does Deno.env.delete(name) do?",
+    "options": [
+      "It deletes the variable from every .env file in the project",
+      "It deletes the entry from deno.lock",
+      "It removes that variable from the current process environment under the env permission",
+      "It permanently unsets the variable in the parent shell too"
+    ],
+    "correctIndex": 2,
+    "explanation": "delete() mutates only the running process's environment view, like set() but removing the key.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "What type must the value passed to Deno.env.set be?",
+    "options": [
+      "Any value, automatically serialised with JSON.stringify",
+      "A number is required and converted to a string",
+      "Only values already present in the shell may be set",
+      "A string, matching how environment variables are represented to the process"
+    ],
+    "correctIndex": 3,
+    "explanation": "Environment entries are name/string pairs, so set() takes a string value and get() returns strings.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "How should secrets be supplied to a Deno program in production?",
+    "options": [
+      "Through the real environment (CI/host secrets, --env-file locally) read via Deno.env — never hard-coded in source",
+      "Hard-coded in deno.json tasks where hashing protects them",
+      "Committed in a .env file in the repo",
+      "Printed to logs so operators can rotate them"
+    ],
+    "correctIndex": 0,
+    "explanation": "Secrets belong in the operator-controlled environment, never committed into source or config files.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "What does Deno.env.set do about a variable already exported by the shell?",
+    "options": [
+      "It throws because exported variables are immutable",
+      "It overrides the value within the Deno process (subject to env permission), without editing the parent shell",
+      "It writes back to the parent shell automatically",
+      "It is ignored if the shell already set the name"
+    ],
+    "correctIndex": 1,
+    "explanation": "set() overrides the inherited value inside the Deno process without touching the parent shell.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "What does deno.json compilerOptions `jsx` control for .tsx/.jsx files under Deno?",
+    "options": [
+      "Whether .tsx files are run at all by Deno",
+      "How JSX is transformed (for example classic React.createElement versus automatic runtime), as part of Deno's TS pipeline",
+      "Only the syntax highlighting colours in editors",
+      "Enabling JSX exclusively in browsers, never in Deno"
+    ],
+    "correctIndex": 1,
+    "explanation": "jsx compiler options steer Deno's built-in transpiler for JSX-bearing modules it runs and checks.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "What specifically changes if deno.json sets compilerOptions.strict to false?",
+    "options": [
+      "Only the `strict` keyword in source code stops working",
+      "Deno run stops type-checking entirely in all modes",
+      "Strict family checks such as strictNullChecks are turned off, so null/undefined become more freely assignable",
+      "Lint recommended rules are disabled as a side effect"
+    ],
+    "correctIndex": 2,
+    "explanation": "strict is a bundle of checker flags; disabling it loosens null and related checks without removing checking.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "How does Deno find types exported via an npm package's package.json `types` condition?",
+    "options": [
+      "By ignoring types conditions and always treating npm packages as any",
+      "By downloading matching @types from a registry automatically",
+      "Only when the package is imported with a .d.ts extension appended",
+      "Through normal package specifier resolution where the package's exports/types metadata points at declarations Deno loads for checking"
+    ],
+    "correctIndex": 3,
+    "explanation": "Package metadata (exports/types) is part of npm resolution in Deno's compat layer, not a separate install step.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "What runtime value does a TypeScript enum have in Deno after transpilation?",
+    "options": [
+      "A real object mapping names and values (including reverse mappings for numeric enums) in the emitted JavaScript",
+      "Purely a compile-time label erased to nothing at runtime",
+      "A string union type with no runtime object",
+      "Only its member names as an array"
+    ],
+    "correctIndex": 0,
+    "explanation": "Non-erasable TS features like enums emit runtime code, which Deno's transpiler produces when running.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "Where does Deno cache transpiled module output for TypeScript files?",
+    "options": [
+      "In a dist/ folder created next to every main.ts automatically",
+      "In its cache directory (under DENO_DIR), keyed to the source, rather than beside the .ts files",
+      "Only in memory, never persisted between runs",
+      "Inside deno.lock as base64 JavaScript blobs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Transpiled output lives in the shared cache, keeping project folders free of generated .js siblings.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "How does Deno treat an existing tsconfig.json in a Deno-first project?",
+    "options": [
+      "tsconfig.json always overrides deno.json completely",
+      "Deno refuses to run in folders containing tsconfig.json",
+      "deno.json compilerOptions is the primary configuration; an existing tsconfig may be tolerated/used in compat contexts but is not the Deno-first source of truth",
+      "tsconfig.json is rewritten into deno.json automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "deno.json compilerOptions is Deno-first configuration; tsconfig.json is not the primary source here.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "What is the practical trade-off of running with --no-check?",
+    "options": [
+      "You gain stricter runtime checks in exchange for checking",
+      "Type errors become runtime exceptions with fuller stack traces automatically",
+      "The program only runs if every type is any",
+      "You skip pre-run type errors for faster startup, accepting that mistyped code executes unchecked"
+    ],
+    "correctIndex": 3,
+    "explanation": "--no-check trades Deno's default fail-fast type safety for start-up speed when types are checked elsewhere.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "What type does a const assertion (as const) give a literal object?",
+    "options": [
+      "A deeply readonly type with literal values, instead of widened mutable property types",
+      "The same mutable type with a comment noting const-ness",
+      "A string union of the object's keys",
+      "undefined at the type level, forcing any"
+    ],
+    "correctIndex": 0,
+    "explanation": "const assertions produce readonly literal types instead of widened mutable property types.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "What is the practical difference between type-only imports and regular imports in Deno?",
+    "options": [
+      "Type-only imports load faster because they fetch .d.ts over the network at runtime",
+      "import type is erased at runtime (no module load for the types), while a regular import loads the module",
+      "Regular imports of types are an error in Deno",
+      "There is no difference; both load the module"
+    ],
+    "correctIndex": 1,
+    "explanation": "Type-only imports vanish at runtime, while value imports actually load their modules.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "What does setting compilerOptions.allowJs do in a Deno project?",
+    "options": [
+      "It permits JavaScript files to be executed without any permissions",
+      "It converts all .js files to .ts source permanently",
+      "It lets the checker include JavaScript files in type checking under project settings instead of ignoring their types",
+      "It disables lint rules for JavaScript files"
+    ],
+    "correctIndex": 2,
+    "explanation": "allowJs widens the checker's view to JS sources in the project graph, rather than changing runtime permissions.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "What kinds of packages can be published to JSR?",
+    "options": [
+      "Any npm package mirrored byte-for-byte, binaries included",
+      "Only packages that compile to a single JavaScript bundle first",
+      "Open source TypeScript/JavaScript packages distributed as source with types, not binary-only or private packages",
+      "Private company packages visible only to an organization by default"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSR's model is public source packages with first-class types, which shapes what publish accepts and serves.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "What must exist before you can publish @yourscope/pkg to JSR?",
+    "options": [
+      "Only a local folder named yourscope in the project",
+      "An npm organization with the same name verified",
+      "A deno task named publish in deno.json",
+      "A JSR scope named yourscope that you own (created/claimed on JSR), under which the package lives"
+    ],
+    "correctIndex": 3,
+    "explanation": "Scoped names are namespaced by owned scopes on the registry, so the scope has to exist and be yours first.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "Can a JSR package be published as private (visible only to your team)?",
+    "options": [
+      "No, JSR packages are public; there is no private-package visibility mode on JSR",
+      "Yes, with visibility: 'private' in deno.json publish config",
+      "Yes, scopes with a paid plan become private automatically",
+      "Private packages are the default and publishing makes them public"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSR is a public registry, so treat everything published there as open source.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "What publish-related metadata besides name/version/exports does deno.json support for JSR packages?",
+    "options": [
+      "A private npm-style publishConfig registry URL",
+      "Fields such as a license (SPDX identifier) describing the package's open-source terms for the registry page",
+      "A bin field mapping CLI commands, required for all packages",
+      "Only tasks; no other metadata fields exist"
+    ],
+    "correctIndex": 1,
+    "explanation": "Beyond identity and entry points, license metadata informs consumers about reuse terms on the package page.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "What role does the package README play in `deno publish` / the JSR page?",
+    "options": [
+      "It is uploaded as an executable script consumers run on import",
+      "Publish fails unless README contains a task list",
+      "The root README.md becomes the package landing/documentation text shown for the package on JSR",
+      "It replaces the exports field documentation entirely"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSR renders the repo README as the package front page, separate from per-symbol JSDoc docs.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "Which dependency specifier kinds may a published JSR package use for its dependencies?",
+    "options": [
+      "Any https: URL, which JSR rewrites to registry packages at publish",
+      "Only relative file paths inside the repo",
+      "Only other packages from the same scope",
+      "Registry specifiers such as jsr: and npm:, which publish validates, rather than loose https: URLs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Publishable packages must depend through registries (jsr:/npm:) so consumers can resolve a reproducible graph.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "Can a published JSR version be unpublished and its version number reused for a corrected release?",
+    "options": [
+      "No: published versions are immutable on JSR, so a fix needs a new version number",
+      "Yes, yanking a version frees its number for reuse immediately",
+      "Reuse is allowed within 24 hours of publishing only",
+      "Version reuse is allowed if the package has no downloads yet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Immutable versions protect consumers' lockfiles, which is why corrections ship as new releases.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "Why does JSR documentation for a package emphasise JSDoc comments on exported symbols?",
+    "options": [
+      "Because deno publish strips JSDoc unless it appears on exports",
+      "JSR renders docs from those comments, so examples and explanations become the published API documentation",
+      "JSDoc is executed as tests by JSR's servers at install time",
+      "Only the first exported symbol's comment is used"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rendered docs come from JSDoc on exports, so those comments become the package's documentation.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "What is a JSR package's 'slow types' problem at publish time?",
+    "options": [
+      "Packages whose files are large and download slowly",
+      "Dependencies that resolve slowly on a cold cache",
+      "Exports whose inferred types are complex/unwieldy (not explicitly annotatable) — publish warns/errors because consumers would get poor, slow-to-check types",
+      "Packages missing a README, slowing discovery"
+    ],
+    "correctIndex": 2,
+    "explanation": "Slow types are exports whose inferred types consumers cannot easily name or check, so publish gates on them.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "Can a deno.json exports entry use conditional exports such as types/default?",
+    "options": [
+      "No, exports values must always be a single plain string path",
+      "Conditional exports are only for npm packages, never JSR",
+      "Export conditions become deno task names at publish time",
+      "Yes, an export can map conditions (for example a types entry for declarations and a default runtime entry) validated at publish"
+    ],
+    "correctIndex": 3,
+    "explanation": "Conditional export objects let one subpath point types and runtime consumers at their respective files.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "Which loopback endpoint does Deno print for DevTools after --inspect?",
+    "options": [
+      "A Unix socket path under /tmp that Chrome cannot use",
+      "Only a distro-specific port stored in deno.json",
+      "No endpoint; DevTools must scan the network for Deno processes",
+      "An inspector URL on 127.0.0.1 (default port 9229) with a websocket path DevTools connects to"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chrome DevTools attaches over that loopback websocket endpoint, which is why the startup banner prints it.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "What does the --inspect-wait flag change compared with --inspect?",
+    "options": [
+      "Deno waits for a debugger to attach before executing user code, instead of running on and attaching late",
+      "It only waits when breakpoints are set in the file",
+      "It disables the inspector until the first request arrives",
+      "It is a coverage flag that delays reporting until tests finish"
+    ],
+    "correctIndex": 0,
+    "explanation": "inspect-wait holds execution at startup until DevTools connects, avoiding missed early breakpoints.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "Can you use conditional breakpoints/logpoints in Chrome DevTools while debugging Deno?",
+    "options": [
+      "No, the Deno inspector only supports unconditional breakpoints",
+      "Yes, DevTools breakpoint conditions and logpoints work against the Deno inspector session like any V8 target",
+      "Only in VS Code, never in Chrome DevTools",
+      "Conditional breakpoints require --inspect-brk to be enabled"
+    ],
+    "correctIndex": 1,
+    "explanation": "Once attached, the session is a standard V8 inspector target, so DevTools' breakpoint features apply.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "What should you change when the default inspector port 9229 is already in use?",
+    "options": [
+      "Kill every Node process on the machine, since Deno requires 9229 exclusively",
+      "Set the port in deno.json tasks permanently for all projects",
+      "Choose another loopback port with --inspect=127.0.0.1:<port> for this Deno process",
+      "Deno automatically falls back to port 80 for inspectors"
+    ],
+    "correctIndex": 2,
+    "explanation": "The inspector address is a per-run flag, so picking a free loopback port resolves the clash.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "What does console.trace() print in Deno?",
+    "options": [
+      "It pauses execution until a debugger attaches",
+      "It writes a coverage report for the current function",
+      "It prints only the current function name, never caller frames",
+      "A stack trace of the call site to stdout, without throwing or pausing execution"
+    ],
+    "correctIndex": 3,
+    "explanation": "console.trace is a lightweight way to capture where code ran while stdout logging is already flowing.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "What form does the DevTools websocket endpoint printed by --inspect take?",
+    "options": [
+      "ws://127.0.0.1:<port>/<session-id> pointing at that process's inspector target",
+      "https://deno.com/inspect/<random> hosted remotely by Deno",
+      "A file path to a FIFO Chrome reads breakpoints from",
+      "Only a numeric port with no protocol or session path"
+    ],
+    "correctIndex": 0,
+    "explanation": "DevTools connects through the ws:// loopback URL, whose session id identifies this process's target.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "Which coverage output option is aimed at CI services expecting Cobertura-style reports?",
+    "options": [
+      "--inspect with a cobertura target",
+      "deno coverage --cobertura (producing cobertura XML those services ingest)",
+      "deno bench --cobertura",
+      "Coverage only outputs lcov; Cobertura needs a third-party tool always"
+    ],
+    "correctIndex": 1,
+    "explanation": "--cobertura emits the XML format CI coverage services expect, alongside text and lcov options.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "How can cache location information from deno info help diagnose stale dependency behaviour?",
+    "options": [
+      "It deletes stale cache entries automatically when versions differ",
+      "It proves lockfile hashes match remote content without network access",
+      "It reveals the DENO_DIR cache path in effect, so you can verify which cached modules a run reuses or clear the right cache",
+      "It lists only global installs, never module cache locations"
+    ],
+    "correctIndex": 2,
+    "explanation": "Knowing the effective cache directory separates 'wrong cache/path config' from 'wrong specifier' when debugging resolution.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "How does an inspector breakpoint in a top-level await module behave?",
+    "options": [
+      "Breakpoints cannot be set in modules using top-level await",
+      "The inspector skips top-level code and only pauses in functions",
+      "Top-level await modules are debugged only via console.log",
+      "Execution pauses at the breakpoint including while evaluating top-level awaited code, inspectable in the DevTools session"
+    ],
+    "correctIndex": 3,
+    "explanation": "Inspector pauses also apply while top-level awaited module code evaluates, not only inside functions.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "What does the difference between --inspect and --inspect-brk lie in?",
+    "options": [
+      "--inspect pauses only when you open DevTools/breakpoint hits, while --inspect-brk pauses at startup before user code runs",
+      "--inspect-brk attaches to workers while --inspect cannot",
+      "--inspect requires --allow-all; --inspect-brk does not",
+      "They are identical flags kept for compatibility only"
+    ],
+    "correctIndex": 0,
+    "explanation": "--inspect-brk additionally pauses before the first line of user code, excluding later breakpoints in DevTools.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "How should shared browser/Deno code refer to the Deno global safely?",
+    "options": [
+      "Guard it (for example typeof Deno !== 'undefined') because browsers have no Deno global",
+      "Assume Deno always exists, since all JS runtimes define it",
+      "Import it from 'deno' like a normal module in browsers too",
+      "Define globalThis.Deno = {} unconditionally in shared code"
+    ],
+    "correctIndex": 0,
+    "explanation": "Isomorphic code must feature-detect Deno because only the Deno runtime provides that global.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "Which modern module feature do Deno modules support at the top level?",
+    "options": [
+      "Top-level return statements that exit the module early",
+      "Top-level await in modules, such as awaiting a read or fetch before later statements run",
+      "Synchronous import of remote modules with no promise involved",
+      "Class fields only in legacy (classic script) modules"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deno modules are evaluated with top-level await support, so graph loading awaits those expressions in order.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "What is the practical difference between throwing an uncaught error and calling Deno.exit(1) at a CLI top level?",
+    "options": [
+      "Throwing exits 0 because errors are caught by the runtime shell",
+      "Deno.exit(1) prints the same stack trace as an uncaught throw",
+      "A throw prints a stack trace and exits non-zero via the runtime, while exit(1) terminates immediately and silently at that point",
+      "Only Deno.exit can produce a non-zero exit code"
+    ],
+    "correctIndex": 2,
+    "explanation": "Both fail the process, but the uncaught throw carries diagnostics while exit is an abrupt deliberate stop.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "Which pending operation keeps a Deno process alive after top-level code finishes?",
+    "options": [
+      "Merely having declared variables that top-level code created",
+      "Commented-out code paths in the entry file",
+      "The mere presence of imported modules in the graph",
+      "Pending work such as a live timer, a listening server, or an in-flight operation registered with the event loop"
+    ],
+    "correctIndex": 3,
+    "explanation": "Natural exit waits for the event loop to drain; registered pending ops are what keep it non-empty.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "What does the bare --unstable flag enable in Deno 2?",
+    "options": [
+      "All unstable features at once, instead of picking individual --unstable-<feature> flags",
+      "Only the single next unstable API the program touches",
+      "Unstable features for one import only, then they expire",
+      "A warning mode that disables stable APIs until startup completes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bare --unstable is the blanket opt-in, while per-feature flags enable individual gated APIs.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "What does Deno.version / build info useful for?",
+    "options": [
+      "Only for printing a banner at startup",
+      "Reporting the exact runtime/TS/V8 versions, e.g. for diagnostics, feature checks and bug reports",
+      "Storing the project's semantic version",
+      "Enumerating installed npm packages"
+    ],
+    "correctIndex": 1,
+    "explanation": "Version details identify the exact runtime/compiler/engine trio for diagnostics and feature detection.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "What does Deno.Command.spawn() return that output() does not emphasise?",
+    "options": [
+      "Only an exit code, with no way to interact afterwards",
+      "A promise that resolves before the real process starts",
+      "A running child process handle with pid and status/output methods, for streaming or killing the child",
+      "A shell string the caller must execute manually"
+    ],
+    "correctIndex": 2,
+    "explanation": "spawn() exposes the live child (stdin/stdout/stderr, kill, status); output() is the buffer-everything convenience.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "What does Deno.ppid() return, and under which permission?",
+    "options": [
+      "The pid of the last spawned child process",
+      "A random session identifier chosen by Deno",
+      "Only available with --allow-all in every case",
+      "The parent process id, accessed as sys information under the sys permission"
+    ],
+    "correctIndex": 3,
+    "explanation": "ppid complements pid for process-tree diagnostics and is gated with the other sys queries.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "What is the main difference between Deno.serve defaults and manually calling Deno.listen plus serveHttp-style loops?",
+    "options": [
+      "Deno.serve gives a fetch-handler server with sensible defaults; manual listen loops own connection handling and HTTP parsing themselves",
+      "Manual loops are faster always, with no tradeoffs",
+      "Deno.serve cannot handle HTTP/2 while manual loops can",
+      "Deno.listen is deprecated and removed in Deno 2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deno.serve provides a ready fetch-handler server, while manual listening owns HTTP parsing and connections.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "What do import.meta.dirname and import.meta.filename provide in modern Deno modules?",
+    "options": [
+      "The working directory and entry script name of the whole process",
+      "The directory and file path of the current module derived from its URL, as a convenience over parsing import.meta.url",
+      "Only values available in CommonJS files, never ESM",
+      "Remote URLs rewritten to local cache paths of dependencies"
+    ],
+    "correctIndex": 1,
+    "explanation": "These convenience properties spare manual new URL(...) parsing when a module needs its own location as paths.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "Can `deno eval` take permission flags like `deno run` does?",
+    "options": [
+      "No: eval always runs with --allow-all regardless of flags",
+      "Yes: flags such as --allow-net placed before the expression apply to the evaluated code's permissions",
+      "Permission flags after the expression change the printed result type instead",
+      "Eval ignores permissions because it never performs I/O"
+    ],
+    "correctIndex": 1,
+    "explanation": "eval shares the run permission model, so the flags you pass govern what the snippet may do.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "Where do --check/--no-check style flags apply besides deno check?",
+    "options": [
+      "Only deno check accepts them; other subcommands error on --no-check",
+      "They only affect deno lint output verbosity",
+      "They also apply to commands that build module graphs such as deno run, deno test and deno cache",
+      "--no-check on run is illegal and always exits with an error"
+    ],
+    "correctIndex": 2,
+    "explanation": "Graph-building subcommands share the check toggle, letting each skip or force pre-run type checking.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "What does a frozen lockfile mode (such as --frozen where supported) guarantee in CI runs?",
+    "options": [
+      "Dependencies are downloaded faster because versions are ignored",
+      "The lockfile is deleted before running to force fresh resolution",
+      "All versions are upgraded to latest majors automatically",
+      "Resolution must succeed exactly against the existing deno.lock; if the lock would need changes the run fails instead of updating it"
+    ],
+    "correctIndex": 3,
+    "explanation": "Frozen mode turns lock drift into a loud CI failure instead of a silently rewritten lockfile.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "Can `deno eval` evaluate an expression using top-level await?",
+    "options": [
+      "Yes, await expressions can be evaluated directly, e.g. awaiting a resolved promise",
+      "Await is a syntax error in eval because it is not a module",
+      "Top-level await in eval requires wrapping code in an async function first",
+      "Awaited eval results are never printed by the CLI"
+    ],
+    "correctIndex": 0,
+    "explanation": "eval evaluates module-style code, so top-level await is available and its value is printed.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "What does `deno compile --target` select?",
+    "options": [
+      "Only the CPU speed used during compilation",
+      "The target platform triple (OS/arch) the standalone binary is built for, enabling cross-compilation targets",
+      "Which JavaScript target version (ES2020 etc.) to emit",
+      "The folder name for compiled output inside dist"
+    ],
+    "correctIndex": 1,
+    "explanation": "--target picks the executable's platform triple, separate from the script being compiled.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "Which shells does `deno completions` support generating scripts for?",
+    "options": [
+      "Only Windows PowerShell, with no POSIX shell support",
+      "Any shell name typed arbitrarily is accepted and generated",
+      "Common shells such as bash, zsh and fish, via a shell argument to the subcommand",
+      "Completions work only inside VS Code terminals"
+    ],
+    "correctIndex": 2,
+    "explanation": "The completions subcommand takes a shell name and prints that shell's completion script to install.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "What does `deno install --global -n <name> <script>` do?",
+    "options": [
+      "Adds a dependency to deno.json imports",
+      "Installs Deno itself globally via a package manager",
+      "Creates a global task in deno.json",
+      "Installs a script as a named executable available on PATH, runnable by that name"
+    ],
+    "correctIndex": 3,
+    "explanation": "install --global registers a script as a named executable callable from PATH by that name.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "What does `deno info <file-or-url>` scope its output to?",
+    "options": [
+      "The module graph and details for that specific entry, rather than the whole current project",
+      "Only global CLI configuration, ignoring the argument entirely",
+      "Just the lockfile hashes for that entry's dependencies",
+      "An error saying info never accepts arguments"
+    ],
+    "correctIndex": 0,
+    "explanation": "Passing an entry scopes info to that graph, which helps when diagnosing one module's resolution.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "Which command verifies types and the module graph without executing the program?",
+    "options": [
+      "deno cache --run",
+      "deno check, which type-checks entry files and their graphs and exits non-zero on errors",
+      "deno lint --types",
+      "deno info always type-checks fully"
+    ],
+    "correctIndex": 1,
+    "explanation": "deno check verifies types and graph resolution while executing no program code.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "What does `deno upgrade` do?",
+    "options": [
+      "Upgrades every dependency in deno.lock to latest",
+      "Migrates deno.json to package.json projects",
+      "Updates the installed Deno binary in place to the requested (or latest stable) version",
+      "Reinstalls node_modules from the lockfile"
+    ],
+    "correctIndex": 2,
+    "explanation": "deno upgrade replaces the installed binary in place with the chosen newer release.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "When a bare specifier exists in both the import map and package.json dependencies, which resolution wins in Deno?",
+    "options": [
+      "package.json always wins because npm compatibility outranks deno.json",
+      "Deno errors on the ambiguity until one entry is removed",
+      "The import map mapping takes precedence for that bare specifier during resolution",
+      "Both are downloaded and merged into one hybrid module"
+    ],
+    "correctIndex": 2,
+    "explanation": "Import maps are Deno-first specifier rewriting, so they shadow package.json for the same bare name.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "What does plain `deno add npm:express@4` write into a Deno project by default?",
+    "options": [
+      "A node_modules/express folder copied in by npm itself",
+      "A package.json engines field pinning Node 20",
+      "Only a deno task that imports express on demand",
+      "An import-map entry mapping a bare name to the npm: specifier (or code specifier), with resolution recorded in the lock"
+    ],
+    "correctIndex": 3,
+    "explanation": "deno add records specifier intent in Deno config (imports) rather than npm's install artefacts.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "What happens when deno.json imports is edited to a new major that the existing deno.lock pin does not satisfy?",
+    "options": [
+      "The next resolution updates the lock to a version inside the new range instead of silently using the old pin",
+      "Deno keeps the locked old major forever because locks always win",
+      "The run fails until deno.lock is deleted by hand in all cases",
+      "deno.json is rewritten back to the old major automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lock pins constrain resolution within declared ranges; changing the range legitimately re-resolves the pin.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "What is one practical benefit of committing a `deno vendor` output directory to git?",
+    "options": [
+      "Vendored code is minified and executes faster in browsers",
+      "Builds/runs in restricted or offline environments can use the committed dependency sources without fetching or a populated cache",
+      "It replaces deno.lock, which can then be deleted safely",
+      "Consumers of a JSR package download dependencies from your vendor folder"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vendoring makes dependency source part of the repo, trading repository size for reproducible offline runs.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "What survives deleting a project's folder: its cached dependencies in the shared DENO_DIR cache?",
+    "options": [
+      "No, caches are stored inside each project folder and deleted with it",
+      "Only lockfile entries survive, never module contents",
+      "Yes, the per-user cache persists independently of any one project folder until evicted or cleared",
+      "Cache survives only while deno.lock exists in the cwd"
+    ],
+    "correctIndex": 2,
+    "explanation": "The default cache is per-user storage shared across projects, which is why deleting a clone does not purge downloads.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "What happens on `deno cache --reload` (or --reload for a specifier)?",
+    "options": [
+      "The project is re-initialised from deno init templates",
+      "All tasks are re-run once",
+      "node_modules is deleted and recreated empty",
+      "Named/all remote modules are re-fetched, bypassing/refreshing cached copies (and updating lock integrity as needed)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reloading bypasses cached copies for the named specifiers and re-fetches their current content.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "What typically happens to lockfile entries for a dependency removed from deno.json imports?",
+    "options": [
+      "They become orphaned and are pruned when the lockfile is next updated by a resolution",
+      "They stay forever and continue to be downloaded on every run",
+      "The whole lockfile is deleted as a consequence",
+      "Removing imports rewrites the lock version field automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lock maintenance prunes entries no specifier reaches, keeping deno.lock in sync with the declared graph.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "What does `deno remove <package>` do to a Deno project's configuration?",
+    "options": [
+      "Deletes the cached package from DENO_DIR globally",
+      "Removes the package's entry from the import map/dependencies (and refreshes resolution), leaving code imports to fail until fixed",
+      "Uninstalls a global deno install binary",
+      "Rewrites deno.lock hashes for remaining packages"
+    ],
+    "correctIndex": 1,
+    "explanation": "remove deletes the package's config entry so imports of it then fail until code is updated.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "What do deno.lock integrity entries store for JSR and npm tarballs?",
+    "options": [
+      "Only the package's README hash for documentation checks",
+      "Passwords or tokens for registry authentication",
+      "Checksums of the fetched package contents used to verify downloads match what was locked",
+      "The compile timestamps of each dependency file"
+    ],
+    "correctIndex": 2,
+    "explanation": "Content checksums let Deno detect changed or tampered registry payloads against the locked record.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "How do semver range styles such as @^1, @~1.2 and @1 differ in what they allow?",
+    "options": [
+      "All three mean the exact same exact version with no updates allowed",
+      "@~ allows new majors while @^ forbids minor updates",
+      "Ranges only affect npm packages, never jsr: specifiers",
+      "@^1 allows compatible minor/patch updates within major 1, @~1.2 pins near the 1.2 line, and @1 tracks the latest 1.x like major-only pinning"
+    ],
+    "correctIndex": 3,
+    "explanation": "Caret, tilde and major-only ranges express different update policies Deno honours when resolving specifiers.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "Does a Deno workspace require a package.json at its root?",
+    "options": [
+      "Yes, members are discovered through package.json workspaces only",
+      "Only if a member itself uses npm dependencies",
+      "Root package.json replaces the workspace field in deno.json",
+      "No: a workspace can be Deno-only, coordinated by the root deno.json workspace declaration"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deno workspaces are declared in deno.json, so mixed or pure-Deno member sets share the same mechanism.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "How does Deno decide which folders a workspace.members glob actually includes?",
+    "options": [
+      "Folders matching the patterns that are workspace members (carrying member config), rather than arbitrary matched paths",
+      "Every file path the glob touches, including loose source files",
+      "Only folders already containing node_modules",
+      "Alphabetically the first folder per glob pattern"
+    ],
+    "correctIndex": 0,
+    "explanation": "Member matching operates on package folders with their own config, which is what makes a folder a member.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "What happens to a member's pre-existing private deno.lock when it joins a workspace with a root lockfile?",
+    "options": [
+      "Both lockfiles are consulted and must agree entry-by-entry",
+      "Workspace resolution uses the single root lockfile; the member's old private lock is no longer the operative one",
+      "The member keeps its lock and the root lock is ignored for it",
+      "Deno merges the two lockfiles into the member folder"
+    ],
+    "correctIndex": 1,
+    "explanation": "One shared root lock is the workspace invariant, superseding per-member locks from before the move.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "Can a workspace member import a sibling by relative path instead of its package name?",
+    "options": [
+      "No, cross-member relative imports are banned in workspaces",
+      "Relative imports between members automatically publish sibling source into the package",
+      "Locally yes by path, but publishing that member requires the sibling reference to be a proper package specifier",
+      "Path imports ignore the sibling's exports field at runtime and publish time alike"
+    ],
+    "correctIndex": 2,
+    "explanation": "Relative cross-member imports work in-repo, while published packages must reference siblings through registry resolution.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "Which configuration does a member inherit from the workspace root when it does not define its own?",
+    "options": [
+      "Nothing is inherited; members must duplicate every setting",
+      "Only the root's tasks, never imports or tool options",
+      "Inheritance flows upward from members to the root instead",
+      "Shared root settings such as imports, lint/fmt/compiler options apply unless the member overrides them"
+    ],
+    "correctIndex": 3,
+    "explanation": "Root-to-member inheritance supplies defaults that member config can override for its own subtree.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "When does a Deno workspace pay off versus a single package?",
+    "options": [
+      "When multiple packages share tooling, a lockfile and coordinated publishing/versions across sibling packages",
+      "Whenever a project has more than one source file",
+      "Only for projects deploying to Deno Deploy",
+      "Only when no package in the set is ever published"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shared resolution and config are the payoff; a lone package gains none of that coordination value.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "Must a workspace root deno.json itself be a publishable package with name and exports?",
+    "options": [
+      "Yes, every root must publish as a package or the workspace is invalid",
+      "No: a root can exist purely to declare members and shared config, without being a publishable package itself",
+      "Only roots with a single member need name/version",
+      "Roots need exports but never a name"
+    ],
+    "correctIndex": 1,
+    "explanation": "Virtual roots coordinate members without acting as packages, unlike member configs that describe publishable units.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "How does Deno find the workspace root when a command runs inside a deeply nested member file?",
+    "options": [
+      "It only checks the current working directory and fails in subfolders",
+      "It searches DENO_DIR for the most recent workspace",
+      "It walks upward from the file/command location to the config declaring the workspace members",
+      "Workspace discovery requires deno init to have registered absolute paths"
+    ],
+    "correctIndex": 2,
+    "explanation": "Upward config discovery is what lets commands run from member folders still resolve the shared workspace.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "What is the role of a workspace field listing explicit member paths instead of a glob?",
+    "options": [
+      "Explicit lists are only documentation; globs do the real matching",
+      "It disables lockfile sharing for listed members",
+      "Paths in the list are publish targets, not members",
+      "It enumerates exactly the intended members instead of pattern-matching folders, avoiding accidental inclusion"
+    ],
+    "correctIndex": 3,
+    "explanation": "Explicit member paths enumerate exactly the intended packages rather than pattern-matching folders.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "What does a workspace member's own exports field control when other members import it by package name?",
+    "options": [
+      "Which entry points/subpaths are exposed to importers (including siblings), instead of arbitrary file access",
+      "Whether the member appears in deno task lists",
+      "Only npm publishing, with local imports bypassing it",
+      "The member's version number"
+    ],
+    "correctIndex": 0,
+    "explanation": "A member's exports declare which entry points and subpaths importers (siblings included) may load.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "practical",
+    "question": "```ts\nawait Deno.readTextFile('./config.json');\nconsole.log('read');\n```\nRun as `deno run --allow-write=./config.json main.ts`, what happens?",
+    "options": [
+      "It prints 'read' because write access implies read access to the same path",
+      "It prints 'read' because the file was already used as the entry point",
+      "It throws PermissionDenied: a write grant does not include reading, and read is a separate permission",
+      "It prompts to upgrade the write grant into a read grant"
+    ],
+    "correctIndex": 2,
+    "explanation": "The grant named a write path only; reading is a separate permission, so the read is denied before any file access.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.args);\n```\nRun as `deno run main.ts --allow-read`, what prints?",
+    "options": [
+      "`[]` because Deno consumes it as a flag wherever it appears",
+      "An error saying flags must precede the script name",
+      "`[ 'main.ts' ]`",
+      "`[ '--allow-read' ]` — after the script name it is an ordinary program argument, not a flag"
+    ],
+    "correctIndex": 3,
+    "explanation": "Position decides meaning: after main.ts the token is just Deno.args[0], never a retroactive permission flag.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "practical",
+    "question": "```ts\nconst cmd = new Deno.Command('curl', { args: ['-s', 'https://example.com'] });\nawait cmd.output();\n```\nRun with only `--allow-run=echo`, what is the outcome?",
+    "options": [
+      "PermissionDenied when spawning curl, because the grant names echo and not curl",
+      "It runs curl because any subprocess is allowed once --allow-run is present in any form",
+      "It runs curl but blocks its network access afterwards",
+      "It falls back to running echo instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "Spawn permission is matched against the actual executable name, and curl is not the granted echo command.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "practical",
+    "question": "```ts\ntry {\n  const lib = Deno.dlopen('./native.so', {});\n  console.log('loaded');\n} catch (e) { console.log(e.name); }\n```\nRun without --allow-ffi (native.so present), what prints?",
+    "options": [
+      "'loaded' because dlopen only needs --allow-read",
+      "PermissionDenied — dynamically loading native code is gated by --allow-ffi",
+      "A TypeError about the empty symbol table only",
+      "'loaded' after Deno prompts on the terminal"
+    ],
+    "correctIndex": 1,
+    "explanation": "dlopen loads native code, which is exactly what --allow-ffi controls; a missing flag fails it by name.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "practical",
+    "question": "```ts\nconst state = await Deno.permissions.query({ name: 'env' });\nconsole.log(state.state);\n```\nRun interactively with no env flag and no prior request, what state is reported?",
+    "options": [
+      "'granted', because env reads are always allowed",
+      "'denied', because unflagged permissions are permanently denied",
+      "'prompt', meaning it is neither granted nor denied and would be asked about at runtime",
+      "'granted' unless --deny-env was passed"
+    ],
+    "correctIndex": 2,
+    "explanation": "With neither grant nor denial recorded, query reports the undecided 'prompt' state rather than inventing a decision.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.hostname());\n```\nRun with `--allow-sys=hostname`, what happens?",
+    "options": [
+      "PermissionDenied, because --allow-sys must be bare to work at all",
+      "It prints the uid instead of the hostname",
+      "It prints an empty string because scoping hides the value",
+      "It prints the machine hostname, because sys access is scoped to exactly that query"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sys permission can be narrowed to hostname queries, and this call needs precisely that scoped kind.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "practical",
+    "question": "```ts\nconst res = await fetch('http://api.example.com/data');\nconsole.log(res.status);\n```\nRun with `--allow-net=api.example.com:443`, what happens?",
+    "options": [
+      "PermissionDenied: the grant covers port 443 (the https default) but this request targets port 80",
+      "Status 200, because a host grant covers every port",
+      "Status 200, because ports only matter for listening servers",
+      "A redirect to port 443 is performed automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Host-plus-port scoping pins the grant to port 443 traffic, so the default HTTP port 80 is outside it.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "practical",
+    "question": "```ts\nawait Deno.permissions.request({ name: 'read', path: './a.txt' });\nawait Deno.permissions.revoke({ name: 'read', path: './a.txt' });\nconsole.log((await Deno.permissions.query({ name: 'read', path: './a.txt' })).state);\n```\nIn a terminal where the user confirms the request, what prints last?",
+    "options": [
+      "'granted' — revoke only affects the next process",
+      "'denied' — revoke() withdraws a previously granted permission at runtime",
+      "'prompt' — revoke forgets the grant so it can be asked again",
+      "It throws because granted permissions cannot be revoked"
+    ],
+    "correctIndex": 1,
+    "explanation": "revoke() removes a granted permission for the rest of the process, after which queries report denied.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "practical",
+    "question": "```ts\nconst r = await fetch('https://sub.example.com/x');\nconsole.log(r.status);\n```\nRun with `--allow-net=*.example.com` on a healthy network, what happens for the subdomain?",
+    "options": [
+      "PermissionDenied, because wildcards are not supported in host scoping",
+      "PermissionDenied, because subdomains need a separate exact grant for the apex only",
+      "The request is allowed (subject to the server replying), because the wildcard host pattern matches sub.example.com",
+      "It is redirected to example.com first"
+    ],
+    "correctIndex": 2,
+    "explanation": "Wildcard host patterns match subdomains, so sub.example.com falls inside *.example.com when the network allows it.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "practical",
+    "question": "```ts\nawait Deno.writeTextFile('./only-write.txt', 'data');\ntry { console.log(await Deno.readTextFile('./only-write.txt')); } catch (e) { console.log(e.name); }\n```\nRun with `--allow-write=./only-write.txt` only, what prints?",
+    "options": [
+      "'data' — a successful write implies reads of that path",
+      "PermissionDenied from the write itself, before any content lands",
+      "An empty string, because the read is silently filtered",
+      "PermissionDenied — writing succeeded, but reading the file back needs --allow-read"
+    ],
+    "correctIndex": 3,
+    "explanation": "A completed write does not widen into read access to the same path; each capability is checked on its own.",
+    "docUrl": "https://docs.deno.com/runtime/reference/permissions/",
+    "topics": [
+      "permissions"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "practical",
+    "question": "```ts\nimport { greet } from './greet';\n```\nOnly greet.ts exists on disk and there is no import-map remapping. What happens?",
+    "options": [
+      "It loads greet.ts by trying known extensions automatically",
+      "It loads greet.js if present, else greet.ts",
+      "It searches node_modules for a 'greet' package",
+      "Module resolution fails because './greet' does not name the file greet.ts in Deno's URL-based resolution"
+    ],
+    "correctIndex": 3,
+    "explanation": "'./greet' names a non-existent URL because greet.ts is the real file and no mapping bridges the two.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "practical",
+    "question": "```ts\nconst mod = await import('./lazy.ts');\nconsole.log('loaded', typeof mod);\n```\nmain.ts imports nothing else. When is lazy.ts fetched and evaluated?",
+    "options": [
+      "At the await expression, after the preceding code has run — dynamic import defers loading until executed",
+      "During initial module-graph building, before any top-level code runs",
+      "Only when `mod` is first used in a property access",
+      "Never, unless lazy.ts is also the entry point"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dynamic import loads when that expression executes, which is what makes lazy loading lazy.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "practical",
+    "question": "```ts\nimport * as m from './m.ts';\nconsole.log('y' in m);\n```\nwhere m.ts is `export const x = 1; const y = 2;`. What prints?",
+    "options": [
+      "true — all top-level declarations appear on the namespace",
+      "false — y was never exported, so it is not a property of the module namespace",
+      "true, but its value is undefined",
+      "It throws a SyntaxError at import time"
+    ],
+    "correctIndex": 1,
+    "explanation": "Module namespaces expose only exported bindings, so private declarations such as y are absent from m.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "practical",
+    "question": "```ts\nimport data from './cfg.json' with { type: 'json' };\nconsole.log(data.port);\n```\nwhere cfg.json is `{\"port\": 9000}` and the run has --allow-read. What prints?",
+    "options": [
+      "'9000' as a string including the quotes",
+      "undefined, because JSON imports are not readable at runtime",
+      "9000",
+      "An error demanding a --allow-json flag"
+    ],
+    "correctIndex": 2,
+    "explanation": "The JSON type attribute enables JSON module loading, and data.port reads the parsed number 9000.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "practical",
+    "question": "```ts\nconsole.log(import.meta.resolve('./sibling.ts'));\n```\ninside /app/src/main.ts. What kind of value prints?",
+    "options": [
+      "The text contents of sibling.ts",
+      "undefined until the module is imported",
+      "A relative './sibling.ts' unchanged",
+      "An absolute resolved specifier (a file: URL for /app/src/sibling.ts) — a string, not module contents"
+    ],
+    "correctIndex": 3,
+    "explanation": "import.meta.resolve returns the absolute resolved specifier string without fetching or evaluating the module.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "practical",
+    "question": "```ts\nimport './side-effect.ts';\nimport { value } from './side-effect.ts';\nconsole.log(value);\n```\nside-effect.ts logs 'evaluated' at top level and exports value = 7. How many times does 'evaluated' print?",
+    "options": [
+      "Once — both statements resolve to the same module instance",
+      "Twice, once per import statement",
+      "Zero, because the bare side-effect import is hoisted away",
+      "Once per importing file in the graph"
+    ],
+    "correctIndex": 0,
+    "explanation": "Both statements resolve to one URL and therefore one instance, so its top-level log runs exactly once.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "practical",
+    "question": "```ts\nconst name = './' + 'dyn' + '.ts';\nconst m = await import(name);\nconsole.log(typeof m);\n```\nwith dyn.ts present. What happens?",
+    "options": [
+      "It throws because dynamic imports need a string literal",
+      "It resolves the computed specifier at runtime and loads dyn.ts like any dynamic import",
+      "It loads './dyn.ts' only if it was statically imported elsewhere",
+      "It treats the expression as a bare specifier"
+    ],
+    "correctIndex": 1,
+    "explanation": "The specifier is computed at runtime and then resolved like any other, loading dyn.ts on that await.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "practical",
+    "question": "```ts\nimport { inc, get } from './counter.ts';\ninc();\nimport { get as get2 } from './counter.ts';\nconsole.log(get() === get2());\n```\nWhat prints?",
+    "options": [
+      "false — each import statement gets its own copy of the state",
+      "It throws a duplicate export error",
+      "true — both imports share the same counter module state",
+      "false — the second import is ignored entirely"
+    ],
+    "correctIndex": 2,
+    "explanation": "Repeated imports of one URL share one module instance, so get() and get2() read the same counter closure.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "practical",
+    "question": "```ts\nconst url = new URL('../shared/util.ts', import.meta.url);\nconsole.log(url.protocol);\n```\nWhat prints?",
+    "options": [
+      "'./' — the relative prefix is preserved",
+      "'deno:' — local modules get a deno: scheme",
+      "An empty string because URL needs an http base",
+      "'file:' — relative resolution against import.meta.url yields an absolute file URL"
+    ],
+    "correctIndex": 3,
+    "explanation": "URL resolution against import.meta.url produces a file: protocol, as local module URLs are file URLs.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "practical",
+    "question": "```ts\n// a.ts\nimport './b.ts';\nconsole.log('a');\n// b.ts\nimport './a.ts';\nconsole.log('b');\n```\nEntry imports a.ts first. What is the console order?",
+    "options": [
+      "'b' then 'a' — b evaluates after its (already-loading) dependency on a is skipped, then a finishes",
+      "'a' then 'b'",
+      "It throws a circular-dependency error before either prints",
+      "'a', 'b', 'a', 'b' repeating"
+    ],
+    "correctIndex": 0,
+    "explanation": "Depth-first evaluation runs linked dependencies first; b finishes while a is still loading, then a logs.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "modules-and-imports"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "practical",
+    "question": "```json\n{ \"imports\": { \"@std/assert\": \"jsr:@std/assert@1\", \"react\": \"npm:react@18\" } }\n```\nWhat does this deno.json fragment set up?",
+    "options": [
+      "A specifier-to-target mapping Deno uses for those bare names, without installing anything yet",
+      "An installed node_modules tree for assert and react",
+      "Two tasks named '@std/assert' and 'react'",
+      "Version pins written into deno.lock immediately"
+    ],
+    "correctIndex": 0,
+    "explanation": "The fragment only declares how bare names map; packages are fetched when code actually imports them.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "practical",
+    "question": "```json\n{ \"compilerOptions\": { \"strict\": true, \"strictt\": true } }\n```\nWhat happens on `deno check`?",
+    "options": [
+      "It is ignored silently and strict checking proceeds",
+      "Deno warns/errors about the unknown 'strictt' key rather than silently enabling a misspelled option",
+      "Type checking is disabled because one key is unknown",
+      "deno.json is auto-corrected on disk"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unknown compilerOption keys are surfaced precisely so a typo cannot silently disable intended strictness.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "practical",
+    "question": "```json\n{ \"unstable\": [\"kv\"] }\n```\nand code calls `await Deno.openKv()` under plain `deno run main.ts`. What happens?",
+    "options": [
+      "It throws, because unstable features always require a CLI flag",
+      "It throws a type error because kv needs @types/kv",
+      "It works: the config enables the kv unstable feature for this run",
+      "It runs but Deno.openKv returns undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Listing kv under unstable in config has the same effect as its CLI flag: the feature is enabled for the run.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "practical",
+    "question": "```json\n{ \"lock\": false }\n```\nat a workspace root, then a member runs `deno cache`. What happens to deno.lock?",
+    "options": [
+      "A lockfile is created anyway in the member folder",
+      "deno cache refuses to run without a lockfile",
+      "The root deno.json gains full pinned versions",
+      "No lockfile is written/updated at the root; locking is disabled for the workspace"
+    ],
+    "correctIndex": 3,
+    "explanation": "lock:false at the root turns locking off for the workspace, so cache operations write no root lockfile.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "practical",
+    "question": "```json\n{ \"fmt\": { \"lineWidth\": 100, \"exclude\": [\"gen/**\"] }, \"lint\": { \"exclude\": [\"gen/**\"] } }\n```\n`deno fmt` and `deno lint` run over gen/out.ts containing a style error. What happens?",
+    "options": [
+      "Both tools skip the generated file because it is excluded in each tool's own config",
+      "fmt skips it but lint still reports, since excludes only apply to fmt",
+      "Both rewrite/report the file, because excludes need a CLI flag",
+      "Both fail with a config error because the globs overlap"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each tool consults its own exclude list, and gen/** is excluded from both, so neither tool touches the file.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "practical",
+    "question": "```json\n{ \"nodeModulesDir\": \"auto\" }\n```\nWhat changes once a file imports an npm: package and Deno runs?",
+    "options": [
+      "Deno switches its entire cache into node_modules and deletes ~/.cache/deno",
+      "Deno materialises a node_modules directory for dependencies that need real files on disk (auto creation)",
+      "package.json is generated with all dependencies listed",
+      "npm: imports stop working"
+    ],
+    "correctIndex": 1,
+    "explanation": "auto materialisation creates node_modules entries for packages that need real on-disk files, on demand.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "practical",
+    "question": "```bash\ndeno fmt ./src\n```\nwhere ./src/a.ts lives under a folder whose deno.json sets fmt lineWidth 100, while the shell's folder deno.json sets 80. Which width applies to a.ts?",
+    "options": [
+      "80 — the shell's current-directory config always wins",
+      "Neither; formatting refuses files outside the cwd config",
+      "100 — the nearest config to the file governs it",
+      "Both widths are applied in two passes"
+    ],
+    "correctIndex": 2,
+    "explanation": "The config nearest the file wins because Deno resolves configuration per file location, not per shell directory.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"build\": \"deno check .\" } }\n```\n`deno task build` is run from a subfolder that has its own deno.json with no tasks. What happens?",
+    "options": [
+      "It runs the subfolder's (absent) build task and errors unknown-task",
+      "It executes 'deno check .' from a built-in default",
+      "It prompts to create tasks in the subfolder config",
+      "Deno discovers the parent project's config/tasks (or reports none found in that member), depending on workspace layout — it does not invent tasks from the subfolder's empty config"
+    ],
+    "correctIndex": 3,
+    "explanation": "Discovery walks upward from the subfolder, so parent project configuration is found rather than an empty local one.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "practical",
+    "question": "```json\n{ \"imports\": { \"#/\": \"./src/\" } }\n```\nand code does `import { x } from '#/util.ts'`. What loads?",
+    "options": [
+      "./src/util.ts via the prefix mapping in the import map",
+      "A package named '#/' from the registry",
+      "An error, because imports keys cannot end in '/'",
+      "It loads ./util.ts relative to the importer"
+    ],
+    "correctIndex": 0,
+    "explanation": "A trailing-slash key is a prefix mapping, so '#/' is replaced by './src/' yielding ./src/util.ts.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "practical",
+    "question": "```bash\nrm deno.lock\ndeno run main.ts\n```\nwhere main.ts imports jsr:@std/assert@1. What happens?",
+    "options": [
+      "The run fails because a lockfile is mandatory",
+      "Deno re-resolves within @1, downloads as needed, and writes a fresh deno.lock pinning exact versions",
+      "Deno runs an unpinned latest version and writes nothing",
+      "npm install is invoked to recreate the lock"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deleting the lockfile triggers fresh resolution inside the @1 range and a newly written deno.lock pinning it.",
+    "docUrl": "https://docs.deno.com/runtime/reference/deno_json/",
+    "topics": [
+      "deno-json"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "practical",
+    "question": "```ts\nimport { readFileSync } from 'node:fs';\nconsole.log(readFileSync('./a.txt', 'utf8'));\n```\nRun with `deno run --allow-read main.ts`. What happens?",
+    "options": [
+      "PermissionDenied because node: specifiers bypass permissions entirely in the other direction",
+      "It prints the file text — node:fs is Deno's built-in compatibility layer, gated by the same read permission",
+      "TypeError: node: modules are types-only in Deno",
+      "It tries to download a package named 'fs' from npm"
+    ],
+    "correctIndex": 1,
+    "explanation": "node:fs works because it is Deno's Node layer, and --allow-read is exactly the permission that layer still enforces.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "practical",
+    "question": "```ts\nconst path = (await import('node:path')).default;\nconsole.log(path.join('a', '..', 'b'));\n```\nOn POSIX, what prints?",
+    "options": [
+      "'a/../b' un-normalised",
+      "'a/b' because '..' is treated as a literal folder",
+      "'b' — the segments normalise away a/.. (node:path semantics)",
+      "It throws because node:path join rejects '..'"
+    ],
+    "correctIndex": 2,
+    "explanation": "path.join normalises segments, so 'a', '..', 'b' collapses to 'b' under standard Node path semantics.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "practical",
+    "question": "```ts\nimport express from 'npm:express@4';\nconsole.log(typeof express);\n```\nWhat prints?",
+    "options": [
+      "'object' with a default key to unwrap",
+      "'undefined' until package.json lists express",
+      "It throws asking for npm install first",
+      "'function' — Express's CommonJS export is exposed as the default export"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express is a CommonJS function export, exposed to ESM as the default binding.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "practical",
+    "question": "```json\n{ \"dependencies\": { \"chalk\": \"^5\" } }\n```\nin package.json, and code does `import chalk from 'chalk'` under Deno (no npm install run). What happens?",
+    "options": [
+      "Deno resolves the bare 'chalk' via its package.json handling — installing/caching it itself (subject to node_modules settings), no separate npm install needed",
+      "It fails until you run npm install by hand",
+      "It loads a globally installed chalk from the OS",
+      "It ignores package.json and errors on the bare specifier always"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deno reads package.json itself and resolves the declared dependency without a separate npm install step.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "practical",
+    "question": "```ts\nimport _ from 'npm:lodash';\nconsole.log(_.camelCase('hello world'));\n```\nwith lodash shipping no types and no @ts-types annotation. What does `deno check` do?",
+    "options": [
+      "It fails check with 'module has no types' as a hard error always",
+      "It typically treats the import as any/untyped (with the associated strictness caveats) rather than inventing precise types",
+      "It downloads lodash types automatically from a registry",
+      "It refuses to check any file importing npm: specifiers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Untyped npm code checks as implicitly any-ish rather than failing, because Deno cannot invent precise types for it.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "practical",
+    "question": "```ts\nimport { join } from 'node:path';\nconsole.log(join('/root', 'child'));\n```\nWhat prints on POSIX?",
+    "options": [
+      "'root/child' with the leading slash dropped",
+      "'child' because absolute roots are discarded",
+      "'/root/child'",
+      "It throws on absolute segments"
+    ],
+    "correctIndex": 2,
+    "explanation": "join keeps a leading root segment, producing the absolute POSIX path /root/child.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "practical",
+    "question": "```ts\nconst fs = await import('node:fs/promises');\nconst t = await fs.readFile('./x.txt', 'utf8');\nconsole.log(t);\n```\nRun under `--allow-net` only. What happens?",
+    "options": [
+      "It reads fine — node:fs/promises bypasses Deno permissions",
+      "It reads fine because promises APIs are exempt",
+      "TypeError: fs/promises has no readFile in Deno",
+      "PermissionDenied — the network grant does not cover file reads, whatever the module scheme"
+    ],
+    "correctIndex": 3,
+    "explanation": "The promises fs API is still a file read underneath, so a net-only grant denies it.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "practical",
+    "question": "```ts\nimport pkg from 'npm:some-cjs-package';\nconsole.log(Object.keys(pkg).slice(0, 1));\n```\nFor a typical CJS package, what does the imported default binding hold?",
+    "options": [
+      "The package's module.exports object/function — the thing require() would return",
+      "A namespace object whose keys are file names from the tarball",
+      "undefined unless __esModule interop flags are set",
+      "Only the package's version string"
+    ],
+    "correctIndex": 0,
+    "explanation": "Importing a CJS package binds its module.exports (object or function) as the default export.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "practical",
+    "question": "```ts\nconsole.log(typeof process !== 'undefined' ? typeof process.exit : 'no-process');\n```\nWhat prints under Deno?",
+    "options": [
+      "'no-process' always; process is never defined in Deno",
+      "'function' — Deno provides a Node process compatibility object including exit",
+      "'undefined' printed as the literal word because process is null",
+      "It throws a ReferenceError instead of printing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deno supplies a process compatibility object, including exit, for Node-flavoured code.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "practical",
+    "question": "```ts\nimport { createRequire } from 'node:module';\nconst req = createRequire(import.meta.url);\nconsole.log(typeof req);\n```\nWhat prints?",
+    "options": [
+      "'object' — createRequire returns a module namespace",
+      "It throws because require is banned in Deno ESM",
+      "'function' — createRequire yields a working require anchored at this module",
+      "'undefined' unless the file is .cts"
+    ],
+    "correctIndex": 2,
+    "explanation": "createRequire(import.meta.url) builds a require function anchored to this module, hence typeof function.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/node/",
+    "topics": [
+      "npm-and-node-compat"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "practical",
+    "question": "```ts\nDeno.serve({ port: 8000 }, () => Response.json({ ok: true }));\n```\nA client GETs localhost:8000. What Content-Type does it see?",
+    "options": [
+      "text/plain, because all Responses default to text",
+      "application/octet-stream until a router sets JSON",
+      "application/json, set by Response.json",
+      "No content type header at all"
+    ],
+    "correctIndex": 2,
+    "explanation": "Response.json sets application/json itself, so clients need no router or extra header code to see it.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "practical",
+    "question": "```ts\nDeno.serve((req) => new Response(req.method === 'POST' ? 'posted' : 'nope', { status: req.method === 'POST' ? 201 : 405 }));\n```\nA GET arrives. What is returned?",
+    "options": [
+      "Status 200 with body 'nope'",
+      "Status 201 because POST is the success path in the code",
+      "An automatic 404 from Deno.serve because no route matched",
+      "Status 405 with body 'nope' — the handler branches on req.method"
+    ],
+    "correctIndex": 3,
+    "explanation": "The ternary picks the 405 branch for GET, and Deno.serve sends exactly what the handler returns.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "practical",
+    "question": "```ts\nDeno.serve(async (req) => {\n  const body = await req.json();\n  return new Response('got ' + body.n);\n});\n```\nA POST with JSON `{\"n\": 7}` and --allow-net arrives. What does the client receive?",
+    "options": [
+      "'got 7' — req.json() parses the request body",
+      "'got undefined' because bodies must be read with Deno.readTextFile",
+      "A 415 because Deno.serve cannot read JSON bodies",
+      "It hangs because the handler must return a stream"
+    ],
+    "correctIndex": 0,
+    "explanation": "req.json() consumes and parses the body, giving the handler n=7 to echo back.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "practical",
+    "question": "```ts\nconst server = Deno.serve({ port: 0 }, () => new Response('ok'));\nconsole.log(server.addr.port > 0);\n```\nWhat prints?",
+    "options": [
+      "false — port 0 stays 0 in server.addr",
+      "true — port 0 asks the OS for a free port, and server.addr reports the actual bound port",
+      "It throws because port 0 is invalid for Deno.serve",
+      "'0' as a string from the options echo"
+    ],
+    "correctIndex": 1,
+    "explanation": "Port 0 delegates choice to the OS, and server.addr then reveals the concrete free port that was bound.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "practical",
+    "question": "```ts\nDeno.serve(() => { throw new Error('boom'); });\n```\nA request arrives. What does the client receive?",
+    "options": [
+      "The process exits with 'boom'",
+      "An empty 200 response with no body",
+      "A 500 Internal Server Error — the framework catches the throw instead of crashing the process",
+      "The literal text 'boom' with status 200"
+    ],
+    "correctIndex": 2,
+    "explanation": "Handler throws are converted by the framework into a 500 response rather than a process crash.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "practical",
+    "question": "```ts\nDeno.serve((req, info) => new Response(info.remoteAddr.hostname));\n```\nA request from 127.0.0.1 arrives. What is the body?",
+    "options": [
+      "'localhost:8000' — the server's own listen address",
+      "The Host header value sent by the client",
+      "'undefined' because connection info is server-only",
+      "'127.0.0.1' — remoteAddr identifies the client connection"
+    ],
+    "correctIndex": 3,
+    "explanation": "remoteAddr in the second handler argument describes the client connection, here loopback 127.0.0.1.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "practical",
+    "question": "```ts\nconst r = new Response('x', { status: 204 });\nconsole.log('ok');\n```\nWhat prints?",
+    "options": [
+      "It throws when constructing the Response — a 204 must not carry a body",
+      "'ok' — Deno silently discards the body",
+      "'ok' but r.status quietly becomes 200",
+      "It throws only when the response is actually sent, not at construction"
+    ],
+    "correctIndex": 0,
+    "explanation": "Constructing a bodied 204 violates the invariant, so the Response constructor throws immediately.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "practical",
+    "question": "```ts\nDeno.serve({ port: 9000, onListen({ port }) { console.log('port', port); } }, () => new Response('ok'));\n```\nAt startup (with --allow-net) what prints?",
+    "options": [
+      "'port 0' because onListen fires before binding",
+      "'port 9000' via onListen once bound",
+      "Nothing — onListen only fires on error",
+      "The full request URL of the first hit"
+    ],
+    "correctIndex": 1,
+    "explanation": "onListen fires after a successful bind, reporting the configured port 9000 to the log.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "practical",
+    "question": "```ts\nconst h = new Headers();\nh.append('set-cookie', 'a=1');\nh.append('set-cookie', 'b=2');\nconsole.log(h.getSetCookie().join(','));\n```\nWhat prints?",
+    "options": [
+      "'b=2' — append replaces the previous cookie",
+      "It throws because set-cookie cannot be appended",
+      "'a=1,b=2' — both cookies are preserved as separate Set-Cookie values",
+      "'a=1; b=2' merged into a single cookie string"
+    ],
+    "correctIndex": 2,
+    "explanation": "append() accumulates multiple Set-Cookie values and getSetCookie() returns both of them.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "practical",
+    "question": "```ts\nDeno.serve(async (req) => {\n  const path = new URL(req.url).pathname;\n  return new Response(path === '/ping' ? 'pong' : 'other');\n});\n```\nA GET to /ping arrives. What is the body?",
+    "options": [
+      "'other' because Deno.serve has no concept of paths",
+      "A 404 because /ping was never registered as a route",
+      "'ping' echoed from the RequestURI automatically",
+      "'pong' — the handler routes by parsing the request URL itself"
+    ],
+    "correctIndex": 3,
+    "explanation": "The handler parses pathname itself and answers 'pong' only for the /ping branch it matches.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/http_server/",
+    "topics": [
+      "http-server"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "practical",
+    "question": "```ts\nconst res = await fetch('https://example.com/missing');\nconsole.log(res.ok, res.status);\n```\nOn a healthy network where example.com returns 404 for /missing, what prints?",
+    "options": [
+      "It throws instead of printing",
+      "true 200 because fetch normalises errors",
+      "true 404 because ok means 'request completed'",
+      "false 404 — fetch resolves; ok/status describe the HTTP result"
+    ],
+    "correctIndex": 3,
+    "explanation": "404 is a resolved response: ok is false and status carries the real HTTP result.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "practical",
+    "question": "```ts\nconst u = new URL('https://x.dev/search?q=deno');\nu.searchParams.set('page', '2');\nconsole.log(u.href);\n```\nWhat prints?",
+    "options": [
+      "'https://x.dev/search?q=deno&page=2'",
+      "'https://x.dev/search?page=2' — set replaces the whole query",
+      "'https://x.dev/search?q=deno' unchanged until fetched",
+      "It throws because searchParams is read-only"
+    ],
+    "correctIndex": 0,
+    "explanation": "set() mutates the existing query in place, appending page=2 alongside the untouched q parameter.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "practical",
+    "question": "```ts\nconst body = new FormData();\nbody.append('name', 'deno');\nconst r = await fetch(url, { method: 'POST', body });\nconsole.log(r.headers.get('content-type'));\n```\nWhat kind of content type does the request use (as seen by the server)?",
+    "options": [
+      "application/json because FormData serialises to JSON",
+      "multipart/form-data with a generated boundary parameter",
+      "application/x-www-form-urlencoded always",
+      "text/plain because no content type is set for FormData"
+    ],
+    "correctIndex": 1,
+    "explanation": "FormData bodies are sent as multipart/form-data, with fetch inventing the boundary parameter for you.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "practical",
+    "question": "```ts\nconst ac = new AbortController();\nac.abort();\ntry { await fetch('https://example.com', { signal: ac.signal }); } catch (e) { console.log(e.name); }\n```\nWhat prints?",
+    "options": [
+      "'ok' because abort only affects later requests",
+      "TypeError about the signal type",
+      "AbortError — an already-aborted signal rejects immediately",
+      "Nothing; the fetch hangs until timeout"
+    ],
+    "correctIndex": 2,
+    "explanation": "An already-aborted signal makes fetch reject immediately with AbortError before sending.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "practical",
+    "question": "```ts\nconst r = await fetch('https://example.com/redirect', { redirect: 'manual' });\nconsole.log(r.status);\n```\nwhere the endpoint replies 301. What prints?",
+    "options": [
+      "200 after following to the target",
+      "It throws a redirect error",
+      "302 because manual downgrades 301 to 302",
+      "301 — manual mode surfaces the redirect response itself"
+    ],
+    "correctIndex": 3,
+    "explanation": "Manual mode surfaces the redirect itself, whose status here is the endpoint's 301.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "practical",
+    "question": "```ts\nawait fetch('https://api.example.com/x', { method: 'POST', body: JSON.stringify({ a: 1 }) });\n```\nwith no explicit content-type header. What content type does the server receive for a string body?",
+    "options": [
+      "text/plain;charset=UTF-8 (the default for string bodies), not application/json",
+      "application/json inferred from the payload looking like JSON",
+      "No content type header is sent for string bodies",
+      "application/octet-stream for all fetch bodies"
+    ],
+    "correctIndex": 0,
+    "explanation": "String bodies default to text/plain;charset=UTF-8; fetch never guesses JSON from the payload's shape.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "practical",
+    "question": "```ts\nconst q = new URLSearchParams({ q: 'a b&c' });\nconsole.log(q.toString());\n```\nWhat prints?",
+    "options": [
+      "'q=a b&c' verbatim, unencoded",
+      "'q=a+b%26c' — spaces and ampersands are form-encoded",
+      "It throws because & is illegal in values",
+      "'q=a%20b%26c' with %20 for spaces in this API"
+    ],
+    "correctIndex": 1,
+    "explanation": "URLSearchParams form-encodes values, turning space into + and & into %26 in its serialisation.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "practical",
+    "question": "```ts\nconsole.log(new URL('https://EXAMPLE.com:443/Path').hostname);\n```\nWhat prints?",
+    "options": [
+      "'EXAMPLE.com' preserving case",
+      "'example.com:443' including the default port",
+      "'example.com' — hostnames normalise to lowercase",
+      "It throws because uppercase hosts are invalid"
+    ],
+    "correctIndex": 2,
+    "explanation": "URL parsing normalises hostnames to lowercase, regardless of the case typed in the literal.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "practical",
+    "question": "```ts\nconst u = new URL('./sibling.ts', 'https://example.com/app/main.ts');\nconsole.log(u.href);\n```\nWhat prints?",
+    "options": [
+      "'https://example.com/sibling.ts' resolving from the root",
+      "'./sibling.ts' unchanged because the protocol differs",
+      "It throws without a server base",
+      "'https://example.com/app/sibling.ts'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Relative resolution replaces the last path segment of the base, yielding /app/sibling.ts.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "practical",
+    "question": "```ts\nconst res = await fetch('https://missing.example.invalid');\nconsole.log('after');\n```\nwith --allow-net but no DNS entry for the host. What happens?",
+    "options": [
+      "The await rejects (network/DNS failure) and 'after' does not print on that path",
+      "It resolves with status 404 and prints 'after'",
+      "It resolves with an empty body and status 0",
+      "It retries forever until DNS appears"
+    ],
+    "correctIndex": 0,
+    "explanation": "DNS failure is a network-level rejection, so execution never reaches the following log line.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/web_dev/",
+    "topics": [
+      "fetch-and-networking"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "practical",
+    "question": "```ts\nconst text = await Deno.readTextFile('./hello.txt');\nconsole.log(text);\n```\nhello.txt contains `hi` (run with --allow-read). What prints?",
+    "options": [
+      "hi",
+      "'hi' including literal quotes",
+      "It prints the file's byte length instead of its contents",
+      "It throws because readTextFile adds a trailing newline"
+    ],
+    "correctIndex": 0,
+    "explanation": "readTextFile returns the file's decoded text verbatim, here the two characters hi.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "practical",
+    "question": "```ts\nawait Deno.writeTextFile('./out.txt', 'hello');\nconsole.log('wrote');\n```\nRun with only --allow-read. What happens?",
+    "options": [
+      "'wrote' prints, then the file is secretly discarded",
+      "PermissionDenied on the write and 'wrote' never prints — write needs --allow-write",
+      "It prompts and creates out.txt with empty content",
+      "It writes to stdout instead of disk"
+    ],
+    "correctIndex": 1,
+    "explanation": "The write is denied before any bytes land because only read access was granted to this process.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "practical",
+    "question": "```ts\nawait Deno.remove('./tmp.txt');\nconsole.log('removed');\n```\nwhere tmp.txt does not exist and no force/recursive option is given. What happens?",
+    "options": [
+      "'removed' prints and a placeholder is deleted silently",
+      "It creates then deletes tmp.txt so the call succeeds",
+      "It throws NotFound — removing a missing path without force is an error",
+      "PermissionDenied because remove is a write and only read was granted by default"
+    ],
+    "correctIndex": 2,
+    "explanation": "Removing an absent path without force is a NotFound error by design, not a silent success.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "practical",
+    "question": "```ts\nawait Deno.mkdir('./a/b/c', { recursive: true });\nawait Deno.mkdir('./a/b/c', { recursive: true });\nconsole.log('made');\n```\nunder --allow-write. What prints?",
+    "options": [
+      "It throws AlreadyExists on the second call",
+      "It throws on the first call because parents are missing",
+      "It deletes ./a/b/c between the two calls",
+      "'made' — recursive mkdir tolerates the already-existing directory on the second call"
+    ],
+    "correctIndex": 3,
+    "explanation": "Recursive mkdir is idempotent for existing directories, so the second identical call also succeeds.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "practical",
+    "question": "```ts\nawait Deno.symlink('./real.txt', './link.txt');\nconsole.log(await Deno.readLink('./link.txt'));\n```\nwith both files permitted. What prints?",
+    "options": [
+      "'./real.txt' — readLink returns the stored target",
+      "'real.txt' contents, i.e. the target file's text",
+      "An absolute canonical path with the project prefix",
+      "It throws because symlinks are read-only objects"
+    ],
+    "correctIndex": 0,
+    "explanation": "readLink echoes the stored symlink target string './real.txt' rather than file contents or a canonical path.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "practical",
+    "question": "```ts\nconst fd = await Deno.open('./out.bin', { create: true, write: true });\nawait fd.write(new TextEncoder().encode('ABC'));\nconsole.log((await fd.stat()).size);\n```\nWhat prints?",
+    "options": [
+      "0 — stat is cached from before the write",
+      "3 — stat on the open file reports the three bytes written",
+      "1 — stat counts bytes incorrectly by one",
+      "It throws because fd.stat needs a fresh open"
+    ],
+    "correctIndex": 1,
+    "explanation": "fd.stat() reflects the three bytes just written through that same open handle.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "practical",
+    "question": "```ts\ntry { await Deno.readTextFile('./missing.txt'); } catch (e) { console.log(e.name); }\n```\nwith --allow-read. What prints?",
+    "options": [
+      "PermissionDenied because missing files are treated as forbidden",
+      "IsADirectory because missing paths resolve to the cwd",
+      "NotFound",
+      "TypeError from readTextFile's argument checking"
+    ],
+    "correctIndex": 2,
+    "explanation": "A missing file under a read grant fails with NotFound, distinct from a permission denial.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "practical",
+    "question": "```ts\nconsole.log((await Deno.stat('./some-dir')).isDirectory);\n```\nfor an existing directory. What prints?",
+    "options": [
+      "false — stat never reports directories, only files",
+      "undefined — isDirectory is a getter that must be called as a method",
+      "It throws because stat only works on files",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "stat reports isDirectory true for a directory path, as the entry kind is part of the metadata.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "practical",
+    "question": "```ts\nconst dir = await Deno.makeTempFile({ suffix: '.log' });\nconsole.log(dir.endsWith('.log'));\n```\nWhat prints?",
+    "options": [
+      "true — the generated temp path keeps the requested suffix",
+      "false — suffix is ignored for temp files",
+      "It throws because makeTempFile has no suffix option",
+      "The path is exactly '.log' in the cwd"
+    ],
+    "correctIndex": 0,
+    "explanation": "makeTempFile honours the requested suffix while generating the unique stem of the path.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "practical",
+    "question": "```ts\nawait Deno.chmod('./script.sh', 0o755);\nconsole.log('chmod ok');\n```\nRun with --allow-read only. What happens?",
+    "options": [
+      "'chmod ok' prints and the mode changes because read implies metadata control",
+      "PermissionDenied — chmod is gated by --allow-write, not read",
+      "It succeeds but only in memory; the mode reverts on exit",
+      "TypeError because 0o755 is not a valid mode number"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mode changes are writes, so a read-only grant denies chmod with PermissionDenied.",
+    "docUrl": "https://docs.deno.com/api/deno/~/Deno.readFile",
+    "topics": [
+      "filesystem-and-streams"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "practical",
+    "question": "```ts\nsetTimeout(() => console.log('later'), 0);\nconsole.log('now');\n```\nWhat is the print order?",
+    "options": [
+      "'later' then 'now' because 0ms timers fire immediately",
+      "'now' then 'later' — the timer callback runs on a later turn",
+      "Only 'now' — zero-delay timers are dropped",
+      "Only 'later' — sync code is deferred behind timers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Synchronous code runs first; the zero-delay timer callback is deferred to a later turn.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "practical",
+    "question": "```ts\nconsole.log(new TextEncoder().encode('A')[0]);\n```\nWhat prints?",
+    "options": [
+      "'A' — encode returns the original string",
+      "0 — encode returns an empty array for single chars",
+      "65 — the UTF-8 byte for 'A'",
+      "It throws because numbers cannot be indexed"
+    ],
+    "correctIndex": 2,
+    "explanation": "Encoding 'A' yields its single UTF-8 byte value, 65, at index zero.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "practical",
+    "question": "```ts\nqueueMicrotask(() => console.log('micro'));\nPromise.resolve().then(() => console.log('promise'));\nconsole.log('sync');\nsetTimeout(() => console.log('timer'), 0);\n```\nWhat is the print order?",
+    "options": [
+      "micro, promise, sync, timer",
+      "sync, timer, micro, promise",
+      "timer, sync, promise, micro",
+      "sync, micro, promise, timer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sync logs first, then microtasks in registration order, and only then the timer callback.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "practical",
+    "question": "```ts\nconst id = setInterval(() => console.log('tick'), 1000);\nclearInterval(id);\nconsole.log('done');\n```\nWhat prints?",
+    "options": [
+      "Only 'done' — the interval was cleared before any tick could fire",
+      "'tick' once, then 'done'",
+      "It hangs forever because a cleared interval still runs once",
+      "It throws because clearInterval needs the callback, not the id"
+    ],
+    "correctIndex": 0,
+    "explanation": "Clearing before any firing means the interval never runs, leaving only the final log.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "practical",
+    "question": "```ts\nconst o = { when: new Date(0), missing: undefined };\nconst c = structuredClone(o);\nconsole.log(c.when instanceof Date, 'missing' in c);\n```\nWhat prints?",
+    "options": [
+      "false false — it falls back to JSON semantics",
+      "true true — structuredClone preserves Date instances and undefined properties",
+      "true false — Dates survive but undefined keys are dropped like JSON",
+      "It throws because Date is not cloneable"
+    ],
+    "correctIndex": 1,
+    "explanation": "structuredClone keeps Date instances and even undefined-valued keys that JSON would drop.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "practical",
+    "question": "```ts\nconst t = new EventTarget();\nlet n = 0;\nt.addEventListener('ping', () => n++, { once: true });\nt.dispatchEvent(new Event('ping'));\nt.dispatchEvent(new Event('ping'));\nconsole.log(n);\n```\nWhat prints?",
+    "options": [
+      "2 — once only deduplicates registration",
+      "0 — dispatchEvent is async and both happen later",
+      "1 — the once listener removed itself after the first dispatch",
+      "It throws on the second dispatch"
+    ],
+    "correctIndex": 2,
+    "explanation": "After the first dispatch the once listener is gone, so the counter stays at one.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "practical",
+    "question": "```ts\nconsole.log(new CustomEvent('ready', { detail: { n: 7 } }).detail.n);\n```\nWhat prints?",
+    "options": [
+      "undefined — detail is only settable via the constructor's second dispatch",
+      "'ready' — detail holds the type instead",
+      "It throws because CustomEvent needs a target",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "The constructor stores detail on the event, and reading .detail.n gives back 7.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "practical",
+    "question": "```ts\nconst m = new Map();\nm.set('x', { nested: true });\nconst copy = structuredClone(m);\ncopy.get('x').nested = false;\nconsole.log(m.get('x').nested);\n```\nWhat prints?",
+    "options": [
+      "true — the clone is deep, so mutating it does not touch the original",
+      "false — structuredClone shares nested objects like a shallow copy",
+      "undefined — Map values are not cloned at all",
+      "It throws because Map is not structured-cloneable"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deep cloning means mutating the cloned nested object cannot reach the original Map's value.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "practical",
+    "question": "```ts\nconst c = new AbortController();\nconsole.log(c.signal.aborted);\nc.abort();\nconsole.log(c.signal.aborted);\n```\nWhat prints?",
+    "options": [
+      "true then true because signals start aborted",
+      "false then true",
+      "undefined then false",
+      "It throws on abort() without listeners"
+    ],
+    "correctIndex": 1,
+    "explanation": "signal.aborted flips from false to true exactly when abort() is called.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "practical",
+    "question": "```ts\nconst t0 = performance.now();\nawait new Promise((r) => setTimeout(r, 5));\nconsole.log(performance.now() - t0 >= 5);\n```\nWhat prints (approximately, with timer slack)?",
+    "options": [
+      "false — performance.now only changes when manually advanced",
+      "undefined — now() differences are not numbers",
+      "true — at least roughly 5ms elapsed on the monotonic clock",
+      "It throws because performance is browser-only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Five-plus milliseconds pass on the monotonic clock while waiting out the timer.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "web-apis"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "practical",
+    "question": "```ts\nDeno.test('adds', () => { assertEquals(1 + 1, 2); });\n```\nWhat does the runner report for this test?",
+    "options": [
+      "It fails because assertEquals needs an async context",
+      "It is ignored because the name has no _test suffix",
+      "It passes (assertEquals holds) rather than silently skipping the file",
+      "It passes only if the file also exports the test"
+    ],
+    "correctIndex": 2,
+    "explanation": "1+1 equals 2, so the assertion holds and the test reports a pass.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "practical",
+    "question": "```ts\nassertEquals([1, 2], [2, 1]);\n```\nfrom @std/assert. What happens inside a test?",
+    "options": [
+      "It passes because arrays compare by reference length only",
+      "It sorts both arrays before comparing by default",
+      "It logs a warning but the test still passes",
+      "The assertion throws/fails the test: deep equality does not hold for differently-ordered arrays"
+    ],
+    "correctIndex": 3,
+    "explanation": "Order-sensitive deep equality fails for [1,2] versus [2,1], failing the test.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "practical",
+    "question": "```ts\nDeno.test({ name: 'slow', ignore: true }, () => { throw new Error('no'); });\n```\nWhat happens to that test?",
+    "options": [
+      "It is skipped/ignored and reported as ignored, not failed",
+      "It runs and fails the whole suite",
+      "It runs but its error is downgraded to a warning",
+      "The ignore flag only applies with --filter"
+    ],
+    "correctIndex": 0,
+    "explanation": "ignore:true registers the test as skipped, so its throwing body never runs or fails.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "practical",
+    "question": "```ts\n// sum.ts (no _test suffix)\nDeno.test('adds', () => {});\n```\nPlain `deno test` (no explicit file argument) does what with sum.ts?",
+    "options": [
+      "It runs it because any file containing Deno.test is discovered",
+      "It does not discover/run it by default because the filename is not a test pattern",
+      "It errors telling you to rename the file",
+      "It runs it but reports zero tests as an error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Plain deno test only discovers conventional test filenames, so sum.ts is not picked up.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "practical",
+    "question": "```ts\nDeno.test({ name: 'leaky', sanitizeOps: false }, async () => {\n  setInterval(() => {}, 1000);\n});\n```\nWith a leaked interval but sanitizeOps disabled, what happens?",
+    "options": [
+      "It always fails regardless of sanitizeOps because timers are resources",
+      "The interval is auto-cleared by the runner before reporting",
+      "The test can pass while the leaked op is tolerated for this test (the resource/timer may still be caught by other checks or keep the process busy)",
+      "sanitizeOps: false converts the interval into a test step"
+    ],
+    "correctIndex": 2,
+    "explanation": "Disabling sanitizeOps for that test tolerates its leaked interval instead of failing on it.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "practical",
+    "question": "```ts\nDeno.test('async ok', async () => {\n  await new Promise((r) => setTimeout(r, 1));\n  assertEquals(2, 2);\n});\n```\nWhat does the runner report?",
+    "options": [
+      "Fails because async tests require a done callback",
+      "Passes instantly before the timeout part runs, ignoring later assertions",
+      "Skipped because Deno.test is synchronous-only",
+      "Passes after awaiting the async function"
+    ],
+    "correctIndex": 3,
+    "explanation": "The runner awaits the async function, so the later assertion is included before reporting pass.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "practical",
+    "question": "```bash\ndeno test --filter adds\n```\nwith tests named 'adds numbers' and 'subtracts'. What runs?",
+    "options": [
+      "Only 'adds numbers' (substring/pattern match on the name)",
+      "Both tests, because filter applies to files not names",
+      "Neither, because --filter needs a regex with anchors",
+      "All tests, with non-matching ones merely hidden in output"
+    ],
+    "correctIndex": 0,
+    "explanation": "Name matching selects 'adds numbers' only, leaving 'subtracts' unrun under this filter.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "practical",
+    "question": "```ts\nDeno.bench('parse', () => { JSON.parse('{\"a\":1}'); });\n```\nrun via `deno bench`. What does it report?",
+    "options": [
+      "A test failure because bench functions contain no assertions",
+      "Timing/throughput measurements for the benchmark function, not a pass/fail verdict",
+      "A coverage percentage for the parse function",
+      "Nothing unless --allow-all is passed"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deno.bench reports timing measurements for the measured function, not assertions at all.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "practical",
+    "question": "```ts\nDeno.test('steps', async (t) => {\n  await t.step('inner', () => { assertEquals(1, 2); });\n});\n```\nWhat does the runner report?",
+    "options": [
+      "The parent passes because step failures are isolated warnings",
+      "It throws at registration time before running anything",
+      "The inner step fails (and thus the parent test fails), with the step named in the report",
+      "Nothing; steps only report under deno bench"
+    ],
+    "correctIndex": 2,
+    "explanation": "A failed assert inside a step fails that step and therefore its parent test in the report.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "practical",
+    "question": "```bash\ndeno test --coverage ./cov\n```\nfollowed by nothing else. What is ./cov used for next?",
+    "options": [
+      "It is a finished HTML report ready to open",
+      "It is the test file that will be executed next run",
+      "It fails because coverage output must be a file, not a directory",
+      "It holds collected coverage data that `deno coverage ./cov` turns into a report (text/lcov/cobertura)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Raw coverage data lands in ./cov, ready for deno coverage to format into a report.",
+    "docUrl": "https://docs.deno.com/runtime/test/",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "practical",
+    "question": "```bash\ndeno fmt --check file.ts\n```\non an unformatted file. What is the exit behaviour?",
+    "options": [
+      "Zero exit because --check silently formats it",
+      "It formats the file and exits zero",
+      "It deletes the file because it is unformatted",
+      "Non-zero exit reporting the file would be reformatted, without modifying it"
+    ],
+    "correctIndex": 3,
+    "explanation": "--check compares without writing and exits non-zero when a file would be reformatted.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "practical",
+    "question": "```ts\nfunction f() {\n  const unused = 1;\n  return 2;\n}\n```\n`deno lint` with the recommended no-unused-vars rule. What happens?",
+    "options": [
+      "It reports the unused variable diagnostic (without rewriting the file by itself)",
+      "It deletes the unused variable automatically",
+      "It reports nothing because unused vars are a type error, not lint",
+      "It throws until --fix is passed"
+    ],
+    "correctIndex": 0,
+    "explanation": "An unused local variable is exactly what the recommended unused-vars rule diagnoses, without rewriting code.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "practical",
+    "question": "```bash\ndeno lint file.ts\n```\non a badly spaced file with no fix flags. Afterwards the file on disk is…",
+    "options": [
+      "Reformatted to canonical style as a side effect",
+      "Unchanged — lint reports diagnostics and does not reformat by itself",
+      "Deleted because it failed lint",
+      "Partially fixed only for spacing rules"
+    ],
+    "correctIndex": 1,
+    "explanation": "Plain lint never modifies files; reformatting is deno fmt's job, not a lint side effect.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "practical",
+    "question": "```json\n{ \"fmt\": { \"lineWidth\": 100 } }\n```\nthen `deno fmt` runs over a long line. What happens?",
+    "options": [
+      "The setting is ignored because fmt width is fixed at 80",
+      "deno fmt errors because lineWidth must be set per file",
+      "Lines are wrapped according to the configured 100-column width, overriding the default 80",
+      "The file is split into multiple files at 100 columns"
+    ],
+    "correctIndex": 2,
+    "explanation": "The configured lineWidth of 100 governs wrapping instead of fmt's usual default width.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "practical",
+    "question": "```bash\ndeno lint --fix bad.ts\n```\nwhere a fixable rule matches. Afterwards bad.ts is what?",
+    "options": [
+      "Unchanged, with fixes only listed in the output",
+      "Formatted and type-checked as well",
+      "Renamed to bad.ts.fixed",
+      "Modified in place with the rule's automatic fix applied"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fixable diagnostics are applied in place by --fix, changing bad.ts on disk.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "practical",
+    "question": "```json\n{ \"lint\": { \"exclude\": [\"gen/**\"] } }\n```\nand `deno lint` runs on gen/out.ts containing a lint error. What happens to that error?",
+    "options": [
+      "It is not reported — the file is excluded from linting",
+      "It is reported with higher severity because it is generated",
+      "deno lint fails with a config error about the glob",
+      "Only the first error in the file is reported"
+    ],
+    "correctIndex": 0,
+    "explanation": "Excluded generated files produce no lint diagnostics at all, including their would-be errors.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "practical",
+    "question": "```bash\ndeno fmt --check\n```\non a perfectly formatted project. What is the exit code?",
+    "options": [
+      "1, because --check always reports something",
+      "0, with no files reported as unformatted",
+      "2, reserved for formatting success in Deno",
+      "It rewrites every file and exits 0"
+    ],
+    "correctIndex": 1,
+    "explanation": "A clean tree passes --check with exit code 0 and no reported files.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "practical",
+    "question": "A markdown file contains a fenced ts block whose code is `const  x=1;` with irregular spacing. `deno fmt` on this markdown file does what to that fenced TS block?",
+    "options": [
+      "It leaves markdown untouched and only formats .ts files",
+      "It removes the fence and emits raw TS",
+      "It formats the TS code block (canonical spacing) inside the markdown fence",
+      "It errors because markdown cannot contain code blocks"
+    ],
+    "correctIndex": 2,
+    "explanation": "fmt formats recognised code blocks inside markdown, normalising the TS snippet's spacing.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "practical",
+    "question": "```ts\nconst x = 1;   \n```\nwith trailing spaces, then `deno fmt` runs. What happens to the trailing spaces?",
+    "options": [
+      "Trailing spaces are preserved because fmt only touches indentation",
+      "The file gains a trailing comment explaining the removal",
+      "It throws because trailing whitespace is a syntax error",
+      "They are removed by formatting; semantics are unchanged"
+    ],
+    "correctIndex": 3,
+    "explanation": "Formatting strips trailing whitespace as part of canonical layout, without changing semantics.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "practical",
+    "question": "```bash\ndeno fmt --line-width 40 file.ts\n```\nwhere deno.json sets lineWidth 100. Which width governs this run?",
+    "options": [
+      "40 — the CLI flag overrides config for this invocation",
+      "100 — config always wins over the CLI",
+      "Both settings are averaged to 70",
+      "It errors because the two settings conflict"
+    ],
+    "correctIndex": 0,
+    "explanation": "An explicit --line-width flag beats deno.json's 100 for this single run.",
+    "docUrl": "https://docs.deno.com/runtime/lint_and_format/",
+    "topics": [
+      "lint-and-format"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"test\": \"deno test --allow-read\" } }\n```\n`deno task test` does what?",
+    "options": [
+      "Runs the shell command `deno test --allow-read` through the task runner",
+      "Type-checks the project without running tests",
+      "Creates a test file scaffold",
+      "Runs tests with --allow-all regardless of the command text"
+    ],
+    "correctIndex": 0,
+    "explanation": "The task runner executes the configured shell command verbatim, flags included.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"check\": \"deno lint && deno fmt --check\" } }\n```\nLint fails. What happens to the fmt part of `deno task check`?",
+    "options": [
+      "fmt --check still runs and mitigates the failure",
+      "Because of && shell semantics, fmt --check is not run after lint fails (the task fails at lint)",
+      "Both commands run in parallel and either result fails the task identically",
+      "deno task retries lint until fmt passes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shell && short-circuits: a failing lint exits non-zero, so fmt --check never runs.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "practical",
+    "question": "```bash\ndeno task\n```\nin a project with tasks dev/build/test. What prints?",
+    "options": [
+      "It runs the dev task by default",
+      "It runs all three tasks in order",
+      "A list of the available task names (and their commands) rather than running one",
+      "An error demanding a task argument"
+    ],
+    "correctIndex": 2,
+    "explanation": "No task name means list mode, printing the project's available tasks for selection.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"greet\": \"deno run greet.ts\" } }\n```\nrun as `deno task greet -- world`, greet.ts logs Deno.args[0]. What prints?",
+    "options": [
+      "'--' literally, with 'world' dropped",
+      "Nothing, because task args are consumed by deno task itself",
+      "'greet' — the task name becomes the first argument",
+      "'world' — extra args after -- are appended to the command and reach the program"
+    ],
+    "correctIndex": 3,
+    "explanation": "Args after -- are forwarded onto the command, so greet.ts sees world as Deno.args[0].",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"build\": { \"command\": \"deno check .\", \"dependencies\": [\"clean\"] }, \"clean\": \"echo clean\" } }\n```\n`deno task build` output order is what?",
+    "options": [
+      "'clean' from the dependency runs before the build command's own output",
+      "The check output first, then 'clean' as cleanup",
+      "Both commands race; order is nondeterministic by design",
+      "Only 'clean' runs; dependencies replace the main command"
+    ],
+    "correctIndex": 0,
+    "explanation": "Declared dependencies complete before the main command, so clean's echo comes first.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "practical",
+    "question": "```bash\ndeno task\n```\nin a folder whose nearest deno.json has no tasks field. What happens?",
+    "options": [
+      "It invents a default test task",
+      "It reports that no tasks are defined (for that config) instead of running anything",
+      "It runs deno run on the entry file automatically",
+      "It exits 0 having run every script in package.json"
+    ],
+    "correctIndex": 1,
+    "explanation": "An empty task set is reported as such rather than inventing a runnable default.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"dev\": \"deno run --watch --allow-net main.ts\" } }\n```\nStarting it watches files and restarts on change because…",
+    "options": [
+      "deno task watches by default for every task",
+      "The task name 'dev' triggers watch mode specially",
+      "--watch is part of the task's command and restarts the program on relevant file changes",
+      "deno.json tasks always run under a file watcher"
+    ],
+    "correctIndex": 2,
+    "explanation": "Watching comes from the task's own --watch flag restarting the server on file changes.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "practical",
+    "question": "```json\n{ \"scripts\": { \"start\": \"deno run main.ts\" } }\n```\nin package.json only, then `deno task start`. What happens?",
+    "options": [
+      "It errors unknown task because deno.json is required",
+      "It runs npm start instead of the script text",
+      "It prompts to migrate the script into deno.json first",
+      "The package.json script is surfaced as a task and runs `deno run main.ts`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deno task reads package.json scripts as tasks, running the script text directly.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "practical",
+    "question": "```json\n{ \"tasks\": { \"two\": \"deno eval \\\"console.log(1)\\\" && deno eval \\\"console.log(2)\\\"\" } }\n```\n`deno task two` prints in which order?",
+    "options": [
+      "1 then 2 — && runs the second command only after the first succeeds, sequentially",
+      "2 then 1 because the shell evaluates right-to-left",
+      "Both at once, interleaved nondeterministically by the runner",
+      "Only 2, because later commands override earlier ones"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sequential shell commands joined by && run and print in written order, 1 before 2.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.cwd());\n```\ninvoked via a task while the shell stands in project/sub. What does the task's program see as cwd?",
+    "options": [
+      "Always the folder containing deno.json",
+      "project/sub — the invocation directory, inherited by the task command",
+      "Always the user's home directory",
+      "The workspace root even for member tasks"
+    ],
+    "correctIndex": 1,
+    "explanation": "The spawned task process inherits the shell's current directory, here project/sub.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/task/",
+    "topics": [
+      "tasks"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "practical",
+    "question": "```ts\n// main\nworker.postMessage(41);\n// worker\nself.onmessage = (e) => self.postMessage(e.data + 1);\n```\nMain's onmessage receives what?",
+    "options": [
+      "41 echoed back unchanged",
+      "42 — the worker replied with the incremented value",
+      "undefined because numbers cannot be posted",
+      "It throws because postMessage needs objects"
+    ],
+    "correctIndex": 1,
+    "explanation": "The worker adds one to the cloned number it received and posts 42 back to main.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "practical",
+    "question": "```ts\nconst w = new Worker(new URL('./w.ts', import.meta.url).href, { type: 'module' });\n```\nrun under plain `deno run main.ts` (no flags). What happens on instantiation?",
+    "options": [
+      "It throws immediately because workers always need --allow-all",
+      "It inherits every flag including --allow-all automatically in all cases",
+      "The worker starts with default/inherited restrictions and its attempt at privileged ops depends on its permission options; creating it is not itself a --allow-all grant",
+      "It runs w.ts on the main thread synchronously"
+    ],
+    "correctIndex": 2,
+    "explanation": "Instantiation itself is ordinary; privilege inside follows the worker's configured permissions option.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "practical",
+    "question": "```ts\n// worker\nself.onmessage = (e) => { e.data.n = 99; };\n```\nMain sends { n: 1 } via postMessage. Afterwards main's original object is what?",
+    "options": [
+      "{ n: 99 } — objects are shared by reference across threads",
+      "Frozen/sealed by the post",
+      "Emptied because sending transfers ownership",
+      "Still { n: 1 } — the message was structured-cloned, so worker mutation cannot reach main's copy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Messages are cloned across the thread boundary, so the worker's mutation cannot touch main's object.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "practical",
+    "question": "```ts\nw.terminate();\nconsole.log('after');\n```\nwhile the worker is mid-computation in a tight loop. What happens?",
+    "options": [
+      "The worker is stopped abruptly and 'after' prints on the main thread; the worker gets no chance to clean up",
+      "The worker finishes its loop, replies, then stops",
+      "It throws because busy workers cannot be terminated",
+      "Main blocks until the worker next yields"
+    ],
+    "correctIndex": 0,
+    "explanation": "terminate() stops the busy worker immediately, and main's next line runs regardless.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "practical",
+    "question": "```ts\n// worker after some awaited delay\nself.onmessage = () => {};\n```\nMain posts a message before that registration executes. What can happen?",
+    "options": [
+      "Deno queues it forever until a handler appears, guaranteed",
+      "The message can be missed/dropped because no listener was registered yet — register handlers before signalling readiness",
+      "Main's postMessage throws synchronously in that case",
+      "The worker replays all messages once registered"
+    ],
+    "correctIndex": 1,
+    "explanation": "Registering onmessage late races incoming messages, which can be lost before any listener exists.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "practical",
+    "question": "```ts\nconst ch = new BroadcastChannel('room');\nch.postMessage('hi');\n```\nin a worker, main thread also listening on 'room'. What does main receive?",
+    "options": [
+      "Nothing — channels only work between two workers",
+      "Its own message echoed back by the worker that sent it",
+      "'hi' — BroadcastChannel delivers to other contexts subscribed to the same channel name",
+      "It throws because BroadcastChannel is browser-only"
+    ],
+    "correctIndex": 2,
+    "explanation": "BroadcastChannel delivers 'hi' to main because both contexts subscribed to 'room'.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "practical",
+    "question": "```ts\nconst s = new SharedArrayBuffer(4);\nnew Int32Array(s)[0] = 7;\nconsole.log(new Int32Array(s)[0]);\n```\nin one worker. What prints?",
+    "options": [
+      "0 — SharedArrayBuffer views are copies",
+      "It throws because SAB needs a special flag in Deno always",
+      "undefined because Int32Array cannot view SAB",
+      "7 — the shared buffer holds the value other threads can also see"
+    ],
+    "correctIndex": 3,
+    "explanation": "A SharedArrayBuffer is genuinely shared, so the written 7 reads back through a fresh view.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "practical",
+    "question": "```ts\n// worker\nself.close();\nconsole.log('unreachable?');\n```\nWhat does self.close() do?",
+    "options": [
+      "It terminates the worker script itself; code after it in that worker does not run as normal flow",
+      "It closes the main thread's handle to this worker",
+      "It is a no-op placeholder in Deno workers",
+      "It flushes and closes all open files first"
+    ],
+    "correctIndex": 0,
+    "explanation": "self.close() ends the worker's own script execution, so following statements do not run.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "practical",
+    "question": "```ts\nworker.onerror = (e) => console.log('main caught', e.message);\n```\nThe worker throws new Error('boom'). What prints in main?",
+    "options": [
+      "Nothing, because worker errors only appear in the worker's own console",
+      "'main caught boom' (message from the error event) — onerror on the Worker object is the main-thread channel",
+      "The main process crashes before the handler runs",
+      "'boom' printed by Deno itself to stderr only"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Worker object's onerror in main receives the uncaught error's message 'boom'.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "practical",
+    "question": "```ts\nconst buf = new Uint8Array([1, 2]);\nworker.postMessage({ buffer: buf }, [buf.buffer]);\nconsole.log(buf[0]);\n```\nAfter transfer, what does main's buf[0] read?",
+    "options": [
+      "1 — transfer copies the buffer and leaves the original intact",
+      "It throws at postMessage time",
+      "undefined — the underlying buffer was transferred (neutered) to the worker, detaching main's view",
+      "0 because transferred buffers are zero-filled in place"
+    ],
+    "correctIndex": 2,
+    "explanation": "Transferring a buffer detaches it in the sender, leaving buf[0] as undefined in main.",
+    "docUrl": "https://docs.deno.com/runtime/reference/web_platform_apis/",
+    "topics": [
+      "workers"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.env.get('PORT'));\n```\nrun with `deno run --allow-env main.ts` and PORT=3000 in the shell. What prints?",
+    "options": [
+      "3000 as a number, parsed automatically",
+      "undefined because env values need --env-file",
+      "'3000' — a string from the environment",
+      "PermissionDenied because --allow-env needs a scope list"
+    ],
+    "correctIndex": 2,
+    "explanation": "Environment values are strings, so PORT reads back as '3000' under the env grant.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.env.get('SECRET') ?? 'unset');\n```\nrun with `--allow-env=PORT` only, SECRET unset in the shell. What happens?",
+    "options": [
+      "'unset' prints because missing variables bypass permission scoping",
+      "It prints the shell's SECRET anyway because scoping is advisory",
+      "It prints 'PORT' as the fallback name",
+      "PermissionDenied for reading SECRET — the scope covers PORT only, so the ?? default never applies"
+    ],
+    "correctIndex": 3,
+    "explanation": "Scoping to PORT only means SECRET reads are denied before the ?? fallback can apply.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.env.has('MISSING'));\n```\nwith --allow-env and MISSING not set. What prints?",
+    "options": [
+      "false",
+      "undefined, because has() mirrors get()'s missing sentinel",
+      "It throws NotFound for absent names",
+      "'' empty string"
+    ],
+    "correctIndex": 0,
+    "explanation": "has() answers presence directly, returning false for an unset name.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "practical",
+    "question": "```ts\nDeno.env.set('X', '1');\nconsole.log(Deno.env.get('X'));\n```\nunder --allow-env. What prints?",
+    "options": [
+      "undefined — set only affects child processes",
+      "'1' — set then get within the process",
+      "It throws because env is read-only after startup",
+      "'X' — set stores the name, not the value"
+    ],
+    "correctIndex": 1,
+    "explanation": "set() writes the process environment, so the immediate get() returns '1'.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "practical",
+    "question": "```ts\nconsole.log(typeof (Deno.env.get('PORT') ?? '8000'));\n```\nwith PORT unset and --allow-env. What prints?",
+    "options": [
+      "'undefined' because ?? yields undefined when get fails",
+      "'number' because deno parses numeric defaults",
+      "'string' — the fallback default is a string too",
+      "It throws NotFound before typeof can run"
+    ],
+    "correctIndex": 2,
+    "explanation": "Both the lookup fallback and missing values stay strings/undefined, hence typeof is 'string'.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "practical",
+    "question": "```bash\nPORT=8080 deno run --allow-env main.ts\n```\nwhere main.ts logs Deno.env.get('PORT'). What prints?",
+    "options": [
+      "undefined — inline assignments need a .env file",
+      "It prints only in POSIX shells; Deno ignores inline env",
+      "PermissionDenied because inline vars bypass --allow-env",
+      "'8080' — the inline shell assignment feeds the Deno process environment"
+    ],
+    "correctIndex": 3,
+    "explanation": "Inline shell assignments precede the program and land in its environment for Deno.env to read.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.env.toObject().CI);\n```\nunder `--allow-env=CI` with CI=true in the shell. What prints?",
+    "options": [
+      "'true' — toObject() reflects the scoped variable under that grant (unscoped vars may be absent per grant)",
+      "undefined — toObject ignores scoped grants entirely",
+      "PermissionDenied at the toObject() call itself",
+      "'CI' — keys are returned instead of values"
+    ],
+    "correctIndex": 0,
+    "explanation": "toObject() reflects only variables the env grant exposes, including CI under this scope.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "practical",
+    "question": "```bash\ndeno run --env-file=.staging --allow-env main.ts\n```\nwhere .staging sets MODE=staging and main logs Deno.env.get('MODE'). What prints?",
+    "options": [
+      "undefined — --env-file only affects deno task, not deno run",
+      "'staging' — the env file's values are loaded into the process environment",
+      "It throws because .staging lacks a .env suffix",
+      "'MODE' because files load keys only"
+    ],
+    "correctIndex": 1,
+    "explanation": "--env-file=.staging loads that file's entries, so MODE reads as 'staging'.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "practical",
+    "question": "```ts\nDeno.env.set('MODE', 'prod');\nconsole.log(Deno.env.get('MODE'));\n```\nunder `--allow-env=MODE`, MODE=dev in the shell. What prints?",
+    "options": [
+      "'dev' — inherited shell values win over set()",
+      "It throws because MODE was scoped read-only",
+      "'prod' — set overrides the inherited shell value inside the process",
+      "Both values concatenated as 'devprod'"
+    ],
+    "correctIndex": 2,
+    "explanation": "set() wins inside the process over the inherited shell value dev.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "practical",
+    "question": "```bash\nDENO_DIR=/tmp/ci-cache deno cache main.ts\n```\nWhat does this change?",
+    "options": [
+      "It changes the working directory to /tmp/ci-cache automatically",
+      "It disables caching so deps re-download every run",
+      "It is ignored unless deno.json sets a dir field",
+      "Deno stores/uses its module cache under /tmp/ci-cache for this and subsequent runs with that env"
+    ],
+    "correctIndex": 3,
+    "explanation": "DENO_DIR redirects where Deno keeps its cache, here /tmp/ci-cache for this run's operations.",
+    "docUrl": "https://docs.deno.com/runtime/reference/env_variables/",
+    "topics": [
+      "environment"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "practical",
+    "question": "```ts\nconst x: string = 42;\nconsole.log(x);\n```\nrun with plain `deno run main.ts`. What happens?",
+    "options": [
+      "It prints 42 because types are erased without checking",
+      "It prints '42' as a string via runtime coercion",
+      "It prints undefined because x is erased with its type",
+      "Type-checking fails before execution (default check on run); the program does not print 42"
+    ],
+    "correctIndex": 3,
+    "explanation": "Default checking on run fails the build before the mistyped value can execute or print.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "practical",
+    "question": "```ts\nconst s: string = 42;\nconsole.log(s);\n```\nrun with `deno run --no-check main.ts`. What prints?",
+    "options": [
+      "42 — checking is skipped and the value runs as-is",
+      "A type error, because --no-check only affects deno check",
+      "'42' stringified by the checker",
+      "It throws because --no-check forbids console.log of mistyped vars"
+    ],
+    "correctIndex": 0,
+    "explanation": "Skipping the check lets the JavaScript value 42 run and print despite its annotation.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "practical",
+    "question": "```ts\n// @ts-check\nlet v: string = 'a';\nv = 42;\n```\nin add.js, then `deno check add.js`. What happens?",
+    "options": [
+      "Nothing: JS files are never checked, even with @ts-check",
+      "It reports a type error on the reassignment — @ts-check opts the JS file into checking",
+      "It rewrites the file removing @ts-check",
+      "It fails only if --allow-all is also passed"
+    ],
+    "correctIndex": 1,
+    "explanation": "@ts-check opts a JS file into checking, so the invalid reassignment is reported.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "practical",
+    "question": "```ts\n// @ts-expect-error\nconst x: string = 42;\nconsole.log('ran');\n```\nWhat does `deno check` do with this file?",
+    "options": [
+      "It fails with 'unused @ts-expect-error directive' regardless",
+      "It fails because @ts-expect-error is banned in Deno",
+      "It passes (no error) because the directive expects and suppresses that specific error",
+      "It suppresses all errors in the whole file"
+    ],
+    "correctIndex": 2,
+    "explanation": "The expected error exists, so the directive legitimately suppresses it and check passes.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "practical",
+    "question": "```ts\n// @ts-expect-error\nconst x: string = 'fine';\nconsole.log(x);\n```\nthen `deno check`. What happens?",
+    "options": [
+      "It passes silently, like @ts-ignore would",
+      "It errors only at runtime, not on check",
+      "Nothing prints because the line is removed",
+      "It errors: the directive is unused because there is no error to suppress"
+    ],
+    "correctIndex": 3,
+    "explanation": "An unused @ts-expect-error is itself an error because there was nothing to suppress.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "practical",
+    "question": "```ts\nimport type { User } from './types.ts';\nconst u: User = { id: 1 };\nconsole.log(u.id);\n```\nWhat loads at runtime for types.ts?",
+    "options": [
+      "Nothing for the type import — it is erased; only the value code runs",
+      "types.ts is executed for its side effects like a normal import",
+      "types.ts must exist at runtime or the program fails to load",
+      "It fetches types.ts over the network as declarations"
+    ],
+    "correctIndex": 0,
+    "explanation": "import type is erased entirely, so types.ts contributes no runtime load or side effects.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "practical",
+    "question": "```ts\nclass C { #secret = 42; reveal() { return this.#secret; } }\nconsole.log(new C().reveal());\n```\nin a .ts file under deno run. What prints?",
+    "options": [
+      "It throws because private fields need --unstable flags",
+      "42 — #private fields are standard JS/TS and run normally",
+      "undefined because #secret is type-only syntax",
+      "A type error during check on every run"
+    ],
+    "correctIndex": 1,
+    "explanation": "#private fields are ordinary JS/TS features that run normally under deno run.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "practical",
+    "question": "```ts\nexport const cfg = { port: 8000 } as const;\ntype P = typeof cfg.port;\nconst p: P = 8000;\nconsole.log(p);\n```\nunder deno check. How is p treated?",
+    "options": [
+      "Rejected: P widens to number and literal 8000 is not assignable to it",
+      "Rejected because as const makes port readonly and unreadable",
+      "Accepted: P is the literal type 8000, thanks to the const assertion",
+      "Accepted only with --no-check"
+    ],
+    "correctIndex": 2,
+    "explanation": "The const assertion fixes the literal type 8000, which the assignment therefore satisfies.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "practical",
+    "question": "```ts\nclass P { constructor(private x: number) {} get() { return this.x; } }\nconsole.log(new P(3).get());\n```\nunder deno run. What prints?",
+    "options": [
+      "It throws because parameter properties are erasable-syntax violations",
+      "undefined because private parameters are types-only",
+      "A check error demanding explicit fields always",
+      "3 — parameter properties are transpiled/emitted by Deno's TS pipeline"
+    ],
+    "correctIndex": 3,
+    "explanation": "Parameter properties are transpiled into explicit fields plus assignment, so get() returns 3.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "practical",
+    "question": "```bash\ndeno check main.ts\n```\nwhere main.ts is valid but imports './missing.ts'. Exit behaviour?",
+    "options": [
+      "Non-zero: check fails resolving the missing module, without executing the program",
+      "Zero, because check ignores imports",
+      "It runs main.ts to see if the import is actually needed",
+      "Zero with a warning, since missing imports are runtime-only concerns"
+    ],
+    "correctIndex": 0,
+    "explanation": "A missing import fails graph resolution during check, exiting non-zero without executing code.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/typescript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "practical",
+    "question": "```ts\nimport { assertEquals } from 'jsr:@std/assert@1';\n```\nWhat does the '@1' configure?",
+    "options": [
+      "A major-version range: the latest 1.x of @std/assert satisfying that major",
+      "An exact pin to version 1.0.0 with no patches allowed",
+      "The first subpath export of the package",
+      "A build number ignored by the resolver"
+    ],
+    "correctIndex": 0,
+    "explanation": "@1 selects the latest compatible release within major version 1, not one exact patch release.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "practical",
+    "question": "```bash\ndeno publish --dry-run\n```\nWhat does it do?",
+    "options": [
+      "Uploads a test version that auto-expires in an hour",
+      "Runs publish checks (type/lint/metadata/dry validation) without uploading anything",
+      "Deletes the package version from local config",
+      "Prints the npm registry page for the package"
+    ],
+    "correctIndex": 1,
+    "explanation": "--dry-run performs publish validation locally without uploading any version.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "practical",
+    "question": "```json\n{ \"name\": \"@scope/pkg\", \"version\": \"0.1.0\" }\n```\nwith no exports field, then `deno publish`. What happens?",
+    "options": [
+      "It publishes with main.ts guessed as the entry automatically",
+      "It publishes everything in the folder as exports",
+      "Publish fails validation because a publishable package must declare its exports",
+      "It errors only when consumers import it, not at publish"
+    ],
+    "correctIndex": 2,
+    "explanation": "Missing exports fail validation because consumers would have no declared entry point to import.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "practical",
+    "question": "```ts\nimport { x } from './util';\n```\ninside a package being prepared for JSR (only util.ts on disk). Publish/check outcome?",
+    "options": [
+      "Publish rewrites it to './util.ts' automatically",
+      "JSR consumers resolve it at install time from their cwd",
+      "It publishes fine because JSR adds extensions server-side",
+      "It fails resolution: relative specifiers need the explicit extension, and JSR publishing enforces graph validity"
+    ],
+    "correctIndex": 3,
+    "explanation": "A bare extensionless relative specifier does not resolve, and publish enforces a valid closed graph.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "practical",
+    "question": "```bash\ndeno add jsr:@std/async\n```\nWhat updates in a fresh Deno project?",
+    "options": [
+      "deno.json's imports (or chosen specifier location) gains the jsr:@std/async mapping, and resolution/lock updates follow",
+      "A package.json dependencies entry is created",
+      "node_modules/@std/async is copied in by npm",
+      "Only the shell history records the command"
+    ],
+    "correctIndex": 0,
+    "explanation": "deno add records the jsr: specifier in project configuration for the resolver to use.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "practical",
+    "question": "```ts\nimport { a } from 'jsr:@std/assert@0';\nimport { b } from 'jsr:@std/assert@1';\n```\nWhat loads?",
+    "options": [
+      "One shared instance, because package name wins over version",
+      "Two major versions as separate module instances: major-range specifiers for 0.x and 1.x resolve independently",
+      "An error: two versions of one package are banned",
+      "Only the first import loads; the second is de-duplicated to it"
+    ],
+    "correctIndex": 1,
+    "explanation": "Different major ranges resolve as separate versions and module instances in one program.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "practical",
+    "question": "```bash\ndeno publish\n```\non a package whose exports have slow/inferred complex types. What happens?",
+    "options": [
+      "It publishes faster because inferred types upload sooner",
+      "It converts the types to any automatically",
+      "Publish fails/warns on the slow-types errors, requiring explicit type annotations on exports",
+      "JSR stores the package but strips its types for consumers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Slow-type exports fail publish checks until explicit annotations make their types fast and nameable.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "practical",
+    "question": "```ts\nconst data = await Deno.readTextFile('./data.txt');\n```\nat a published package's top level, reading a repo-relative file. As a JSR consumer import, what is the problem?",
+    "options": [
+      "JSR embeds data.txt in the consumer's cache automatically",
+      "It works because JSR rewrites relative paths to package URLs",
+      "Top-level awaits are banned in published packages entirely",
+      "Top-level code runs in the consumer's context/cwd and permissions, so repo-relative reads break or are denied for consumers"
+    ],
+    "correctIndex": 3,
+    "explanation": "A repo-relative read at import time runs in the consumer's cwd/permissions, so it breaks as a library.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "practical",
+    "question": "```json\n{ \"name\": \"@scope/pkg\", \"version\": \"1.0.0\", \"exports\": { \".\": \"./mod.ts\" } }\n```\nA consumer does `import { x } from 'jsr:@scope/pkg'`. What loads?",
+    "options": [
+      "mod.ts via the package's '.' export — the declared public entry point",
+      "package.json's main field from the repo",
+      "The largest .ts file in the package root",
+      "Any file the consumer names after the slash-less specifier"
+    ],
+    "correctIndex": 0,
+    "explanation": "The '.' export names mod.ts as the package entry, which the bare scoped import loads.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "practical",
+    "question": "```bash\ndeno publish --dry-run\n```\nin a package missing the exports field. What is the output behaviour?",
+    "options": [
+      "It succeeds and prints a preview URL for the would-be package",
+      "It reports the missing/invalid exports problem during validation without uploading",
+      "It silently adds a default exports field for the dry run",
+      "It uploads anyway because dry-run skips validation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Validation reports the missing exports problem in dry-run too, while uploading nothing.",
+    "docUrl": "https://docs.deno.com/runtime/packages/",
+    "topics": [
+      "jsr-publishing"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "practical",
+    "question": "```bash\ndeno run --inspect-brk --allow-read main.ts\n```\nWhat happens at startup?",
+    "options": [
+      "The program runs normally and DevTools may attach later",
+      "Execution pauses before user code runs until a debugger attaches (the inspector endpoint is printed for DevTools)",
+      "It fails because --inspect-brk cannot combine with --allow-read",
+      "It prints coverage and exits without running main.ts"
+    ],
+    "correctIndex": 1,
+    "explanation": "--inspect-brk halts at startup until a debugger attaches, before main.ts executes.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "practical",
+    "question": "```bash\ndeno test --coverage\n```\nthen `deno coverage`. What is the second command for?",
+    "options": [
+      "To run the tests again with coverage thresholds",
+      "To delete the raw coverage data files",
+      "To render the coverage collected by the test run into a human/CI report",
+      "To upload coverage to a hosted service automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "deno coverage renders the collected raw data into the report following the test run.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "practical",
+    "question": "```ts\n// failing assertion inside util.ts:12, called from main.ts:3\n```\nThe stack trace points at util.ts line 12. What does that tell you?",
+    "options": [
+      "The bug is necessarily in main.ts because traces always blame callers",
+      "util.ts line 12 is transpiled JS with no relation to the source on disk",
+      "Traces in Deno never include caller frames",
+      "The throwing code lives in util.ts; main.ts:3 is the caller frame — both appear in a full trace"
+    ],
+    "correctIndex": 3,
+    "explanation": "The top frame locates the throw in util.ts, while main.ts:3 is preserved as its caller.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "practical",
+    "question": "```bash\ndeno cache --reload=false main.ts\n```\nafter clearing the cache while offline, with a remote import. What diagnostic helps first?",
+    "options": [
+      "deno info (module graph/cache state) to confirm what is missing and then restore network/cache before expecting a load",
+      "deno publish to re-upload the dependency",
+      "deno fmt to repair the import specifier",
+      "Re-running with --allow-all to bypass network restrictions"
+    ],
+    "correctIndex": 0,
+    "explanation": "deno info shows what the graph needs and where the cache stands before blaming specifiers.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "practical",
+    "question": "```bash\ndeno coverage --lcov ./cov.lcov\n```\nafter `deno test --coverage`. The .lcov file is for what?",
+    "options": [
+      "Deno itself to re-run tests from coverage data",
+      "CI/tooling that consumes lcov-format coverage reports (upload fields, badges, gates)",
+      "The type checker to skip covered files next run",
+      "Browsers to open as an HTML coverage page directly"
+    ],
+    "correctIndex": 1,
+    "explanation": "An lcov report is machine-consumable coverage for CI uploads, gates and dashboards.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "practical",
+    "question": "```bash\ndeno run --inspect=127.0.0.1:9229 main.ts\n```\nWhat does the flag choose?",
+    "options": [
+      "Only the debugger port for workers, not the main thread",
+      "A coverage output port instead of an inspector",
+      "The inspector listen address/port DevTools connects to (loopback 9229 here)",
+      "It disables the inspector and prints a fake endpoint"
+    ],
+    "correctIndex": 2,
+    "explanation": "The flag form pins the inspector listener to loopback port 9229 for DevTools to target.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "practical",
+    "question": "```ts\nDeno.test('x', () => { /* breakpoint set inside callback */ });\n```\nunder a VS Code Deno debug session. When does the breakpoint stop?",
+    "options": [
+      "Only after all tests finish, as a post-mortem",
+      "Never, because tests cannot be debugged",
+      "Only if the test file is also the entry point",
+      "When that test callback executes during the test run, pausing the session there"
+    ],
+    "correctIndex": 3,
+    "explanation": "Debugger breakpoints inside test callbacks fire when Deno.test executes that callback during the run.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "practical",
+    "question": "```bash\ntwo workers spawn while debugging with --inspect\n```\nIn chrome://inspect you expect…",
+    "options": [
+      "Separate targets/sessions for the workers alongside the main target, so each can be inspected",
+      "Only one target total, shared by all threads with no separation",
+      "No worker targets unless --inspect-brk was used",
+      "Worker targets only after they call postMessage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each worker gets its own inspect target in chrome://inspect next to the main target.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "practical",
+    "question": "```bash\ndeno test --coverage=./cov --clean\n```\nWhat does --clean do for the coverage run?",
+    "options": [
+      "Deletes test files after running them",
+      "Clears previous coverage data in the output location before collecting fresh results",
+      "Removes the module cache to force re-downloads",
+      "Skips tests that passed in the previous run"
+    ],
+    "correctIndex": 1,
+    "explanation": "--clean wipes stale coverage output so the new run's data starts from a blank slate.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "practical",
+    "question": "```ts\nconsole.log('handler hit');\nreturn new Response('ok');\n```\ninside a Deno.serve handler that logs nothing on a request. Likely cause?",
+    "options": [
+      "console.log is disabled inside handlers in Deno",
+      "Requests bypass handlers when they succeed",
+      "That handler code path is not the one serving the request (wrong/missing route branch), or output is buffered elsewhere — the log statement simply does not execute for that request",
+      "Logging requires --allow-hrtime in Deno.serve"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nothing logged means that log line never executed for the request, pointing at handler routing.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/debugging/",
+    "topics": [
+      "debugging-and-coverage"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.args);\n```\nrun as `deno run main.ts a b`. What prints?",
+    "options": [
+      "`[ 'main.ts', 'a', 'b' ]` including the script name",
+      "`[]` because args need a parsing library first",
+      "`[ 'a', 'b' ]` — positional args after the script land in Deno.args",
+      "It throws because Deno.args requires --allow-env"
+    ],
+    "correctIndex": 2,
+    "explanation": "Arguments after the script name populate Deno.args in order, without the script name itself.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "practical",
+    "question": "```ts\nconsole.log('hi');\nDeno.exit(3);\nconsole.log('bye');\n```\nOutput and exit code are what?",
+    "options": [
+      "Prints 'hi' and 'bye', then exits 3 at natural termination",
+      "Prints nothing and exits 0 because exit flushes stdout away",
+      "It throws an exception instead of exiting",
+      "Prints 'hi', exits with code 3, and 'bye' never prints"
+    ],
+    "correctIndex": 3,
+    "explanation": "exit(3) terminates immediately with code 3, so the following log line never runs.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "practical",
+    "question": "```ts\nconst out = await new Deno.Command('echo', { args: ['hi'] }).output();\nconsole.log(new TextDecoder().decode(out.stdout).trim());\n```\nunder --allow-run. What prints?",
+    "options": [
+      "hi",
+      "echo hi including the word echo as the program output",
+      "undefined because output() returns only an exit code",
+      "It throws because stdout is a stream, not bytes"
+    ],
+    "correctIndex": 0,
+    "explanation": "output() captures echo's stdout bytes, which decode and trim to just 'hi'.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "practical",
+    "question": "```ts\nconsole.log(import.meta.main);\n```\nin the entry file, and the same expression in a helper it imports. What prints?",
+    "options": [
+      "false in both, because main only applies to workers",
+      "true in the entry, false in the helper",
+      "true in both, because the whole graph shares entry status",
+      "undefined in both unless assigned manually"
+    ],
+    "correctIndex": 1,
+    "explanation": "Only the entry module sees import.meta.main true; imported helpers see false.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "practical",
+    "question": "```ts\nsetInterval(() => console.log('tick'), 60000);\nconsole.log('setup done');\n```\nWhat happens after top-level code completes?",
+    "options": [
+      "The process exits immediately after 'setup done'",
+      "It exits with an error about the uncleared interval",
+      "'setup done' prints but the process stays alive (the live interval keeps the loop running, logging 'tick' each minute)",
+      "The interval is auto-cleared when top-level code ends"
+    ],
+    "correctIndex": 2,
+    "explanation": "A live interval is pending work that keeps the loop (and process) running indefinitely.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "practical",
+    "question": "```ts\nconsole.log(Deno.version.deno.split('.')[0]);\n```\non Deno 2.x. What prints?",
+    "options": [
+      "2 as a number without quotes",
+      "'deno' — the first dotted segment of the name",
+      "It throws because version.deno is an object",
+      "'2' — the major version segment as a string"
+    ],
+    "correctIndex": 3,
+    "explanation": "Splitting the version string at the first dot yields the major version '2'.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "practical",
+    "question": "```ts\nconst cmd = new Deno.Command('echo', { args: ['hi'] });\nconst out = await cmd.output();\nconsole.log(out.code, out.success);\n```\nWhat prints?",
+    "options": [
+      "`0 true` — exit code zero and success true for a clean echo",
+      "`undefined undefined` because output() hides status",
+      "`1 false` because echo is not found in Deno",
+      "It throws because Command needs node:child_process instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "A successful echo reports code 0 and success true through Command's output object.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "practical",
+    "question": "```ts\nDeno.serve(() => new Response('ok'));\nconsole.log('serving');\n```\nwith --allow-net. When does this process terminate?",
+    "options": [
+      "It exits right after printing 'serving' because top-level code ended",
+      "It keeps running as a server until killed/shut down; the listening server is pending work that keeps the loop alive",
+      "It exits when the first request completes",
+      "It exits after one event-loop turn with no requests"
+    ],
+    "correctIndex": 1,
+    "explanation": "The listening server counts as pending work, so the process serves until externally stopped.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "practical",
+    "question": "```ts\nconsole.log(typeof Deno.exit);\n```\nWhat prints?",
+    "options": [
+      "'object' because Deno.exit is a namespace itself",
+      "'undefined' until an unstable flag is passed",
+      "'function' — exit is a callable on the Deno namespace",
+      "It throws PermissionDenied under default flags"
+    ],
+    "correctIndex": 2,
+    "explanation": "Deno.exit is a plain callable function on the namespace object.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "practical",
+    "question": "```ts\nconst p = await new Deno.Command('false').output();\nconsole.log(p.code, p.success);\n```\nWhat prints?",
+    "options": [
+      "It throws because output() rejects on non-zero exits",
+      "`0 true` because false is treated as a no-op",
+      "`undefined false` because codes are hidden",
+      "`1 false` — the failing command's code surfaces without output() throwing"
+    ],
+    "correctIndex": 3,
+    "explanation": "A failing command surfaces code 1 and success false via output() instead of throwing.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/security/",
+    "topics": [
+      "runtime-core"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "practical",
+    "question": "```bash\ndeno eval \"1+2\"\n```\nWhat prints?",
+    "options": [
+      "'1+2' echoed literally without evaluation",
+      "An error because eval needs a file argument",
+      "Nothing, because eval only runs statements with side effects",
+      "3 — the expression is evaluated and its value printed"
+    ],
+    "correctIndex": 3,
+    "explanation": "eval evaluates the expression 1+2 and prints its value, 3.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "practical",
+    "question": "```bash\ndeno cache main.ts\n```\nbefore deploying. What does it accomplish?",
+    "options": [
+      "Fetches/type-checks main.ts's graph into the cache so later runs/offline starts reuse it, without executing main.ts",
+      "Runs main.ts once and discards its output",
+      "Compiles main.ts into a binary named main",
+      "Deletes stale cache entries older than a day"
+    ],
+    "correctIndex": 0,
+    "explanation": "Caching pre-fetches and checks the graph so deploys and cold starts need no downloads.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "practical",
+    "question": "```bash\ndeno run --allow-net server.ts --port 9000\n```\nThe program reads 9000 from…",
+    "options": [
+      "deno.json's server.port field automatically created by --port",
+      "Deno.args (everything after the script name is program arguments, parsed by the program itself)",
+      "The --allow-net flag value, which doubles as the port",
+      "Environment variable PORT set by deno run from --port"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tokens after server.ts are program arguments, so the app itself parses the port from Deno.args.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "practical",
+    "question": "```bash\ndeno check main.ts\n```\nexits 1 due to a type error. `deno run main.ts` on the same file would…",
+    "options": [
+      "Run fine because run never type-checks",
+      "Run only the statements before the error line",
+      "Also fail its default pre-run type check (unless --no-check is used), so it does not execute the faulty code",
+      "Prompt to fix the type error interactively"
+    ],
+    "correctIndex": 2,
+    "explanation": "Run type-checks by default too, so the same type error blocks execution without --no-check.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "practical",
+    "question": "```bash\ndeno init my-app\n```\ncreates my-app containing typically…",
+    "options": [
+      "A package-lock.json and node_modules tree",
+      "Only an empty folder with a .git directory",
+      "A compiled binary ready to ship",
+      "A starter entry file (main.ts) and deno.json configuration (scaffold contents may vary by template/version)"
+    ],
+    "correctIndex": 3,
+    "explanation": "init lays down the conventional starter files such as main.ts and deno.json.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "practical",
+    "question": "```bash\ndeno compile --output app main.ts\n```\nthen running ./app on a machine without Deno. What happens?",
+    "options": [
+      "The standalone executable runs (it embeds the runtime/script), subject to the permissions baked into the compile invocation",
+      "It fails asking to install Deno first",
+      "It opens main.ts in an editor because source is required",
+      "It downloads Deno automatically on first run"
+    ],
+    "correctIndex": 0,
+    "explanation": "A compiled binary embeds Deno, so it runs on machines with no Deno installation.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "practical",
+    "question": "```bash\ndeno test --no-check\n```\nskips…",
+    "options": [
+      "Running tests whose names contain 'check'",
+      "Type checking of test files, running the transpiled tests directly",
+      "Permission prompts during tests",
+      "The test discovery patterns for _test files"
+    ],
+    "correctIndex": 1,
+    "explanation": "--no-check skips type checking for the test run, executing transpiled tests directly.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "practical",
+    "question": "```bash\ndeno --version\n```\nprints versions for…",
+    "options": [
+      "Only the deno CLI version, one line",
+      "Every dependency in deno.lock",
+      "deno itself plus the bundled V8 and TypeScript versions",
+      "The OS kernel and CPU model"
+    ],
+    "correctIndex": 2,
+    "explanation": "--version reports the deno, V8 and TypeScript versions bundled in this install.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "practical",
+    "question": "```bash\ndeno install --global -n greet https://example.com/greet.ts\n```\nthen typing `greet hello` in a shell does what?",
+    "options": [
+      "Runs the repository's greet task from deno.json",
+      "Downloads greet.ts into the cwd and executes it once",
+      "Errors because global installs require package.json bin fields",
+      "Runs the installed greet script as the `greet` command with 'hello' as its argument"
+    ],
+    "correctIndex": 3,
+    "explanation": "The global install registers 'greet' on PATH, so invoking it runs the script with its args.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "practical",
+    "question": "```bash\ndeno upgrade\n```\nrun by a user whose DENO_DIR is read-only. What is the outcome?",
+    "options": [
+      "It fails to write the new binary/cache there and reports an IO/permission error instead of silently succeeding",
+      "It upgrades anyway by falling back to the cwd",
+      "It partially upgrades and marks deno.json broken",
+      "It succeeds because upgrades ignore DENO_DIR entirely"
+    ],
+    "correctIndex": 0,
+    "explanation": "Writing the upgraded binary into a read-only DENO_DIR fails with a permission/IO error.",
+    "docUrl": "https://docs.deno.com/runtime/reference/cli/",
+    "topics": [
+      "cli-tooling"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "practical",
+    "question": "```bash\ndeno add jsr:@std/fs\n```\nin a fresh project. What updates?",
+    "options": [
+      "deno.json's imports gains an @std/fs mapping to the jsr: specifier (with lock resolution following)",
+      "package.json gains a dependencies entry",
+      "node_modules/@std/fs is extracted by npm",
+      "A vendor/ folder is created immediately"
+    ],
+    "correctIndex": 0,
+    "explanation": "deno add writes the @std/fs jsr: mapping into deno.json imports for subsequent resolution.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "practical",
+    "question": "```ts\nimport { assertEquals } from '@std/assert';\n```\nwith import map `@std/assert -> jsr:@std/assert@1` and lockfile pinning 1.0.5, on a fresh clone. What version resolves?",
+    "options": [
+      "Whatever @std/assert latest (any major) is today",
+      "1.0.5 from the lockfile, within the @1 major range",
+      "1.0.0 exactly, ignoring the lockfile",
+      "It errors until deno add is re-run on the clone"
+    ],
+    "correctIndex": 1,
+    "explanation": "The lockfile's exact 1.0.5 pin wins inside the import map's @1 major range on a fresh clone.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "practical",
+    "question": "```bash\n# network unavailable, deps previously cached\ndeno run main.ts\n```\nWhat happens if the full graph is cached?",
+    "options": [
+      "It fails because runs always revalidate remote modules",
+      "It prompts to run deno vendor as a precondition",
+      "It runs from cache without network, provided no reload/refetch is triggered",
+      "It silently switches to node_modules copies"
+    ],
+    "correctIndex": 2,
+    "explanation": "A fully cached graph runs offline because no fetch is needed for already-cached modules.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "practical",
+    "question": "```ts\nimport React from 'react';\n```\nwith import map `'react' -> 'npm:react@18'`. What loads?",
+    "options": [
+      "A nonexistent registry package literally named react from JSR",
+      "Local file ./react.ts in the importer folder",
+      "It fails because bare 'react' is banned without package.json",
+      "The npm React 18 package via Deno's npm compatibility, cached/materialised per nodeModules settings"
+    ],
+    "correctIndex": 3,
+    "explanation": "The import map rewrites bare 'react' to the npm:react@18 target Deno then loads.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "practical",
+    "question": "```bash\n# deno.lock hand-edited to a bogus hash\ndeno run main.ts\n```\nWhat typically happens next?",
+    "options": [
+      "Resolution/integrity verification fails (or the lock is repaired/rejected) rather than trusting the tampered entry silently",
+      "Deno executes the cached bytes and rewrites the hash to match them silently",
+      "Nothing changes because hashes are never checked",
+      "deno.json is regenerated from the lockfile"
+    ],
+    "correctIndex": 0,
+    "explanation": "A bogus hash breaks integrity verification or lock repair instead of being trusted silently.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "practical",
+    "question": "```bash\ndeno vendor\n```\nthen running with vendored config. What does the app rely on?",
+    "options": [
+      "Deno's global cache exclusively, as before",
+      "The local vendor/ copies of dependencies instead of the remote cache/network for those modules",
+      "A running local registry server",
+      "package-lock.json resolutions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vendored runs read dependency source from vendor/ copies rather than the remote cache.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "practical",
+    "question": "```ts\nimport { x } from 'jsr:@std/assert@1';\n```\nafter `deno cache --reload=jsr:@std/assert@1`. What was refreshed?",
+    "options": [
+      "The whole DENO_DIR cache was wiped",
+      "deno.json imports were rewritten to a new major",
+      "That specifier's cached remote content was re-fetched, updating cache (and lock integrity if content changed)",
+      "All JSR packages were upgraded to latest majors"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reloading a specifier re-fetches its content and refreshes the cached copy and integrity record.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "practical",
+    "question": "```bash\ndeno remove jsr:@std/assert\n```\nin a project whose deno.json imports map '@std/assert' to jsr. What happens to that entry?",
+    "options": [
+      "It stays, because remove only touches package.json",
+      "The entry becomes a comment placeholder in deno.jsonc",
+      "deno.lock is deleted entirely as a side effect",
+      "The import-map entry for the removed package is deleted (and lock pruned on next resolution)"
+    ],
+    "correctIndex": 3,
+    "explanation": "remove prunes the package from the import map, so its mapping entry disappears.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "practical",
+    "question": "```ts\nimport { join } from 'jsr:@std/path/join';\nconsole.log(join('a', 'b'));\n```\nWhat prints (with the package available)?",
+    "options": [
+      "'a/b' on POSIX — the path module joins with the platform separator",
+      "'ab' concatenated without a separator",
+      "'a\\\\b' forcibly on every platform",
+      "It prints the specifier string instead of joining"
+    ],
+    "correctIndex": 0,
+    "explanation": "@std/path join inserts the POSIX separator, producing 'a/b' from 'a' and 'b'.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "practical",
+    "question": "```bash\n# same specifier, remote content changed, lockfile present\ndeno run main.ts\n```\nHow does Deno react to the changed bytes?",
+    "options": [
+      "It executes the new content and updates hashes quietly",
+      "Integrity verification against deno.lock hashes fails rather than executing changed content silently",
+      "It falls back to the previous cached copy forever",
+      "It deletes deno.lock automatically and re-resolves"
+    ],
+    "correctIndex": 1,
+    "explanation": "Changed bytes fail the lockfile integrity check instead of being executed unnoticed.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/modules/",
+    "topics": [
+      "dependency-management"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "practical",
+    "question": "```json\n{ \"workspace\": { \"members\": [\"./packages/*\"] } }\n```\nwith packages/a and packages/b each having deno.json. `deno info` at root sees…",
+    "options": [
+      "Only packages/a, the first glob match",
+      "Both packages/a and packages/b as workspace members with their configs",
+      "No members until deno init runs inside each",
+      "Every .ts file under packages/ as a separate member"
+    ],
+    "correctIndex": 1,
+    "explanation": "The glob matches both member folders and their deno.json files become workspace members at root.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "practical",
+    "question": "```ts\nimport { b } from 'jsr:@scope/b';\n```\ninside packages/a, where packages/b is a workspace member named @scope/b. Resolution uses…",
+    "options": [
+      "The published JSR copy of @scope/b fetched from the network",
+      "A relative file packages/b.ts guessed from the name",
+      "The local workspace member packages/b (via workspace resolution), not a downloaded registry copy",
+      "It fails because members cannot import each other"
+    ],
+    "correctIndex": 2,
+    "explanation": "Workspace resolution maps @scope/b to the local member packages/b instead of the registry.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "practical",
+    "question": "```bash\ndeno test\n```\nat the workspace root discovers…",
+    "options": [
+      "Only test files physically in the root folder",
+      "Only the first member's tests",
+      "Nothing, because test must run per member always",
+      "Tests across the workspace's members (subject to each member's files), run under the shared root resolution"
+    ],
+    "correctIndex": 3,
+    "explanation": "Root deno test discovers test files across workspace members under shared resolution.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "practical",
+    "question": "```json\n// member deno.json\n{ \"fmt\": { \"lineWidth\": 100 } }\n```\nwhile the root sets 80. `deno fmt` inside the member uses…",
+    "options": [
+      "100 — the member's nearer config overrides the root for its files",
+      "80 — root config always wins inside workspaces",
+      "It errors on conflicting widths",
+      "Both widths in a merged average"
+    ],
+    "correctIndex": 0,
+    "explanation": "The member's nearer deno.json governs its files, so its lineWidth 100 overrides the root's 80.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "practical",
+    "question": "```bash\n# inside member packages/foo\ndeno add jsr:@std/fs\n```\nwhere the dependency lands in the shared lockfile. The lock update lands in…",
+    "options": [
+      "packages/foo/deno.lock, private to that member",
+      "The workspace root deno.lock, shared by all members",
+      "A new lockfile in DENO_DIR for that member only",
+      "deno.json itself, replacing imports"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shared resolution writes lock updates to the single root deno.lock for the whole workspace.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "practical",
+    "question": "```bash\ndeno task build\n```\ninside a workspace member folder with its own tasks. What runs?",
+    "options": [
+      "Always the root's build task regardless of cwd",
+      "Both tasks sequentially, member then root",
+      "That member's build task (nearest member config), rather than a same-named root task",
+      "It errors because tasks cannot run inside members"
+    ],
+    "correctIndex": 2,
+    "explanation": "The nearest member config supplies the task, so its own build task runs from inside the member.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "practical",
+    "question": "```json\n{ \"workspace\": { \"members\": [\"./packages/*\"] } }\n```\nthen a new folder packages/newpkg with deno.json is added. When is it a member?",
+    "options": [
+      "Only after re-running deno init at the root",
+      "Never until the glob is rewritten to name it explicitly",
+      "Only after deno publish registers it",
+      "Once it matches the glob and has a valid member deno.json, Deno treats it as a member on subsequent runs from the root"
+    ],
+    "correctIndex": 3,
+    "explanation": "A matching folder with a valid member deno.json joins the globbed workspace on later runs.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "practical",
+    "question": "```bash\ndeno publish\n```\ninside a workspace member. What publishes?",
+    "options": [
+      "That member package (its own name/version/exports), not the whole workspace at once",
+      "Every member in the workspace as one release",
+      "Only the root package, ignoring the member",
+      "It refuses because publish is root-only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Publish acts on the current member package's name, version and exports, not the entire workspace.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "practical",
+    "question": "```ts\nimport { x } from '@scope/b/sub';\n```\nwhere member @scope/b declares exports { './sub': './src/sub.ts' }. What loads?",
+    "options": [
+      "Any file literally named sub.ts under packages/b",
+      "./src/sub.ts inside packages/b via the member's exports map",
+      "The member's root export, because subpaths are ignored locally",
+      "It fails because subpath exports only work from JSR"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subpath imports resolve through the member's exports map to its src/sub.ts entry.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "practical",
+    "question": "```bash\n# single app: main.ts at root, no packages/ folders\ndeno run main.ts\n```\nWhat is the simplest correct project shape?",
+    "options": [
+      "A workspace root plus a dummy member package",
+      "package.json with scripts instead of any deno.json",
+      "A single deno.json at the root (no workspace needed) configuring the one app",
+      "A member folder wrapping main.ts for no reason"
+    ],
+    "correctIndex": 2,
+    "explanation": "One root deno.json is the simplest correct shape for a single standalone app.",
+    "docUrl": "https://docs.deno.com/runtime/fundamentals/workspaces/",
+    "topics": [
+      "workspaces-and-projects"
+    ]
   }
 ];
